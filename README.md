@@ -1,2 +1,2 @@
-Project Planetary-simulator
+Project Planetary-simulator.
 
