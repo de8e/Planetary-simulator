@@ -33,7 +33,7 @@ sudo ldconfig
 
 ### Test Install Dependencies run this through the terminal. Expected pop up window with a surprise test if everything is intalled correctly (o7) have fun with our project <3
 
-cat > test.c << 'EOF'
+cat > test_Raylib.c << 'EOF'
 #include "raylib.h"
 
 int main() {
@@ -51,7 +51,7 @@ int main() {
     return 0;
 }
 EOF
-gcc test.c -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -o test
+gcc test_Raylib.c -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -o test
 ./test
 
 ## Usage
