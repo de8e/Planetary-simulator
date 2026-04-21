@@ -1,12 +1,10 @@
-include ../Makefile.common
-
 FILES=Planet.c
 
 EXE=$(patsubst %.c,%.x, $(FILES))
 
 CC=gcc
-CFLAGS=-Wall -Werror -I$(INC)
-LDFLAGS=-L$(LIB) 
+CFLAGS=-Wall -Werror
+LDFLAGS= 
 
 all: $(EXE)
 
