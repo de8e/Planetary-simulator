@@ -1,0 +1,137 @@
+#include <math.h>
+#include <stdlib.h>
+#include "collision_functions.h"
+
+
+//At first, we will keep it simple and fore each collision we're going to merge the two planets and consider them as one planet after the collision
+int detect_collisions(const planet *planets_tab,
+                      int num_planets,
+                      collision_pair *collision_tab,
+                      int max_pairs)
+{
+
+    // max_pairs is given by the operator or will be fixed by how many bodies the program can simulate
+
+
+    if (!planets_tab || num_planets <= 0 || !collision_tab || max_pairs <= 0) {
+        return 0;
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < num_planets; i++) {
+        for (int j = i + 1; j < num_planets; j++) {
+            float dx = planets_tab[j].position[0] - planets_tab[i].position[0];
+            float dy = planets_tab[j].position[1] - planets_tab[i].position[1];
+
+            float r2 = dx * dx + dy * dy;
+            float r  = sqrtf(r2);
+
+            float limit = planets_tab[i].radius + planets_tab[j].radius;
+
+            if (r <= limit) {
+                if (count < max_pairs) {
+                    collision_tab[count].i = i;
+                    collision_tab[count].j = j;
+                    count++;
+                } else {
+                    //we stop when we reach the max_collisions number set, this number is set just to simplify the creation of this array and to not use malloc everytime?ss
+                    return count;
+                }
+            }
+        }
+    }
+
+    return count;
+}
+
+
+planet merge_two(planet a, planet b)
+{
+
+    planet r = a; //we start from a, then we overwrite fields
+
+
+    float m_tot = a.mass + b.mass;
+    if (m_tot <= 0.0f) {
+        r.mass = 0.0f;
+        return r;
+    }
+
+
+    r.position[0] = (a.mass * a.position[0] + b.mass * b.position[0]) / m_tot;
+    r.position[1] = (a.mass * a.position[1] + b.mass * b.position[1]) / m_tot;
+
+
+    float px = a.mass * a.velocity[0] + b.mass * b.velocity[0];
+    float py = a.mass * a.velocity[1] + b.mass * b.velocity[1];
+
+    r.velocity[0] = px / m_tot;
+    r.velocity[1] = py / m_tot;
+
+    r.mass = m_tot;
+
+    float r1 = a.radius;
+    float r2 = b.radius;
+
+    float vol1 = r1 * r1 * r1;
+    float vol2 = r2 * r2 * r2;
+    float vol_tot = vol1 + vol2;
+    if (vol_tot > 0.0f) {
+        r.radius = cbrtf(vol_tot); 
+    }
+
+    r.acceleration[0] = 0.0f;
+    r.acceleration[1] = 0.0f;
+
+    //We keep the massive body's type
+    if (b->mass > a->mass) {
+        for (int k = 0; k < 20; k++) {
+            r.type[k] = b->type[k];
+        }
+    }
+    return r;
+}
+
+
+#define MAX_COLLISIONS 100
+
+int handle_collisions(planet *planets_tab,
+                      int *num_planets)
+{
+
+    if (!planets_tab || !num_planets || *num_planets <= 0) {
+        return EXIT_FAILURE;
+    }
+
+    collision_pair pairs[MAX_COLLISIONS];
+    int n = detect_collisions(planets_tab, *num_planets, pairs, MAX_COLLISIONS);
+
+    if (n <= 0) {
+        return EXIT_SUCCESS; //There is no collision
+    }
+
+    // simple strategy: process each collision pair; remove body j, replace i
+    for (int k = 0; k < n; k++) {
+        int i = pairs[k].i;
+        int j = pairs[k].j;
+
+        if (i >= *num_planets || j >= *num_planets || i == j) {
+            continue; //In these cases, invalid indexes or same body collision, the pair is useless
+        }
+
+        planet merged = merge_two(planets_tab[i], planets_tab[j]);
+
+        //place the new planet at index i
+        planets_tab[i] = merged;
+
+        //Remove planet j by swapping with the last one then decrease the count
+        int last = *num_planets - 1;
+        if (j != last) {
+            planets_tab[j] = planets_tab[last];
+        }
+        (*num_planets)--;
+    }
+
+    return EXIT_SUCCESS;
+}
