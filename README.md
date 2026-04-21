@@ -65,12 +65,12 @@ make test         # Build and run tests
 
 | File | Description |
 |------|-------------|
-| `planet_simulation.c` | Main simulation entry point |
-| `general_functions.c` | Core data structures and utilities |
-| `collision_functions.c` | Collision detection and handling |
-| `motion_trajectory_functions.c` | Trajectory and physics calculations |
-| `graphic_functions.c` | Rendering and visualization |
-| `test_xxxxxx.c` | Unit tests for xxxxxx functions |
+| `planet_simulation.c`             | Main simulation entry point |
+| `general_functions.c`             | Core data structures and utilities |
+| `collision_functions.c`           | Collision detection and handling |
+| `motion_trajectory_functions.c`   | Trajectory and physics calculations |
+| `graphic_functions.c`             | Rendering and visualization |
+| `test_xxxxxx.c`                   | Unit tests for xxxxxx functions |
 
 
 
