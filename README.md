@@ -52,7 +52,8 @@ int main() {
 }
 EOF
 gcc test_Raylib.c -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -o test_Raylib
-./test
+./test_Raylib
+rm test_Raylib.c test_Raylib
 
 ## Usage
 
