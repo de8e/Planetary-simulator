@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#include <general_functions.h>
+#include "general_functions.h"
 
 // Each planet is represented as a struct (type, mass, radius, position, velocity, acceleration)
 struct planet {
