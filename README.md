@@ -12,19 +12,47 @@ An interactive 2D/3D simulator of celestial bodies moving under mutual gravitati
 ## Dependencies
 
 - **C compiler** 
-- **Raylib** for graphics
+- **Raylib and depencies** for graphics
 
 ### Install Dependencies
 
-**Ubuntu/Debian:**
+**Ubuntu/Debian:**  
 ```bash
-sudo apt install libraylib-dev
+sudo apt update
+sudo apt install build-essential -y
+sudo apt install cmake -y
+sudo apt install libgl1-mesa-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libasound2-dev -y
+git clone https://github.com/raysan5/raylib.git
+cd raylib
+mkdir build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+make
+sudo make install
+sudo ldconfig
 ```
 
-**macOS (Homebrew):**
-```bash
-brew install raylib
-```
+### Test Install Dependencies run this through the terminal. Expected pop up window with a surprise test if everything is intalled correctly (o7) have fun with our project <3
+
+cat > test.c << 'EOF'
+#include "raylib.h"
+
+int main() {
+    const int screenWidth = 800;
+    const int screenHeight = 450;
+    InitWindow(screenWidth, screenHeight, "I hope you liked the surprise!");
+    SetTargetFPS(60);  
+    while (!WindowShouldClose()) {  
+        BeginDrawing();
+            ClearBackground(BLUE);
+            DrawText("SURPRISE raylib is working!", 190, 200, 20, WHITE);
+        EndDrawing();
+    }
+    CloseWindow();
+    return 0;
+}
+EOF
+gcc test.c -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -o test
+./test
 
 ## Usage
 
