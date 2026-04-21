@@ -1,8 +1,6 @@
 #ifndef GENERAL_FUNCTIONS_H
 #define GENERAL_FUNCTIONS_H
 
-
-
 typedef struct planet {
     char type[20];
     float mass;
@@ -14,5 +12,4 @@ typedef struct planet {
 
 float **distance(planet *planets_tab, int num_planets);
 
-#endif
 #endif

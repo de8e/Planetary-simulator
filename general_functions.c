@@ -3,19 +3,9 @@
 #include <math.h>
 #include "general_functions.h"
 
-// Each planet is represented as a struct (type, mass, radius, position, velocity, acceleration)
-struct planet {
-    char type[20];
-    float mass;
-    float radius;
-    float position[2];
-    float velocity[2];
-    float acceleration[2];
-};
-
 
 // All planets are stored in an array of structs (planet)
-float** distance(struct planet *planets_tab, int num_planets) {
+float **distance(planet *planets_tab, int num_planets) {
     // Euclidean distances between all planets in a 2D space.
     // Returns a 2D matrix where distances[i][j] is the distance between planet i and j.
     
