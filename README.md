@@ -26,17 +26,7 @@ sudo apt install libraylib-dev
 brew install raylib
 ```
 
-## Building
-
-```bash
-make              # Build main simulator (planet_simulation.x)
-make test         # Build and run test suite
-make run          # Build and run the main simulator
-make clean        # Remove object files
-make realclean    # Remove all generated files
-```
-
-## Running
+## Usage
 
 ```bash
 make run          # Build and run the main simulator

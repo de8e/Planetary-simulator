@@ -7,15 +7,19 @@ CC=gcc
 CFLAGS=-Wall -Werror -MMD -MP
 LDFLAGS=-lraylib -lm
 
+.PHONY: all run test clean realclean
+
 # Main executable (planet simulation)
 all: planet_simulation.x
 
 planet_simulation.x: planet_simulation.o general_functions.o collision_functions.o motion_trajectory_functions.o graphic_functions.o
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+	@rm -f *.o *.d
 
 # Test executable
 test_distance.x: test_distance.o general_functions.o
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+	@rm -f *.o *.d
 
 # Pattern rule for object files
 %.o: %.c
@@ -24,16 +28,14 @@ test_distance.x: test_distance.o general_functions.o
 # Include dependency files if they exist
 -include $(OBJS:.o=.d)
 
-clean:
-	@rm -f *~
-	@rm -f *.o
-	@rm -f *.d
-
-realclean: clean
-	@rm -f *.x
-
 run: planet_simulation.x
 	./planet_simulation.x
 
 test: test_distance.x
 	./test_distance.x
+
+clean:
+	@rm -f *~ *.o *.d
+
+realclean: clean
+	@rm -f *.x
