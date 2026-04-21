@@ -55,11 +55,11 @@ gcc test_Raylib.c -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -o test_Raylib
 ./test_Raylib
 rm test_Raylib.c test_Raylib
 
-## Usage
+## Usage #this option is not taken into account for now.
 
 ```bash
-make run          # Build and run the main simulator
-make test         # Build and run tests
+make run          
+make test         
 ```
 
 ## Project Structure
