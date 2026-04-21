@@ -13,7 +13,9 @@ int main() {
     printf("Distances between planets:\n");
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 3; j++) {
-            printf("Distance between %s and %s: %.2e meters\n", planet[i].name, planet[j].name, distances[i][j]);
+            if (i < j) {   
+                printf("Distance between %s and %s: %.2e meters\n", planet[i].name, planet[j].name, distances[i][j]);
+            }
         }
     }
     
