@@ -1,13 +1,60 @@
-Project Planetary-simulator.
+# Planetary Simulator
+
+An interactive 2D/3D simulator of celestial bodies moving under mutual gravitational attraction. Uses Euler's discretization to compute position and velocity of interacting bodies in discrete time steps. Models a simplified planetary system where stars, rocky planets, gas giants, and asteroids influence one another according to Newtonian gravity.
+
+## Features
+
+- N-body gravitational simulation
+- Real-time graphical visualization (SDL2 or Raylib)
+- Collision detection between celestial bodies
+- Configurable initial conditions
+
+## Dependencies
+
+- **C compiler** 
+- **Raylib** for graphics
+
+### Install Dependencies
+
+**Ubuntu/Debian:**
+```bash
+sudo apt install libraylib-dev
+```
+
+**macOS (Homebrew):**
+```bash
+brew install raylib
+```
+
+## Building
+
+```bash
+make              # Build main simulator (planet_simulation.x)
+make test         # Build and run test suite
+make run          # Build and run the main simulator
+make clean        # Remove object files
+make realclean    # Remove all generated files
+```
+
+## Running
+
+```bash
+make run          # Build and run the main simulator
+make test         # Build and run tests
+```
+
+## Project Structure
+
+| File | Description |
+|------|-------------|
+| `planet_simulation.c` | Main simulation entry point |
+| `general_functions.c` | Core data structures and utilities |
+| `collision_functions.c` | Collision detection and handling |
+| `motion_trajectory_functions.c` | Trajectory and physics calculations |
+| `graphic_functions.c` | Rendering and visualization |
+| `test_xxxxxx.c` | Unit tests for xxxxxx functions |
 
 
 
-In this project, we design and implement an interactive 2D (then 3D) simulator of
-celestial bodies moving under mutual gravitational attraction through Euler's discretisation that allows us to compute the position and velocity of intereacting bodies in discrete time values. The program
-models a simplified planetary system in which stars, rocky, gas planets or asteroids influence one another according to Newtonian gravity.
-This simulator displays the evolving system graphically through sdl 2 or raylib and allows the user
-to observe stable or unstable orbital behavior over time, with the possibility of simulating a collision.
 
-To use this repository, 
-git clone https://github.com/meddebbarh31-maker/Planetary-simulator.git
-make
+
