@@ -51,7 +51,7 @@ int main() {
     return 0;
 }
 EOF
-gcc test_Raylib.c -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -o test
+gcc test_Raylib.c -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -o test_Raylib
 ./test
 
 ## Usage
