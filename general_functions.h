@@ -14,5 +14,3 @@ struct planet {
 float** distance(struct planet *planets_tab, int num_planets);
 
 #endif
-
-#endif
