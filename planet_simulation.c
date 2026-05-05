@@ -29,7 +29,7 @@ int main(void){
     update_planets(planets_tab, num_planets);
     printf("Initial planet data:\n");   
     print_planets(planets_tab, num_planets);
-/*
+
     float t = 0.0f;
     while (!WindowShouldClose() && t <= TOTAL_TIME) {
         acceleration(planets_tab, num_planets);
@@ -49,6 +49,6 @@ int main(void){
         DrawText("SIMULATION COMPLETE", SCREEN_WIDTH/2 - 100, SCREEN_HEIGHT/2, 20, GREEN);
         EndDrawing();
     }
-    CloseWindow();    */
+    CloseWindow();    
     return 0;
 }
