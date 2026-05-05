@@ -94,10 +94,10 @@ void update_planets(struct planet *planets_tab, int num_planets){
         if (density_planet(planets_tab[i]) == 0) {
             printf("Warning: planet '%s' has unknown type '%s', cannot calculate density\n", planets_tab[i].name, planets_tab[i].type);
         }
-        else if(planets_tab[i].radius == NULL){
+        else if(planets_tab[i].radius == 0){
             planets_tab[i].radius = radius_planet(planets_tab[i]);
         }
-        else if (planets_tab[i].mass == NULL){
+        else if (planets_tab[i].mass == 0){
             planets_tab[i].mass = mass_planet(planets_tab[i]);
         }
     }
