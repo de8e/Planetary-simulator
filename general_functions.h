@@ -11,6 +11,15 @@ struct planet {
     float acceleration[2];
 };
 
+/**
+ * Calculates the distance between each pair of planets in the planets_tab array and returns it as a 2D array of floats. 
+ 
+
+ * @param *planet_tab The table of planet structures containing radius and type fields
+ * @return a 2D matrix where distances[i][j] is the distance between planet i and j.
+ 
+ * The distance is calculated using the formula: distance = sqrt((x2 - x1)² + (y2 - y1)²).
+ */
 float** distance(struct planet *planets_tab, int num_planets);
 
 /**
