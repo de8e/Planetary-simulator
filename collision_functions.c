@@ -4,9 +4,9 @@
 
 
 //At first, we will keep it simple and for each collision we're going to merge the two planets and consider them as one planet after the collision
-int detect_collisions(const planet *planets_tab,
+int detect_collisions(struct planet *planets_tab,
                       int num_planets,
-                      collision_pair *collision_tab,
+                      struct collision_pair *collision_tab,
                       int max_pairs)
 {
 
@@ -46,10 +46,10 @@ int detect_collisions(const planet *planets_tab,
 }
 
 
-planet merge_two(planet a, planet b)
+struct planet merge_two(struct planet a, struct planet b)
 {
 
-    planet r = a; //we start from a, then we overwrite fields
+    struct planet r = a; //we start from a, then we overwrite fields
 
 
     float m_tot = a.mass + b.mass;
@@ -85,9 +85,9 @@ planet merge_two(planet a, planet b)
     r.acceleration[1] = 0.0f;
 
     //We keep the massive body's type
-    if (b->mass > a->mass) {
+    if (b.mass > a.mass) {
         for (int k = 0; k < 20; k++) {
-            r.type[k] = b->type[k];
+            r.type[k] = b.type[k];
         }
     }
     return r;
@@ -96,7 +96,7 @@ planet merge_two(planet a, planet b)
 
 #define MAX_COLLISIONS 100
 
-int handle_collisions(planet *planets_tab,
+int handle_collisions(struct planet *planets_tab,
                       int *num_planets)
 {
 
@@ -104,7 +104,7 @@ int handle_collisions(planet *planets_tab,
         return EXIT_FAILURE;
     }
 
-    collision_pair pairs[MAX_COLLISIONS];
+    struct collision_pair pairs[MAX_COLLISIONS];
     int n = detect_collisions(planets_tab, *num_planets, pairs, MAX_COLLISIONS);
 
     if (n <= 0) {
@@ -120,7 +120,7 @@ int handle_collisions(planet *planets_tab,
             continue; //In these cases, invalid indexes or same body collision, the pair is useless
         }
 
-        planet merged = merge_two(planets_tab[i], planets_tab[j]);
+        struct planet merged = merge_two(planets_tab[i], planets_tab[j]);
 
         //place the new planet at index i
         planets_tab[i] = merged;
