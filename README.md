@@ -72,6 +72,7 @@ make test
 | `collision_functions.c`           | Collision detection and handling |
 | `motion_trajectory_functions.c`   | Trajectory and physics calculations |
 | `graphic_functions.c`             | Rendering and visualization |
+| `utility_functions.c`             | Testing and debugging|
 | `test_xxxxxx.c`                   | Unit tests for xxxxxx functions |
 
 
