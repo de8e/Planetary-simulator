@@ -11,7 +11,7 @@ struct collision_pair{
 /*The following function detects collisions between planets and stores the indices of colliding pairs in the collision_tab array*/
 int detect_collisions(struct  planet *planets_tab,
                       int num_planets,
-                      collision_pair *collision_tab,
+                      struct collision_pair *collision_tab,
                       int max_pairs);
 
 struct planet merge_two(struct planet a, struct planet b);
