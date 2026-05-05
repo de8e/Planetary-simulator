@@ -56,7 +56,7 @@ float density(struct planet planet) {
     
     return density;
 }
-    
+}
 
 
 
