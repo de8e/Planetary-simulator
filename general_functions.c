@@ -60,6 +60,17 @@ float density(struct planet planet) {
 }
 }
 
+//Based on the mass and type of a planet, calculates its radius using the formula: density = mass / volume.
+float radius(struct planet planet) {
+    float radius = 0; // m
+    float mass = planet.mass; // kg
+    float density = density(planet); // kg/m^3
+    if (density > 0) {
+        radius = cbrtf((3 * mass) / (4 * 3.14159 * density)); 
+    }
+    return radius;
+}
+
 
 
 
