@@ -22,3 +22,10 @@ void draw_planet(struct planet planet){
     DrawText(planet.name, planet.position[0] - MeasureText(planet.name, 12)/2, planet.position[1] - planet.radius - 10, 12, WHITE);
 }
 
+//Draws all planets in the planets_tab array by calling draw_planet for each of them.
+void draw_all_planets(struct planet *planets_tab, int num_planets){
+    for (int i = 0; i < num_planets; i++) {
+        draw_planet(planets_tab[i]);
+    }
+}
+
