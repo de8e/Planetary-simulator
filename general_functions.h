@@ -41,4 +41,14 @@ float density(struct planet planet);
  */
 float radius(struct planet planet);
  
+/**
+ * Gives the average mass of a celestial body based on its type and radius.
+
+ * @param planet The planet structure containing radius and type fields
+ * @return Estimated mass in kg based on radius and type, or 0 if type is unknown.
+ * Formulas used :
+ * - mass = density * volume
+ * - volume = (4/3) * π * radius³
+ */
+float mass(struct planet planet);
 #endif
