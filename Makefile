@@ -5,14 +5,14 @@ EXES=$(SRCS:.c=.x)
 
 CC=gcc
 CFLAGS=-Wall -Werror -MMD -MP
-LDFLAGS=-lraylib -lm
+LDFLAGS=-lraylib -lm -lGL -lpthread -ldl -lrt -lX11
 
 .PHONY: all run test clean realclean
 
 
 all: planet_simulation.x
 
-planet_simulation.x: planet_simulation.o general_functions.o collision_functions.o motion_trajectory_functions.o graphic_functions.o
+planet_simulation.x: planet_simulation.o general_functions.o collision_functions.o motion_trajectory_functions.o graphic_functions.o utility_functions.o
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 	@rm -f *.o *.d
 
@@ -38,4 +38,4 @@ clean:
 	@rm -f *~ *.o *.d
 
 realclean: clean
-	@rm -f *.x
+	@rm -f *.x *.d 
