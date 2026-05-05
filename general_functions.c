@@ -41,7 +41,22 @@ float** distance(struct planet *planets_tab, int num_planets) {
     return distances;
 }
 
-float density 
+float density(struct planet planet) {
+    float density = 0; // kg/m^3
+    if (planet.type == "Star"){
+        density = 1.41e3; 
+    } else if (planet.type == "Rock Planet") {
+        density = 3.9e3; 
+    }
+    else if (planet.type == "Gas Giant") {
+        density = 1.33e3; 
+    }
+    else if (planet.type == "Asteroid") {
+        density = 2e3; 
+    
+    return density;
+}
+    
 
 
 
