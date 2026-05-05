@@ -25,12 +25,13 @@ int acceleration(planet *planets_tab, int num_planets){
             float dy = planets_tab[j].position[1] - planets_tab[i].position[1];
 
             float r2 = dx * dx + dy * dy;
-            float r = sqrtf(r2);
 
-            if (r == 0.0f) {
+            if (r2 == 0.0f) {
                 continue;
             }
 
+            float r = sqrtf(r2);
+            
             float factor = G * planets_tab[j].mass / (r * r * r);
 
             planets_tab[i].acceleration[0] += factor * dx;
