@@ -77,6 +77,21 @@ float radius(struct planet planet) {
     return radius;
 }
 
+//Based on the radius and type of a planet, calculates its mass using the formula: density = mass / volume.
+float mass(struct planet planet) {
+    float mass = 0; // kg
+    float radius = planet.radius; // m
+    float density = density(planet); // kg/m^3
+    if (density == 0) {
+        return 0;
+    }  
+    else {
+        mass = density * (4.0/3.0) * 3.14159 * powf(radius, 3); 
+    }
+    return mass;
+}
+
+
 
 
 
