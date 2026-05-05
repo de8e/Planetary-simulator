@@ -1,16 +1,28 @@
 #include "raylib.h"
 #include <stdio.h>
 #include <string.h>
+#include "general_functions.h"
+#include "motion_trajectory_functions.h"
+#include "graphic_functions.h"
+
 
 #define SCREEN_WIDTH 1280
-#define SCREEN_WIDTH 720
+#define SCREEN_HEIGHT 720
 #define TOTAL_TIME 100.0f  //in seconds
 #define TIME_STEP 0.1f     //in seconds
 
+  
+
 int main(void){
     //initialisation of planets through the HUD
+    struct planet planets_tab[10] = {
+    {"Sun", "Star", 1e30, 7e8, {0, 0}, {0, 0}, {0, 0}},
+    {"Earth", "Rock Planet", 5e24, 6e6, {1.5, 0}, {0, 3}, {0, 0}},
+    {"Mars", "Rock Planet", 6e23, 3e6, {2.3, 0}, {0, 2}, {0, 0}}
+    };
+    int num_planets = 3;
     //drawing
-    InitWindow(SCREEN_WIDTH,SCREEN_WIDTH, "Planetary Simulator");
+    InitWindow(SCREEN_WIDTH,SCREEN_HEIGHT, "Planetary Simulator");
     SetTargetFPS(60);
 
     update_planets(planets_tab, num_planets);
