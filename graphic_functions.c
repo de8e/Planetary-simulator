@@ -1,6 +1,8 @@
 #include "raylib.h"
 #include <math.h>
 #include <string.h>
+#include "general_functions.h"
+#include "utility_functions.h"
 
 //Draws a planet in a circular shape according to its position, radius and type
 void draw_planet(struct planet planet){
