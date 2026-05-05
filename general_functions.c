@@ -43,7 +43,7 @@ float** distance(struct planet *planets_tab, int num_planets) {
 }
 
 //Checks the type of a planet and gives the average density based on its type. Returns 0 if the type is unknown.
-float density(struct planet planet) {
+float density_planet(struct planet planet) {
     float density = 0; // kg/m^3
     if (strcmp(planet.type, "Star") == 0) {
         density = 1.41e3; 
@@ -64,7 +64,7 @@ float density(struct planet planet) {
 float radius(struct planet planet) {
     float radius = 0; // m
     float mass = planet.mass; // kg
-    float density = density(planet); // kg/m^3
+    float density = density_planet(planet); // kg/m^3
     if (density == 0) {
         return 0;
     }  
@@ -78,7 +78,7 @@ float radius(struct planet planet) {
 float mass(struct planet planet) {
     float mass = 0; // kg
     float radius = planet.radius; // m
-    float density = density(planet); // kg/m^3
+    float density = density_planet(planet); // kg/m^3
     if (density == 0) {
         return 0;
     }  
@@ -91,14 +91,14 @@ float mass(struct planet planet) {
 //Completes the planet structure by calculating missing radius or mass values based on the type and known values. Also checks for unknown types and prints a warning.
 void update_planets(struct planet *planets_tab, int num_planets){
     for (int i = 0; i < num_planets; i++) {
-        if (density(planets_tab[i]) == 0) {
+        if (density_planet(planets_tab[i]) == 0) {
             printf("Warning: planet '%s' has unknown type '%s', cannot calculate density\n", planets_tab[i].name, planets_tab[i].type);
         }
         else if(planets_tab[i].radius == NULL){
-            planets_tab[i].radius = radius(planet_tab[i]);
+            planets_tab[i].radius = radius(planets_tab[i]);
         }
         else if (planets_tab[i].mass == NULL){
-            planets_tab[i].mass = mass(planet_tab[i]);
+            planets_tab[i].mass = mass(planets_tab[i]);
         }
     }
 }
