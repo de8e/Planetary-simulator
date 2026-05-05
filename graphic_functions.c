@@ -25,7 +25,7 @@ void draw_planet(struct planet planet){
 //Draws all planets in the planets_tab array by calling draw_planet for each of them.
 void draw_all_planets(struct planet *planets_tab, int num_planets){
     if (planets_tab == NULL || num_planets <= 0) {
-        return EXIT_FAILURE;
+        return;
     }
     for (int i = 0; i < num_planets; i++) {
         draw_planet(planets_tab[i]);
