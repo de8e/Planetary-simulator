@@ -33,6 +33,7 @@ sudo ldconfig
 
 ### Test Install Dependencies. Run this through the terminal. Expected pop up window with a surprise test if everything is intalled correctly (o7) have fun with our project <3
 
+cd ..
 cat > test_Raylib.c << 'EOF'
 #include "raylib.h"
 
