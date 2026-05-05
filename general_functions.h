@@ -51,4 +51,13 @@ float radius(struct planet planet);
  * - volume = (4/3) * π * radius³
  */
 float mass(struct planet planet);
+
+/**
+ * Updates the array of planet structures by calculating missing radius or mass values based on the type, known values and previous functions. 
+ * 
+ * @param planets_tab An array of planet structures to update
+ * @param num_planets The number of planets in the array
+ */
+void update_planets(struct planet *planets_tab, int num_planets);
+
 #endif
