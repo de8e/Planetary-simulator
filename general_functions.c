@@ -6,7 +6,7 @@
 
 // Euclidean distances between all planets in a 2D space.
 // Returns a 2D matrix where distances[i][j] is the distance between planet i and j.
-float** distance(struct planet *planets_tab, int num_planets) {
+float** distance_planets(struct planet *planets_tab, int num_planets) {
     
     if (planets_tab == NULL) {
         fprintf(stderr, "Error: planets_tab is NULL\n");
@@ -61,7 +61,7 @@ float density_planet(struct planet planet) {
 
 
 //Based on the mass and type of a planet, calculates its radius using the formula: density = mass / volume.
-float radius(struct planet planet) {
+float radius_planet(struct planet planet) {
     float radius = 0; // m
     float mass = planet.mass; // kg
     float density = density_planet(planet); // kg/m^3
@@ -75,7 +75,7 @@ float radius(struct planet planet) {
 }
 
 //Based on the radius and type of a planet, calculates its mass using the formula: density = mass / volume.
-float mass(struct planet planet) {
+float mass_planet(struct planet planet) {
     float mass = 0; // kg
     float radius = planet.radius; // m
     float density = density_planet(planet); // kg/m^3
@@ -95,10 +95,10 @@ void update_planets(struct planet *planets_tab, int num_planets){
             printf("Warning: planet '%s' has unknown type '%s', cannot calculate density\n", planets_tab[i].name, planets_tab[i].type);
         }
         else if(planets_tab[i].radius == NULL){
-            planets_tab[i].radius = radius(planets_tab[i]);
+            planets_tab[i].radius = radius_planet(planets_tab[i]);
         }
         else if (planets_tab[i].mass == NULL){
-            planets_tab[i].mass = mass(planets_tab[i]);
+            planets_tab[i].mass = mass_planet(planets_tab[i]);
         }
     }
 }
