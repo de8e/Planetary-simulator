@@ -5,6 +5,7 @@
 
 const float G = 6.67430e-11f;
 
+//Calculates the acceleration of each planet due to the gravitational forces from all other planets using Newton's law of universal gravitation.
 int acceleration(planet *planets_tab, int num_planets){
     if (planets_tab == NULL || num_planets <= 0) {
         return EXIT_FAILURE;
@@ -31,7 +32,7 @@ int acceleration(planet *planets_tab, int num_planets){
             }
 
             float r = sqrtf(r2);
-            
+
             float factor = G * planets_tab[j].mass / (r * r * r);
 
             planets_tab[i].acceleration[0] += factor * dx;
@@ -41,6 +42,7 @@ int acceleration(planet *planets_tab, int num_planets){
     return EXIT_SUCCESS;
 }
 
+//Updates the velocity of each planet based on its acceleration and the time step dt using the formula: velocity += acceleration * dt.
 int velocity(planet *planets_tab, int num_planets, float dt){
     if (planets_tab == NULL || num_planets <= 0) {
         return EXIT_FAILURE;
@@ -53,6 +55,7 @@ int velocity(planet *planets_tab, int num_planets, float dt){
     return EXIT_SUCCESS;
 }
 
+//Updates the position of each planet based on its velocity and the time step dt using the formula: position += velocity * dt.
 int position(planet *planets_tab, int num_planets, float dt){
     if (planets_tab == NULL || num_planets <= 0) {
         return EXIT_FAILURE;
