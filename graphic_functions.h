@@ -1,6 +1,14 @@
 #ifndef GRAPHIC_FUNCTIONS_H
 #define GRAPHIC_FUNCTIONS_H
 
-// Functions' prototypes to add.
-
+/**
+ * Draws a planet.
+ * 
+ * @param planet The planet structure containing type, position and radius fields
+ * 
+ * The planet is drawn as a circle with a color based on its type and a radius proportional to its actual radius. 
+    The planet's name is also displayed above it.
+ * 
+ */
+void draw_planet(struct planet planet)
 #endif
