@@ -55,10 +55,13 @@ float density(struct planet planet) {
     }
     else if (strcmp(planet.type, "Asteroid") == 0) {
         density = 2e3; 
-    
+    }
+    if (density == 0) {
+        fprintf(stderr, "Error: unknown planet type '%s' for planet '%s'\n", planet.type, planet.name);
+    }
     return density;
 }
-}
+
 
 //Based on the mass and type of a planet, calculates its radius using the formula: density = mass / volume.
 float radius(struct planet planet) {
@@ -66,8 +69,8 @@ float radius(struct planet planet) {
     float mass = planet.mass; // kg
     float density = density(planet); // kg/m^3
     if (density == 0) {
-        fprintf(stderr, "Error: unknown planet type '%s' for planet '%s'\n", planet.type, planet.name);
         return 0;
+    }  
     else {
         radius = cbrtf((3 * mass) / (4 * 3.14159 * density)); 
     }
