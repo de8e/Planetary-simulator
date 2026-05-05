@@ -17,10 +17,10 @@ struct planet {
 
  * @param *planet_tab The table of planet structures containing radius and type fields
  * @return a 2D matrix where distances[i][j] is the distance between planet i and j.
- 
+
  * The distance is calculated using the formula: distance = sqrt((x2 - x1)² + (y2 - y1)²).
  */
-float** distance(struct planet *planets_tab, int num_planets);
+float** distance_planets(struct planet *planets_tab, int num_planets);
 
 /**
  * Gives the average density of a celestial body based on its type.
@@ -35,7 +35,7 @@ float** distance(struct planet *planets_tab, int num_planets);
  * - Asteroid:    2,000 kg/m³ (typical carbonaceous asteroid)
  * 
  */
-float density(struct planet planet);
+float density_planet(struct planet planet);
  
 
 /**
@@ -48,7 +48,7 @@ float density(struct planet planet);
  * - volume = (4/3) * π * radius³
  * - radius = cbrt((3 * mass) / (4 * 3.14159 * density))
  */
-float radius(struct planet planet);
+float radius_planet(struct planet planet);
  
 /**
  * Gives the average mass of a celestial body based on its type and radius.
@@ -59,7 +59,7 @@ float radius(struct planet planet);
  * - mass = density * volume
  * - volume = (4/3) * π * radius³
  */
-float mass(struct planet planet);
+float mass_planet(struct planet planet);
 
 /**
  * Updates the array of planet structures by calculating missing radius or mass values based on the type, known values and previous functions. 
