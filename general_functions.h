@@ -1,11 +1,12 @@
 #ifndef GENERAL_FUNCTIONS_H
 #define GENERAL_FUNCTIONS_H
 
+//Definition of the planet structure.
 struct planet {
     char name[20];
     char type[20];
-    float mass;
-    float radius;
+    float mass;             //if missing = 0
+    float radius;           //if missing = 0
     float position[2];
     float velocity[2];
     float acceleration[2];
