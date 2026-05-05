@@ -19,8 +19,8 @@ void draw_planet(struct planet planet){
         color = WHITE;
     }
 
-    DrawCircleV((Vector2){planet.position[0], planet.position[1]}, planet.radius/6e5, color);
-    DrawCircleLines(planet.position[0], planet.position[1], planet.radius/6e5, BLACK);
+    DrawCircleV((Vector2){planet.position[0]+ScreenWidth()/2, planet.position[1]+ScreenHeight()/2}, planet.radius/6e5, color);
+    DrawCircleLines(planet.position[0]+ScreenWidth()/2, planet.position[1]+ScreenHeight()/2, planet.radius/6e5, BLACK);
     DrawText(planet.name, planet.position[0] - MeasureText(planet.name, 12)/2, planet.position[1] - planet.radius - 10, 12, WHITE);
 }
 
