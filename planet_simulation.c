@@ -35,5 +35,5 @@ int main(void){
         EndDrawing();
     }
     CloseWindow();
-    reurn 0;
+    return 0;
 }
