@@ -2,11 +2,13 @@
 #define COLLISION_FUNCTIONS_H
 #include "general_functions.h"
 
+
 typedef struct {
     int i;
     int j;
 } collision_pair;
 
+/*The following function detects collisions between planets and stores the indices of colliding pairs in the collision_tab array*/
 int detect_collisions(const planet *planets_tab,
                       int num_planets,
                       collision_pair *collision_tab,
@@ -14,6 +16,7 @@ int detect_collisions(const planet *planets_tab,
 
 planet merge_two(planet a, planet b);
 
+/*The following function handles collisions by merging colliding planets and updating the planet array*/
 int handle_collisions(planet *planets_tab,
                       int *num_planets);
 
