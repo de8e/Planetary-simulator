@@ -42,6 +42,7 @@ float** distance(struct planet *planets_tab, int num_planets) {
     return distances;
 }
 
+//Checks the type of a planet and gives the average density based on its type. Returns 0 if the type is unknown.
 float density(struct planet planet) {
     float density = 0; // kg/m^3
     if (strcmp(planet.type, "Star") == 0) {
