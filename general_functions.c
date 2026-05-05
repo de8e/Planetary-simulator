@@ -88,6 +88,7 @@ float mass(struct planet planet) {
     return mass;
 }
 
+//Completes the planet structure by calculating missing radius or mass values based on the type and known values. Also checks for unknown types and prints a warning.
 void update_planets(struct planet *planets_tab, int num_planets){
     for (int i = 0; i < num_planets; i++) {
         if (density(planets_tab[i]) == 0) {
