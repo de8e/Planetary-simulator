@@ -14,13 +14,13 @@
 
  * @return EXIT_SUCCESS if the calculation is successful, EXIT_FAILURE otherwise.
  */
-int acceleration(planet *planets_tab, int num_planets);
+int acceleration(struct planet *planets_tab, int num_planets);
 
 /*The following function updates the velocity of each planet based on its acceleration*/
-int velocity(planet *planets_tab, int num_planets, float dt);
+int velocity(struct planet *planets_tab, int num_planets, float dt);
 
 /*The following function updates the position of each planet based on its velocity*/
-int position(planet *planets_tab, int num_planets, float dt);
+int position(struct planet *planets_tab, int num_planets, float dt);
 
 
 #endif
