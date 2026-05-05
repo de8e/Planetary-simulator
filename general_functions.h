@@ -28,4 +28,17 @@ float** distance(struct planet *planets_tab, int num_planets);
  */
 float density(struct planet planet);
  
+
+/**
+ * Gives the average density of a celestial body based on its type and mass.
+
+ * @param planet The planet structure containing mass and type fields
+ * @return Estimated radius in meters based on mass and type, or 0 if type is unknown.
+ * Formulas used :
+ * - density = mass / volume 
+ * - volume = (4/3) * π * radius³
+ * - radius = cbrt((3 * mass) / (4 * 3.14159 * density))
+ */
+float radius(struct planet planet);
+ 
 #endif
