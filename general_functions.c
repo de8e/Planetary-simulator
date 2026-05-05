@@ -56,9 +56,6 @@ float density(struct planet planet) {
     else if (strcmp(planet.type, "Asteroid") == 0) {
         density = 2e3; 
     }
-    if (density == 0) {
-        fprintf(stderr, "Error: unknown planet type '%s' for planet '%s'\n", planet.type, planet.name);
-    }
     return density;
 }
 
@@ -91,7 +88,19 @@ float mass(struct planet planet) {
     return mass;
 }
 
-
+void update_planets(struct planet *planets_tab, int num_planets){
+    for (int i = 0; i < num_planets; i++) {
+        if (density(planets_tab[i]) == 0) {
+            printf("Warning: planet '%s' has unknown type '%s', cannot calculate density\n", planets_tab[i].name, planets_tab[i].type);
+        }
+        else if(planets_tab[i].radius == NULL){
+            planets_tab[i].radius = radius(planet_tab[i]);
+        }
+        else if (planets_tab[i].mass == NULL){
+            planets_tab[i].mass = mass(planet_tab[i]);
+        }
+    }
+}
 
 
 
