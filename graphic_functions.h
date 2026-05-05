@@ -1,5 +1,6 @@
 #ifndef GRAPHIC_FUNCTIONS_H
 #define GRAPHIC_FUNCTIONS_H
+#include "general_functions.h"
 
 /**
  * Draws a planet.
