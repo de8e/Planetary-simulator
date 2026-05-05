@@ -3,7 +3,7 @@
 #include "collision_functions.h"
 
 
-//At first, we will keep it simple and fore each collision we're going to merge the two planets and consider them as one planet after the collision
+//At first, we will keep it simple and for each collision we're going to merge the two planets and consider them as one planet after the collision
 int detect_collisions(const planet *planets_tab,
                       int num_planets,
                       collision_pair *collision_tab,
