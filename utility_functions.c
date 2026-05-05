@@ -3,6 +3,8 @@
 #include <math.h>
 #include <string.h>
 #include "general_functions.h"
+#include "utility_functions.h"
+
 
 //prints all details of all planets in the planets_tab array to the console after updating their values. 
 void print_planets(struct planet *planets_tab, int num_planets) {
