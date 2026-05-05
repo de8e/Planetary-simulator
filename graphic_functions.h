@@ -7,8 +7,15 @@
  * 
  * @param planet The planet structure containing type, position and radius fields
  * 
- * The planet is drawn as a circle with a color based on its type and a radius proportional to its actual radius. 
-    The planet's name is also displayed above it.
+ * The planet is drawn as a circle with a color based on its type and a radius proportional to its actual radius.
+ * The radius is scaled down by a factor of 6e5 for better visualization. So that Earth appears with a radius of about 10 pixels. 
+ * The planet's name is also displayed above it.
+ * The following color scheme is used:   
+    - Star:       Yellow
+    - Rock Planet: Blue
+    - Gas Giant:   Purple
+    - Asteroid:    Gray
+    - Unknown:     White
  * 
  */
 void draw_planet(struct planet planet);
