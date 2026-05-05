@@ -3,10 +3,10 @@
 #include "general_functions.h"
 
 
-typedef struct {
+struct collision_pair{
     int i;
     int j;
-} collision_pair;
+};
 
 /*The following function detects collisions between planets and stores the indices of colliding pairs in the collision_tab array*/
 int detect_collisions(struct  planet *planets_tab,
