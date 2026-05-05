@@ -3,10 +3,9 @@
 #include <math.h>
 #include "general_functions.h"
 
-
+// Euclidean distances between all planets in a 2D space.
+// Returns a 2D matrix where distances[i][j] is the distance between planet i and j.
 float** distance(struct planet *planets_tab, int num_planets) {
-    // Euclidean distances between all planets in a 2D space.
-    // Returns a 2D matrix where distances[i][j] is the distance between planet i and j.
     
     if (planets_tab == NULL) {
         fprintf(stderr, "Error: planets_tab is NULL\n");
@@ -41,6 +40,8 @@ float** distance(struct planet *planets_tab, int num_planets) {
     }
     return distances;
 }
+
+float density 
 
 
 
