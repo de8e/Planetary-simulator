@@ -37,7 +37,7 @@ int main(void){
         position(planets_tab, num_planets, TIME_STEP);
         BeginDrawing();
         ClearBackground(BLACK);
-        draw_all_planets(planets_tab, num_planets);
+        draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
         EndDrawing();
         t+= TIME_STEP;
     }
@@ -45,7 +45,7 @@ int main(void){
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(BLACK);
-        draw_all_planets(planets_tab, num_planets);
+        draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
         DrawText("SIMULATION COMPLETE", SCREEN_WIDTH/2 - 100, SCREEN_HEIGHT/2, 20, GREEN);
         EndDrawing();
     }
