@@ -5,12 +5,14 @@
 #include "utility_functions.h"
 
 
+// 1 pixel = POSITION_SCALE meters, sized so Mars's full orbit fits the 720px screen height
+#define POSITION_SCALE 8e8f
 // planet radii are scaled separately so the Sun (7e8 m) appears as ~70 pixels
 #define RADIUS_SCALE 1e7f
 #define MIN_DRAW_RADIUS 5
 
 //Draws a planet in a circular shape according to its position, radius and type
-void draw_planet(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT, float position_scale){
+void draw_planet(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT){
     Color color;
     if (strcmp(planet.type, "Star") == 0) {
         color = YELLOW;
@@ -24,8 +26,8 @@ void draw_planet(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT, floa
         color = WHITE;
     }
 
-    int x = (int)(planet.position[0] / position_scale) + SCREEN_WIDTH / 2;
-    int y = (int)(planet.position[1] / position_scale) + SCREEN_HEIGHT / 2;
+    int x = (int)(planet.position[0] / POSITION_SCALE) + SCREEN_WIDTH / 2;
+    int y = (int)(planet.position[1] / POSITION_SCALE) + SCREEN_HEIGHT / 2;
     int draw_radius = (int)(planet.radius / RADIUS_SCALE);
     if (draw_radius < MIN_DRAW_RADIUS) draw_radius = MIN_DRAW_RADIUS;
 
@@ -39,22 +41,8 @@ void draw_all_planets(struct planet *planets_tab, int num_planets, int SCREEN_WI
     if (planets_tab == NULL || num_planets <= 0) {
         return;
     }
-
-    // find the furthest planet from the center in any direction
-    float max_pos = 1.0f;
     for (int i = 0; i < num_planets; i++) {
-        if (fabsf(planets_tab[i].position[0]) > max_pos)
-            max_pos = fabsf(planets_tab[i].position[0]);
-        if (fabsf(planets_tab[i].position[1]) > max_pos)
-            max_pos = fabsf(planets_tab[i].position[1]);
-    }
-
-    // scale so the furthest planet fits within 85% of the shorter half-screen dimension
-    float half_screen = (float)(SCREEN_WIDTH < SCREEN_HEIGHT ? SCREEN_WIDTH : SCREEN_HEIGHT) / 2;
-    float position_scale = max_pos / (half_screen * 0.85f);
-
-    for (int i = 0; i < num_planets; i++) {
-        draw_planet(planets_tab[i], SCREEN_WIDTH, SCREEN_HEIGHT, position_scale);
+        draw_planet(planets_tab[i], SCREEN_WIDTH, SCREEN_HEIGHT);
     }
 }
 
