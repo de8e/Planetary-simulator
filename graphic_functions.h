@@ -18,7 +18,7 @@
     - Unknown:     White
  * 
  */
-void draw_planet(struct planet planet, int screen_width, int screen_height);
+void draw_planet(struct planet planet, int screen_width, int screen_height, float position_scale);
 
 /**
  * Draws all planets in the planets_tab array by calling draw_planet for each of them.
