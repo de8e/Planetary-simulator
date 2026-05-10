@@ -35,17 +35,22 @@ int main(void){
         acceleration(planets_tab, num_planets);
         velocity(planets_tab, num_planets, TIME_STEP);
         position(planets_tab, num_planets, TIME_STEP);
+        update_trail(planets_tab, num_planets);
         BeginDrawing();
         ClearBackground(BLACK);
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
+        DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
+        DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
         EndDrawing();
-        t+= TIME_STEP;
+        t += TIME_STEP;
     }
 
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(BLACK);
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
+        DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
+        DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
         DrawText("SIMULATION COMPLETE", SCREEN_WIDTH/2 - 100, SCREEN_HEIGHT/2, 20, GREEN);
         EndDrawing();
     }

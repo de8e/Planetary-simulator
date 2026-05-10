@@ -22,9 +22,19 @@ void draw_planet(struct planet planet, int screen_width, int screen_height);
 
 /**
  * Draws all planets in the planets_tab array by calling draw_planet for each of them.
- * 
+ * Also draws each planet's trajectory trail.
+ *
  * @param planets_tab An array of planet structures to draw
  * @param num_planets The number of planets in the array
  */
 void draw_all_planets(struct planet *planets_tab, int num_planets, int screen_width, int screen_height);
+
+/**
+ * Appends the current position of each planet to its trail array.
+ * When the trail is full (TRAIL_LENGTH points), the oldest point is dropped.
+ *
+ * @param planets_tab An array of planet structures to update
+ * @param num_planets The number of planets in the array
+ */
+void update_trail(struct planet *planets_tab, int num_planets);
 #endif

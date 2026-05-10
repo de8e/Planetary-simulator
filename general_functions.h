@@ -1,6 +1,8 @@
 #ifndef GENERAL_FUNCTIONS_H
 #define GENERAL_FUNCTIONS_H
 
+#define TRAIL_LENGTH 400
+
 //Definition of the planet structure.
 struct planet {
     char name[20];
@@ -10,6 +12,8 @@ struct planet {
     float position[2];
     float velocity[2];
     float acceleration[2];
+    float trail[TRAIL_LENGTH][2];   // past positions, trail[0] is oldest
+    int trail_count;                // how many positions are stored so far
 };
 
 /**
