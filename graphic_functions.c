@@ -5,6 +5,12 @@
 #include "utility_functions.h"
 
 
+// 1 pixel = POSITION_SCALE meters (so Earth at 1.5e11 m appears 375 pixels from center)
+#define POSITION_SCALE 4e8f
+// planet radii are scaled separately so the Sun (7e8 m) appears as ~70 pixels
+#define RADIUS_SCALE 1e7f
+#define MIN_DRAW_RADIUS 5
+
 //Draws a planet in a circular shape according to its position, radius and type
 void draw_planet(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT){
     Color color;
@@ -20,9 +26,14 @@ void draw_planet(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT){
         color = WHITE;
     }
 
-    DrawCircleV((Vector2){planet.position[0]+SCREEN_WIDTH/2, planet.position[1]+SCREEN_HEIGHT/2}, planet.radius/6e5, color);
-    DrawCircleLines(planet.position[0]+SCREEN_WIDTH/2, planet.position[1]+SCREEN_HEIGHT/2, planet.radius/6e5, BLACK);
-    DrawText(planet.name, planet.position[0] - MeasureText(planet.name, 12)/2, planet.position[1] - planet.radius - 10, 12, WHITE);
+    int x = (int)(planet.position[0] / POSITION_SCALE) + SCREEN_WIDTH / 2;
+    int y = (int)(planet.position[1] / POSITION_SCALE) + SCREEN_HEIGHT / 2;
+    int draw_radius = (int)(planet.radius / RADIUS_SCALE);
+    if (draw_radius < MIN_DRAW_RADIUS) draw_radius = MIN_DRAW_RADIUS;
+
+    DrawCircleV((Vector2){x, y}, draw_radius, color);
+    DrawCircleLines(x, y, draw_radius, BLACK);
+    DrawText(planet.name, x - MeasureText(planet.name, 12) / 2, y - draw_radius - 10, 12, WHITE);
 }
 
 //Draws all planets in the planets_tab array by calling draw_planet for each of them.
