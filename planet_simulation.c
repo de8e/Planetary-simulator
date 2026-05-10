@@ -9,8 +9,8 @@
 
 #define SCREEN_WIDTH 1280
 #define SCREEN_HEIGHT 720
-#define TOTAL_TIME 100.0f  //in seconds
-#define TIME_STEP 0.1f     //in seconds
+#define TOTAL_TIME 3.15e8f  //in seconds (~10 years)
+#define TIME_STEP 86400.0f  //in seconds (1 day per frame)
 
   
 
