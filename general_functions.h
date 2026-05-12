@@ -72,6 +72,7 @@ float mass_planet(struct planet planet);
  * @param planets_tab An array of planet structures to update
  * @param num_planets The number of planets in the array
  */
-void update_planets(struct planet *planets_tab, int num_planets);
 
-#endif
+void update_planets(struct planet *planets_tab, int num_planets);
+/*Updates the trail for each planet to enable the drawing of planets' trajectories*/
+ #endif
