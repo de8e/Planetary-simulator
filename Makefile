@@ -1,5 +1,5 @@
 
-SRCS=planet_simulation.c general_functions.c collision_functions.c motion_trajectory_functions.c graphic_functions.c test_distance.c
+SRCS= HUD.c planet_simulation.c general_functions.c collision_functions.c motion_trajectory_functions.c graphic_functions.c 
 OBJS=$(SRCS:.c=.o)
 EXES=$(SRCS:.c=.x)
 
@@ -12,12 +12,12 @@ LDFLAGS=-lraylib -lm -lGL -lpthread -ldl -lrt -lX11
 
 all: planet_simulation.x
 
-planet_simulation.x: planet_simulation.o general_functions.o collision_functions.o motion_trajectory_functions.o graphic_functions.o utility_functions.o
+planet_simulation.x: HUD.o planet_simulation.o general_functions.o collision_functions.o motion_trajectory_functions.o graphic_functions.o utility_functions.o
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 	@rm -f *.o *.d
 
 
-test_distance.x: test_distance.o general_functions.o
+test_distance.x: general_functions.o
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 	@rm -f *.o *.d
 

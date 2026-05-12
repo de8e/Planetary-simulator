@@ -90,4 +90,15 @@ float mass_planet(struct planet planet);
  */
 void update_planets(struct planet *planets_tab, int num_planets);
 
+/**
+ * Appends the current position of each planet to its trail array.
+ * While the trail has fewer than TRAIL_LENGTH points, positions are added at the end.
+ * Once the trail is full, the entire array shifts left by one to drop the oldest
+ * point and the new position is written at the last slot.
+ *
+ * @param *planets_tab The table of planet structures to update
+ * @param num_planets The number of planets in the array
+ */
+void update_trail(struct planet *planets_tab, int num_planets);
+
 #endif
