@@ -7,11 +7,27 @@
 
 // 1 pixel = POSITION_SCALE meters, sized so Mars's full orbit fits the 720px screen height
 #define POSITION_SCALE 8e8f
-// visual radius is mapped with a log scale so small bodies stay visible next to large ones
-#define MIN_DRAW_RADIUS 4
-#define MAX_DRAW_RADIUS 30
+// planet radii are scaled separately so the Sun (7e8 m) appears as ~70 pixels
+#define RADIUS_SCALE 1e7f
+#define MIN_DRAW_RADIUS 5
 
-
+//Adds the current position of each planet to its trail. Shifts the array when full so the oldest point is dropped.
+void update_trail(struct planet *planets_tab, int num_planets){
+    for (int i = 0; i < num_planets; i++) {
+        if (planets_tab[i].trail_count < TRAIL_LENGTH) {
+            planets_tab[i].trail[planets_tab[i].trail_count][0] = planets_tab[i].position[0];
+            planets_tab[i].trail[planets_tab[i].trail_count][1] = planets_tab[i].position[1];
+            planets_tab[i].trail_count++;
+        } else {
+            for (int j = 0; j < TRAIL_LENGTH - 1; j++) {
+                planets_tab[i].trail[j][0] = planets_tab[i].trail[j + 1][0];
+                planets_tab[i].trail[j][1] = planets_tab[i].trail[j + 1][1];
+            }
+            planets_tab[i].trail[TRAIL_LENGTH - 1][0] = planets_tab[i].position[0];
+            planets_tab[i].trail[TRAIL_LENGTH - 1][1] = planets_tab[i].position[1];
+        }
+    }
+}
 
 //Draws the trajectory trail of a planet as a series of line segments.
 static void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT){
@@ -41,9 +57,8 @@ void draw_planet(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT){
 
     int x = (int)(planet.position[0] / POSITION_SCALE) + SCREEN_WIDTH / 2;
     int y = (int)(planet.position[1] / POSITION_SCALE) + SCREEN_HEIGHT / 2;
-    int draw_radius = (int)(logf(planet.radius) * 2.5f - 17.0f);
+    int draw_radius = (int)(planet.radius / RADIUS_SCALE);
     if (draw_radius < MIN_DRAW_RADIUS) draw_radius = MIN_DRAW_RADIUS;
-    if (draw_radius > MAX_DRAW_RADIUS) draw_radius = MAX_DRAW_RADIUS;
 
     DrawCircleV((Vector2){x, y}, draw_radius, color);
     DrawCircleLines(x, y, draw_radius, BLACK);
