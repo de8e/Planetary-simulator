@@ -16,10 +16,30 @@
  */
 int acceleration(struct planet *planets_tab, int num_planets);
 
-/*The following function updates the velocity of each planet based on its acceleration*/
+/**
+ * Updates the velocity of each planet based on its current acceleration and the time step.
+ *
+ * @param *planets_tab The table of planet structures
+ * @param num_planets The number of planets in the array
+ * @param dt The time step in seconds
+ * Formula used (Euler integration):
+ * velocity += acceleration * dt
+ *
+ * @return EXIT_SUCCESS if the update is successful, EXIT_FAILURE otherwise.
+ */
 int velocity(struct planet *planets_tab, int num_planets, float dt);
 
-/*The following function updates the position of each planet based on its velocity*/
+/**
+ * Updates the position of each planet based on its current velocity and the time step.
+ *
+ * @param *planets_tab The table of planet structures
+ * @param num_planets The number of planets in the array
+ * @param dt The time step in seconds
+ * Formula used (Euler integration):
+ * position += velocity * dt
+ *
+ * @return EXIT_SUCCESS if the update is successful, EXIT_FAILURE otherwise.
+ */
 int position(struct planet *planets_tab, int num_planets, float dt);
 
 
