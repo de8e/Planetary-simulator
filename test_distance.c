@@ -9,7 +9,7 @@ int main() {
         {"Earth", "planet", 5e24, 6000000, {1.5,0},{0,3}, {0,0} },
         {"Mars", "planet", 6e23, 3000000, {2.3,0},{0,2}, {0,0} }
         }; 
-    float **distances = distance(planet, 3);
+    float **distances = distance_planets(planet, 3);
     printf("Distances between planets:\n");
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 3; j++) {
