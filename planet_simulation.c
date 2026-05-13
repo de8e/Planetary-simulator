@@ -59,11 +59,13 @@ int main(void){
     InitWindow(SCREEN_WIDTH,SCREEN_HEIGHT, "Planetary Simulator");
     SetTargetFPS(60);
 
-    update_planets(planets_tab, num_planets);
+    int frame_count = 0;
+    update_planets(planets_tab, num_planets, frame_count);
     printf("Initial planet data:\n");   
     print_planets(planets_tab, num_planets);
 
     float t = 0.0f;
+    int frame_count = 0;
     while (!WindowShouldClose() && t <= TOTAL_TIME) {
         for(int i = 0; i<sim_speed; i++){
                 
@@ -125,8 +127,9 @@ int main(void){
         DrawRectangleLinesEx(speed_10x.rect, 2, (sim_speed == 10) ? GREEN : WHITE);
         DrawText(speed_10x.text, speed_10x.rect.x + 13, speed_10x.rect.y + 8, 20, WHITE);
         
-        
         t += TIME_STEP;
+        frame_count++;
+
         if(i % sim_speed == 0){
         ClearBackground(BLACK);
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);

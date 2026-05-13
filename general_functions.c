@@ -108,10 +108,10 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
         }
 
         // Check if planet is out of bounds (beyond 5x screen height in any direction)
-        if ((*planets_tab)[i].position.x > 5 * SCREEN_HEIGHT || 
-            (*planets_tab)[i].position.x < -5 * SCREEN_HEIGHT ||
-            (*planets_tab)[i].position.y > 5 * SCREEN_HEIGHT || 
-            (*planets_tab)[i].position.y < -5 * SCREEN_HEIGHT) {
+        if ((*planets_tab)[i].position[0] > 5 * SCREEN_HEIGHT || 
+            (*planets_tab)[i].position[0] < -5 * SCREEN_HEIGHT ||
+            (*planets_tab)[i].position[1] > 5 * SCREEN_HEIGHT || 
+            (*planets_tab)[i].position[1] < -5 * SCREEN_HEIGHT) {
             
             printf("Deleting planet '%s' (out of bounds at frame %d)\n", 
                    (*planets_tab)[i].name, frame_count);
