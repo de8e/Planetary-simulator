@@ -89,19 +89,48 @@ float mass_planet(struct planet planet) {
 }
 
 //Completes the planet structure by calculating missing radius or mass values based on the type and known values. Also checks for unknown types and prints a warning.
-void update_planets(struct planet *planets_tab, int num_planets){
-    for (int i = 0; i < num_planets; i++) {
-        if (density_planet(planets_tab[i]) == 0) {
-            printf("Warning: planet '%s' has unknown type '%s', cannot calculate density\n", planets_tab[i].name, planets_tab[i].type);
+void update_planets(struct planet **planets_tab, int *num_planets, int frame_count) {
+    int i = 0;
+    while (i < *num_planets) {
+        // Check for unknown type and print warning
+        if (density_planet((*planets_tab)[i]) == 0) {
+            printf("Warning: planet '%s' has unknown type '%s', cannot calculate density\n", 
+                   (*planets_tab)[i].name, (*planets_tab)[i].type);
         }
-        else if(planets_tab[i].radius == 0){
-            planets_tab[i].radius = radius_planet(planets_tab[i]);
+        
+        // Calculate missing radius or mass 
+        if ((*planets_tab)[i].radius == 0) {
+            (*planets_tab)[i].radius = radius_planet((*planets_tab)[i]); 
         }
-        else if (planets_tab[i].mass == 0){
-            planets_tab[i].mass = mass_planet(planets_tab[i]);
+        
+        if ((*planets_tab)[i].mass == 0) {
+            (*planets_tab)[i].mass = mass_planet((*planets_tab)[i]); 
+        }
+
+        // Check if planet is out of bounds (beyond 5x screen height in any direction)
+        if ((*planets_tab)[i].position.x > 5 * SCREEN_HEIGHT || 
+            (*planets_tab)[i].position.x < -5 * SCREEN_HEIGHT ||
+            (*planets_tab)[i].position.y > 5 * SCREEN_HEIGHT || 
+            (*planets_tab)[i].position.y < -5 * SCREEN_HEIGHT) {
+            
+            printf("Deleting planet '%s' (out of bounds at frame %d)\n", 
+                   (*planets_tab)[i].name, frame_count);
+            
+            (*planets_tab)[i] = (*planets_tab)[(*num_planets) - 1];
+            (*num_planets)--;
+            
+            struct planet *temp = realloc(*planets_tab, (*num_planets) * sizeof(struct planet));
+            if (temp == NULL && *num_planets > 0) {
+                printf("Error: realloc failed at frame %d\n", frame_count);
+            } else {
+                *planets_tab = temp;
+            }
+        } else {
+            i++;  
         }
     }
 }
+
 
 
 //Adds the current position of each planet to its trail. Shifts the array when full so the oldest point is dropped.

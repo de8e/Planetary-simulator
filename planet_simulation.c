@@ -1,6 +1,7 @@
 #include "HUD.h"
 #include "raylib.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
 #include "general_functions.h"
@@ -15,13 +16,33 @@
 
 int main(void){
     //initialisation of planets through the HUD
-    struct planet planets_tab[10] = {
-        {"Pingo",  "Gas Giant", 1e30, 7e7, {0,       0}, {0,  -8.9e3}, {0, 0}},
-        {"Mingo",    "Gas Giant", 8e29, 6e7, {3e11,    0}, {0,  1.11e4}, {0, 0}},
-        {"Earth",      "Rock Planet", 5e24, 6e6, {-1.5e11, 0}, {0, -2.1e4}, {0, 0}},
-        {"Mars",       "Rock Planet", 6e23, 3e6, {-2.3e11, 0}, {0, -1.7e4}, {0, 0}}
-    };
+    char *names[] = {"Pingo", "Mingo", "Earth", "Mars"};
+    char *types[] = {"Gas Giant", "Gas Giant", "Rock Planet", "Rock Planet"};
+    double masses[] = {1e30, 8e29, 5e24, 6e23};
+    double radii[] = {7e7, 6e7, 6e6, 3e6};
+    double pos_x[] = {0, 3e11, -1.5e11, -2.3e11};
+    double pos_y[] = {0, 0, 0, 0};
+    double vel_x[] = {0, 0, 0, 0};
+    double vel_y[] = {-8.9e3, 1.11e4, -2.1e4, -1.7e4};
+
     int num_planets = 4;
+    struct planet *planets_tab = (struct planet*)malloc(num_planets * sizeof(struct planet));
+    if (planets_tab == NULL) {
+        printf("Error: Failed to allocate memory\n");
+        return 1;
+    }
+    for (int i = 0; i < num_planets; i++) {
+        strcpy(planets_tab[i].name, names[i]);
+        strcpy(planets_tab[i].type, types[i]);
+        planets_tab[i].mass = masses[i];
+        planets_tab[i].radius = radii[i];
+        planets_tab[i].position[0] = pos_x[i];
+        planets_tab[i].position[1] = pos_y[i];
+        planets_tab[i].velocity[0] = vel_x[i];
+        planets_tab[i].velocity[1] = vel_y[i];
+        planets_tab[i].acceleration[0] = 0;
+        planets_tab[i].acceleration[1] = 0;
+    }
     int sim_speed = 1;
     
     struct Button speed_1x = { {10, 110, 60, 30}, "1x", false };

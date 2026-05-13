@@ -86,9 +86,10 @@ float mass_planet(struct planet planet);
  * Also prints a warning for planets whose type is unrecognised.
  *
  * @param *planets_tab The table of planet structures to update
- * @param num_planets The number of planets in the array
+ * @param *num_planets The number of planets in the array
+ * @param frame_count The current frame number for logging purposes
  */
-void update_planets(struct planet *planets_tab, int num_planets);
+void update_planets(struct planet *planets_tab, int *num_planets, int frame_count);
 
 /**
  * Appends the current position of each planet to its trail array.
