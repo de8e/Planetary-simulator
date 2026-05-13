@@ -3,7 +3,8 @@
 #include "collision_functions.h"
 
 
-//At first, we will keep it simple and for each collision we're going to merge the two planets and consider them as one planet after the collision
+// Scans all planet pairs and checks whether their radii overlap. Records each colliding pair
+// in collision_tab (up to max_pairs entries) and returns the total number of collisions found.
 int detect_collisions(struct planet *planets_tab,
                       int num_planets,
                       struct collision_pair *collision_tab,
@@ -46,6 +47,9 @@ int detect_collisions(struct planet *planets_tab,
 }
 
 
+// Merges two colliding planets into one using conservation of momentum. The resulting body has
+// a combined mass, a center-of-mass position and velocity, a volume-conserving radius, and
+// the type of whichever planet was more massive.
 struct planet merge_two(struct planet a, struct planet b)
 {
 
@@ -96,6 +100,9 @@ struct planet merge_two(struct planet a, struct planet b)
 
 #define MAX_COLLISIONS 100
 
+// Detects and resolves all collisions in the planet array. Each colliding pair is merged into
+// one body at index i; the other body is removed by swapping it with the last planet and
+// decrementing the count. Returns EXIT_SUCCESS on success, EXIT_FAILURE on bad input.
 int handle_collisions(struct planet *planets_tab,
                       int *num_planets)
 {
