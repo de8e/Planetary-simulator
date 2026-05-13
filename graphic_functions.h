@@ -1,13 +1,20 @@
 #ifndef GRAPHIC_FUNCTIONS_H
 #define GRAPHIC_FUNCTIONS_H
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
+#include "raylib.h"
 #include "general_functions.h"
+#include "motion_trajectory_functions.h"
+#include "utility_functions.h"
+
+
 
 /**
  * Draws a single planet as a filled circle with its name label above it.
  *
  * @param planet The planet structure containing type, position and radius fields
- * @param screen_width The width of the window in pixels
- * @param screen_height The height of the window in pixels
  *
  * Scaling:
  * - Position: divided by POSITION_SCALE (8e8 m/pixel), then offset to screen center
@@ -19,7 +26,7 @@
  *   - Asteroid:    Gray
  *   - Unknown:     White
  */
-void draw_planet(struct planet planet, int screen_width, int screen_height);
+void draw_planet(struct planet planet);
 
 /**
  * Draws all trajectory trails then all planets on top, so planets always
@@ -28,10 +35,10 @@ void draw_planet(struct planet planet, int screen_width, int screen_height);
  *
  * @param *planets_tab The table of planet structures to draw
  * @param num_planets The number of planets in the array
- * @param screen_width The width of the window in pixels
- * @param screen_height The height of the window in pixels
  */
-void draw_all_planets(struct planet *planets_tab, int num_planets, int screen_width, int screen_height);
+void draw_all_planets(struct planet *planets_tab, int num_planets);
+
+
 
 
 #endif

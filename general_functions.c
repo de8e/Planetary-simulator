@@ -1,8 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 #include <string.h>
+#include <stdbool.h>
+#include <math.h>
+#include "HUD.h"
+#include "raylib.h"
 #include "general_functions.h"
+#include "motion_trajectory_functions.h"
+#include "graphic_functions.h"
+#include "utility_functions.h"
+
 
 // Euclidean distances between all planets in a 2D space.
 // Returns a 2D matrix where distances[i][j] is the distance between planet i and j.
@@ -108,10 +115,10 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
         }
 
         // Check if planet is out of bounds (beyond 5x screen height in any direction)
-        if ((*planets_tab)[i].position[0] > 5 * SCREEN_HEIGHT || 
-            (*planets_tab)[i].position[0] < -5 * SCREEN_HEIGHT ||
-            (*planets_tab)[i].position[1] > 5 * SCREEN_HEIGHT || 
-            (*planets_tab)[i].position[1] < -5 * SCREEN_HEIGHT) {
+        if ((*planets_tab)[i].position[0] > 5 * SCREEN_HEIGHT*POSITION_SCALE || 
+            (*planets_tab)[i].position[0] < -5 * SCREEN_HEIGHT*POSITION_SCALE ||
+            (*planets_tab)[i].position[1] > 5 * SCREEN_HEIGHT*POSITION_SCALE || 
+            (*planets_tab)[i].position[1] < -5 * SCREEN_HEIGHT*POSITION_SCALE) {
             
             printf("Deleting planet '%s' (out of bounds at frame %d)\n", 
                    (*planets_tab)[i].name, frame_count);

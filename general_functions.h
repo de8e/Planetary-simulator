@@ -1,7 +1,24 @@
 #ifndef GENERAL_FUNCTIONS_H
 #define GENERAL_FUNCTIONS_H
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
+
 #define TRAIL_LENGTH 400
+#define SCREEN_WIDTH 720
+#define SCREEN_HEIGHT 720
+#define TIME_STEP 86400.0f // 1 day in seconds
+#define TOTAL_TIME 3.15e8f // 10 years in seconds
+// 1 pixel = POSITION_SCALE meters, sized so Mars's full orbit fits the 720px screen height
+#define POSITION_SCALE 8e8f
+// planet radii are scaled separately so the Sun (7e8 m) appears as ~70 pixels
+#define RADIUS_SCALE 1e7f
+#define MIN_DRAW_RADIUS 5
+
+
+
 
 /**
  * Represents a celestial body in the simulation.
@@ -85,11 +102,12 @@ float mass_planet(struct planet planet);
  * radius is missing (set to 0 at initialisation).
  * Also prints a warning for planets whose type is unrecognised.
  *
- * @param *planets_tab The table of planet structures to update
+ * @param **planets_tab The table of planet structures to update
  * @param *num_planets The number of planets in the array
  * @param frame_count The current frame number for logging purposes
+ * @param SCREEN_HEIGHT The height of the screen for boundary checking
  */
-void update_planets(struct planet *planets_tab, int *num_planets, int frame_count);
+void update_planets(struct planet **planets_tab, int *num_planets, int frame_count);
 
 /**
  * Appends the current position of each planet to its trail array.
