@@ -107,7 +107,7 @@ int main(void){
         ClearBackground(BLACK);
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
         
-        DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
+        DrawText(TextFormat("Time: %.2f years Frames: %d", t / (365.25f * 86400.0f), frame_count), 10, 10, 20, WHITE);
         DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
         DrawText(TextFormat("Current Speed: %dx", sim_speed), 10, 60, 20, GREEN);
         
@@ -128,7 +128,6 @@ int main(void){
         DrawText(speed_10x.text, speed_10x.rect.x + 13, speed_10x.rect.y + 8, 20, WHITE);
         
         t += TIME_STEP;
-        frame_count++;
 
         if(i % sim_speed == 0){
         ClearBackground(BLACK);
@@ -137,6 +136,7 @@ int main(void){
         DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
         DrawText("SIMULATION COMPLETE", SCREEN_WIDTH/2 - 100, SCREEN_HEIGHT/2, 20, GREEN);
         EndDrawing();
+        frame_count++;
         }
     }
     }
