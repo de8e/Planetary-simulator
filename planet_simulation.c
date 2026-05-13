@@ -22,7 +22,7 @@ int main(void){
         {"Mars",       "Rock Planet", 6e23, 3e6, {-2.3e11, 0}, {0, -1.7e4}, {0, 0}}
     };
     int num_planets = 4;
-    float sim_speed = 1.0f;
+    int sim_speed = 1;
     
     struct Button speed_1x = { {10, 110, 60, 30}, "1x", false };
     struct Button speed_2x = { {80, 110, 60, 30}, "2x", false };
@@ -41,6 +41,8 @@ int main(void){
 
     float t = 0.0f;
     while (!WindowShouldClose() && t <= TOTAL_TIME) {
+        for(int i = 0; i<sim_speed; i++){
+                
         mouse_pos = GetMousePosition();
         mouse_pressed = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
         
@@ -50,29 +52,30 @@ int main(void){
         update_button(&speed_10x, mouse_pos);
         
         if (is_button_pressed(speed_1x, mouse_pos, mouse_pressed)) {
-            sim_speed = 1.0f;
+            sim_speed = 1;
             printf("Speed set to 1x\n");
         }
         if (is_button_pressed(speed_2x, mouse_pos, mouse_pressed)) {
-            sim_speed = 2.0f;
+            sim_speed = 2;
             printf("Speed set to 2x\n");
         }
         if (is_button_pressed(speed_4x, mouse_pos, mouse_pressed)) {
-            sim_speed = 4.0f;
+            sim_speed = 4;
             printf("Speed set to 4x\n");
         }
         if (is_button_pressed(speed_10x, mouse_pos, mouse_pressed)) {
-            sim_speed = 10.0f;
+            sim_speed = 10;
             printf("Speed set to 10x\n");
         }
         
         // Apply speed multiplier to time step
-        float effective_dt = TIME_STEP * sim_speed;
+        // float effective_dt = TIME_STEP * sim_speed;
         
         acceleration(planets_tab, num_planets);
-        velocity(planets_tab, num_planets, effective_dt);
-        position(planets_tab, num_planets, effective_dt);
+        velocity(planets_tab, num_planets, TIME_STEP);
+        position(planets_tab, num_planets, TIME_STEP);
         update_trail(planets_tab, num_planets);
+        
         
         BeginDrawing();
         ClearBackground(BLACK);
@@ -80,36 +83,35 @@ int main(void){
         
         DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
         DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
-        DrawText(TextFormat("Current Speed: %.0fx", sim_speed), 10, 60, 20, GREEN);
+        DrawText(TextFormat("Current Speed: %dx", sim_speed), 10, 60, 20, GREEN);
         
         DrawRectangleRec(speed_1x.rect, speed_1x.is_hovered ? DARKGRAY : GRAY);
-        DrawRectangleLinesEx(speed_1x.rect, 2, (sim_speed == 1.0f) ? GREEN : WHITE);
+        DrawRectangleLinesEx(speed_1x.rect, 2, (sim_speed == 1) ? GREEN : WHITE);
         DrawText(speed_1x.text, speed_1x.rect.x + 20, speed_1x.rect.y + 8, 20, WHITE);
         
         DrawRectangleRec(speed_2x.rect, speed_2x.is_hovered ? DARKGRAY : GRAY);
-        DrawRectangleLinesEx(speed_2x.rect, 2, (sim_speed == 2.0f) ? GREEN : WHITE);
+        DrawRectangleLinesEx(speed_2x.rect, 2, (sim_speed == 2) ? GREEN : WHITE);
         DrawText(speed_2x.text, speed_2x.rect.x + 20, speed_2x.rect.y + 8, 20, WHITE);
         
         DrawRectangleRec(speed_4x.rect, speed_4x.is_hovered ? DARKGRAY : GRAY);
-        DrawRectangleLinesEx(speed_4x.rect, 2, (sim_speed == 4.0f) ? GREEN : WHITE);
+        DrawRectangleLinesEx(speed_4x.rect, 2, (sim_speed == 4) ? GREEN : WHITE);
         DrawText(speed_4x.text, speed_4x.rect.x + 20, speed_4x.rect.y + 8, 20, WHITE);
         
         DrawRectangleRec(speed_10x.rect, speed_10x.is_hovered ? DARKGRAY : GRAY);
-        DrawRectangleLinesEx(speed_10x.rect, 2, (sim_speed == 10.0f) ? GREEN : WHITE);
+        DrawRectangleLinesEx(speed_10x.rect, 2, (sim_speed == 10) ? GREEN : WHITE);
         DrawText(speed_10x.text, speed_10x.rect.x + 13, speed_10x.rect.y + 8, 20, WHITE);
         
-        EndDrawing();
+        
         t += TIME_STEP;
-    }
-
-    while (!WindowShouldClose()) {
-        BeginDrawing();
+        if(i % sim_speed == 0){
         ClearBackground(BLACK);
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
         DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
         DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
         DrawText("SIMULATION COMPLETE", SCREEN_WIDTH/2 - 100, SCREEN_HEIGHT/2, 20, GREEN);
         EndDrawing();
+        }
+    }
     }
     CloseWindow();    
     return 0;
