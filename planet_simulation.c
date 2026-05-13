@@ -18,13 +18,14 @@
 // The loop ends after TOTAL_TIME seconds of simulated time or when the window is closed.
 int main(void){
     //initialisation of planets through the HUD
-    struct planet planets_tab[10] = {
-        {"Pingo",  "Gas Giant", 1e30, 7e7, {0,       0}, {0,  -8.9e3}, {0, 0}},
-        {"Mingo",    "Gas Giant", 8e29, 6e7, {3e11,    0}, {0,  1.11e4}, {0, 0}},
-        {"Earth",      "Rock Planet", 5e24, 6e6, {-1.5e11, 0}, {0, -2.1e4}, {0, 0}},
-        {"Mars",       "Rock Planet", 6e23, 3e6, {-2.3e11, 0}, {0, -1.7e4}, {0, 0}}
-    };
-    int num_planets = 4;
+    {"Pingo",  "Gas Giant", 1e30, 7e7, {-3e7,       0}, {0,  -8.9e3}, {0, 0}},
+    {"Mingo",  "Gas Giant", 8e29, 6e7, {3e11,    0}, {0,  1.11e4}, {0, 0}},
+    {"Earth",  "Rock Planet", 5e24, 6e6, {-1.5e11, 0}, {0, -2.1e4}, {0, 0}},
+    {"Mars",   "Rock Planet", 6e23, 3e6, {-2.3e11, 0}, {0, -1.7e4}, {0, 0}},
+    {"Sidna sghir", "Asteroid", 1e20, 1e5, {0, 2e11}, {-2e4, 0}, {0, 0}},
+    {"Lmalik", "Star", 2e30, 7e8, {0, 0}, {0, 0}, {0, 0}};
+
+    int num_planets = 6;
     int sim_speed = 1;
     
     struct Button speed_1x = { {10, 110, 60, 30}, "1x", false };
