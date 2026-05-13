@@ -13,6 +13,9 @@
 #define TIME_STEP 86400.0f // 1 day in seconds
 #define TOTAL_TIME 3.15e8f // 10 years in seconds
 
+// Entry point: initializes the planet array and window, then runs the simulation loop which
+// updates physics, renders planets with their trails, and handles speed-control UI buttons.
+// The loop ends after TOTAL_TIME seconds of simulated time or when the window is closed.
 int main(void){
     //initialisation of planets through the HUD
     struct planet planets_tab[10] = {
