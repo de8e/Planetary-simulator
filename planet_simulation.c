@@ -48,14 +48,22 @@ int main(void){
         strcpy(planets_tab[i].type, types[i]);
         planets_tab[i].mass = masses[i];
         planets_tab[i].radius = radii[i];
-        planets_tab[i].position[0] = pos_x[i];
-        planets_tab[i].position[1] = pos_y[i];
-        planets_tab[i].velocity[0] = vel_x[i];
-        planets_tab[i].velocity[1] = vel_y[i];
-        planets_tab[i].acceleration[0] = 0;
-        planets_tab[i].acceleration[1] = 0;
+        planets_tab[i].position.x = pos_x[i];
+        planets_tab[i].position.y = pos_y[i];
+        planets_tab[i].velocity.x = vel_x[i];
+        planets_tab[i].velocity.y = vel_y[i];
+        planets_tab[i].acceleration.x = 0;
+        planets_tab[i].acceleration.y = 0;
     }
     
+    Camera2D camera = { 0 };
+    static Vector2 mousePrevPos = { 0 };
+    camera.zoom = 1.0f;  
+    camera.target = World_center(planets_tab, num_planets);
+    printf("Initial world center: (%.2f, %.2f)\n", camera.target.x, camera.target.y);
+    camera.offset = (Vector2){ GetScreenWidth() / 2, GetScreenHeight() / 2 }; 
+    camera.rotation = 0.0f;
+
     struct Button pause = { {10, 110, 60, 30}, "| |", false };
     struct Button speed_1x = { {70, 110, 60, 30}, "1x", false };
     struct Button speed_2x = { {130, 110, 60, 30}, "2x", false };
@@ -66,7 +74,7 @@ int main(void){
     bool mouse_pressed = false;
     
     InitWindow(SCREEN_WIDTH,SCREEN_HEIGHT, "Planetary Simulator");
-    SetTargetFPS(60);
+    SetTargetFPS(140);
 
     int frame_count = 0;
     float t = 0.0f;
@@ -74,7 +82,7 @@ int main(void){
     int last_speed = 1;
 
 
-    while (!WindowShouldClose() && t <= TOTAL_TIME) {
+    while (!WindowShouldClose() && t <= TOTAL_TIME && num_planets > 0) {
         
         mouse_pos = GetMousePosition();
         mouse_pressed = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
@@ -161,10 +169,32 @@ int main(void){
             }
         }
         frame_count++;
+
+        float wheel = GetMouseWheelMove();
+        if (wheel != 0) {
+            camera.zoom += wheel * 0.1f;  
+            if (camera.zoom < 0.1f) camera.zoom = 0.1f;  
+            if (camera.zoom > 10.0f) camera.zoom = 10.0f;  
+        }
         
+        
+        Vector2 mouseCurrentPos = GetMousePosition();
+
+        if (IsMouseButtonDown(MOUSE_LEFT_BUTTON)) {  
+            Vector2 delta = { 
+                mouseCurrentPos.x - mousePrevPos.x, 
+                mouseCurrentPos.y - mousePrevPos.y 
+            };
+            camera.target.x -= delta.x / camera.zoom;
+            camera.target.y -= delta.y / camera.zoom;
+        }
+        mousePrevPos = mouseCurrentPos;
+
         BeginDrawing();
         ClearBackground(BLACK);
+        BeginMode2D(camera);
         draw_all_planets(planets_tab, num_planets);
+        EndMode2D();
 
         DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
         DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
@@ -199,12 +229,27 @@ int main(void){
 
 
     while (!WindowShouldClose()) {
+
+        Vector2 mouseCurrentPos = GetMousePosition();
+        if (IsMouseButtonDown(MOUSE_LEFT_BUTTON)) {  
+            Vector2 delta = { 
+                mouseCurrentPos.x - mousePrevPos.x, 
+                mouseCurrentPos.y - mousePrevPos.y 
+            };
+            camera.target.x -= delta.x / camera.zoom;
+            camera.target.y -= delta.y / camera.zoom;
+        }
+        mousePrevPos = mouseCurrentPos;
+
         BeginDrawing();
         ClearBackground(BLACK);
+        BeginMode2D(camera);
         draw_all_planets(planets_tab, num_planets);
+        EndMode2D();
         DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
         DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
-        DrawText("SIMULATION COMPLETE", SCREEN_WIDTH/2 - 100, SCREEN_HEIGHT/2, 20, GREEN);
+        DrawText("SIMULATION COMPLETE", SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 20, GREEN);
+        
         EndDrawing();
     }
         

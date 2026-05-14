@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
+#include "raylib.h"
 
 #define TRAIL_LENGTH 400
 #define SCREEN_WIDTH 720
@@ -31,9 +32,9 @@ struct planet {
     char type[20];
     float mass;                       // kg  (0 = unknown, filled by update_planets)
     float radius;                     // m   (0 = unknown, filled by update_planets)
-    float position[2];                // m   {x, y}
-    float velocity[2];                // m/s {vx, vy}
-    float acceleration[2];            // m/s² {ax, ay}
+    Vector2 position;                 // m   {x, y}
+    Vector2 velocity;                // m/s {vx, vy}
+    Vector2 acceleration;            // m/s² {ax, ay}
     float trail[TRAIL_LENGTH][2];     // past positions, trail[0] is oldest
     int trail_count;                  // how many positions are stored so far
 };

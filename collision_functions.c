@@ -1,6 +1,11 @@
 #include <math.h>
 #include <stdlib.h>
 #include "collision_functions.h"
+#include "general_functions.h"
+#include "motion_trajectory_functions.h"
+#include "graphic_functions.h"
+#include "utility_functions.h"
+#include "raylib.h"
 
 
 // Scans all planet pairs and checks whether their radii overlap. Records each colliding pair
@@ -22,8 +27,8 @@ int detect_collisions(struct planet *planets_tab,
 
     for (int i = 0; i < num_planets; i++) {
         for (int j = i + 1; j < num_planets; j++) {
-            float dx = planets_tab[j].position[0] - planets_tab[i].position[0];
-            float dy = planets_tab[j].position[1] - planets_tab[i].position[1];
+            float dx = planets_tab[j].position.x - planets_tab[i].position.x;
+            float dy = planets_tab[j].position.y - planets_tab[i].position.y;
 
             float r2 = dx * dx + dy * dy;
             float r  = sqrtf(r2);
@@ -63,15 +68,15 @@ struct planet merge_two(struct planet a, struct planet b)
     }
 
 
-    r.position[0] = (a.mass * a.position[0] + b.mass * b.position[0]) / m_tot;
-    r.position[1] = (a.mass * a.position[1] + b.mass * b.position[1]) / m_tot;
+    r.position.x = (a.mass * a.position.x + b.mass * b.position.x) / m_tot;
+    r.position.y = (a.mass * a.position.y + b.mass * b.position.y) / m_tot;
 
 
-    float px = a.mass * a.velocity[0] + b.mass * b.velocity[0];
-    float py = a.mass * a.velocity[1] + b.mass * b.velocity[1];
+    float px = a.mass * a.velocity.x + b.mass * b.velocity.x;
+    float py = a.mass * a.velocity.y + b.mass * b.velocity.y;
 
-    r.velocity[0] = px / m_tot;
-    r.velocity[1] = py / m_tot;
+    r.velocity.x = px / m_tot;
+    r.velocity.y = py / m_tot;
 
     r.mass = m_tot;
 
@@ -85,8 +90,8 @@ struct planet merge_two(struct planet a, struct planet b)
         r.radius = cbrtf(vol_tot); 
     }
 
-    r.acceleration[0] = 0.0f;
-    r.acceleration[1] = 0.0f;
+    r.acceleration.x = 0.0f;
+    r.acceleration.y = 0.0f;
 
     //We keep the massive body's type
     if (b.mass > a.mass) {

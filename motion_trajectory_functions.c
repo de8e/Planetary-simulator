@@ -13,8 +13,8 @@ int acceleration(struct planet *planets_tab, int num_planets){
     }
 
     for (int i = 0; i < num_planets; i++) {
-        planets_tab[i].acceleration[0] = 0.0f;
-        planets_tab[i].acceleration[1] = 0.0f;
+        planets_tab[i].acceleration.x = 0.0f;
+        planets_tab[i].acceleration.y = 0.0f;
     }
 
     for (int i = 0; i < num_planets; i++) {
@@ -23,8 +23,8 @@ int acceleration(struct planet *planets_tab, int num_planets){
                 continue;
             }
 
-            float dx = planets_tab[j].position[0] - planets_tab[i].position[0];
-            float dy = planets_tab[j].position[1] - planets_tab[i].position[1];
+            float dx = planets_tab[j].position.x - planets_tab[i].position.x;
+            float dy = planets_tab[j].position.y - planets_tab[i].position.y;
 
             float r2 = dx * dx + dy * dy;
 
@@ -36,8 +36,8 @@ int acceleration(struct planet *planets_tab, int num_planets){
 
             float factor = G * planets_tab[j].mass / (r * r * r);
 
-            planets_tab[i].acceleration[0] += factor * dx;
-            planets_tab[i].acceleration[1] += factor * dy;
+            planets_tab[i].acceleration.x += factor * dx;
+            planets_tab[i].acceleration.y += factor * dy;
         }
     }
     return EXIT_SUCCESS;
@@ -50,8 +50,8 @@ int velocity(struct planet *planets_tab, int num_planets, float dt){
     }
 
     for (int i = 0; i < num_planets; i++) {
-        planets_tab[i].velocity[0] += planets_tab[i].acceleration[0] * dt;
-        planets_tab[i].velocity[1] += planets_tab[i].acceleration[1] * dt;
+        planets_tab[i].velocity.x += planets_tab[i].acceleration.x * dt;
+        planets_tab[i].velocity.y += planets_tab[i].acceleration.y * dt;
     }
     return EXIT_SUCCESS;
 }
@@ -63,8 +63,8 @@ int position(struct planet *planets_tab, int num_planets, float dt){
     }
 
     for (int i = 0; i < num_planets; i++) {
-        planets_tab[i].position[0] += planets_tab[i].velocity[0] * dt;
-        planets_tab[i].position[1] += planets_tab[i].velocity[1] * dt;
+        planets_tab[i].position.x += planets_tab[i].velocity.x * dt;
+        planets_tab[i].position.y += planets_tab[i].velocity.y * dt;
     }
     return EXIT_SUCCESS;
 }

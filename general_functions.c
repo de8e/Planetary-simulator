@@ -41,8 +41,8 @@ float** distance_planets(struct planet *planets_tab, int num_planets) {
     }
     for (int i = 0; i < num_planets; i++) {
         for (int j = 0; j < num_planets; j++) {
-            float dx = planets_tab[i].position[0] - planets_tab[j].position[0];
-            float dy = planets_tab[i].position[1] - planets_tab[j].position[1];
+            float dx = planets_tab[i].position.x - planets_tab[j].position.x;
+            float dy = planets_tab[i].position.y - planets_tab[j].position.y;
             distances[i][j] = sqrt(dx * dx + dy * dy );
         }
     }
@@ -115,10 +115,10 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
         }
 
         // Check if planet is out of bounds (beyond 5x screen height in any direction)
-        if ((*planets_tab)[i].position[0] > 5 * SCREEN_HEIGHT*POSITION_SCALE || 
-            (*planets_tab)[i].position[0] < -5 * SCREEN_HEIGHT*POSITION_SCALE ||
-            (*planets_tab)[i].position[1] > 5 * SCREEN_HEIGHT*POSITION_SCALE || 
-            (*planets_tab)[i].position[1] < -5 * SCREEN_HEIGHT*POSITION_SCALE) {
+        if ((*planets_tab)[i].position.x > 5 * SCREEN_HEIGHT*POSITION_SCALE || 
+            (*planets_tab)[i].position.x < -5 * SCREEN_HEIGHT*POSITION_SCALE ||
+            (*planets_tab)[i].position.y > 5 * SCREEN_HEIGHT*POSITION_SCALE || 
+            (*planets_tab)[i].position.y < -5 * SCREEN_HEIGHT*POSITION_SCALE) {
             
             printf("Deleting planet '%s' (out of bounds at frame %d)\n", 
                    (*planets_tab)[i].name, frame_count);
@@ -144,16 +144,16 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
 void update_trail(struct planet *planets_tab, int num_planets){
     for (int i = 0; i < num_planets; i++) {
         if (planets_tab[i].trail_count < TRAIL_LENGTH) {
-            planets_tab[i].trail[planets_tab[i].trail_count][0] = planets_tab[i].position[0];
-            planets_tab[i].trail[planets_tab[i].trail_count][1] = planets_tab[i].position[1];
+            planets_tab[i].trail[planets_tab[i].trail_count][0] = planets_tab[i].position.x;
+            planets_tab[i].trail[planets_tab[i].trail_count][1] = planets_tab[i].position.y;
             planets_tab[i].trail_count++;
         } else {
             for (int j = 0; j < TRAIL_LENGTH - 1; j++) {
                 planets_tab[i].trail[j][0] = planets_tab[i].trail[j + 1][0];
                 planets_tab[i].trail[j][1] = planets_tab[i].trail[j + 1][1];
             }
-            planets_tab[i].trail[TRAIL_LENGTH - 1][0] = planets_tab[i].position[0];
-            planets_tab[i].trail[TRAIL_LENGTH - 1][1] = planets_tab[i].position[1];
+            planets_tab[i].trail[TRAIL_LENGTH - 1][0] = planets_tab[i].position.x;
+            planets_tab[i].trail[TRAIL_LENGTH - 1][1] = planets_tab[i].position.y;
         }
     }
 }

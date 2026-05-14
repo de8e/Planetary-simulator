@@ -1,7 +1,7 @@
 #ifndef COLLISION_FUNCTIONS_H
 #define COLLISION_FUNCTIONS_H
 #include "general_functions.h"
-
+#include "raylib.h"
 
 /* Stores the indices of two planets that are colliding. */
 struct collision_pair{
