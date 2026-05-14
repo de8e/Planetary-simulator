@@ -9,7 +9,7 @@
 #include "utility_functions.h"
 
 //Draws the trajectory trail of a planet as a series of line segments.
-static void draw_trail(struct planet planet ){
+void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
     for (int i = 0; i < planet.trail_count - 1; i++) {
         int x1 = (int)(planet.trail[i][0] / POSITION_SCALE) + SCREEN_WIDTH / 2;
         int y1 = (int)(planet.trail[i][1] / POSITION_SCALE) + SCREEN_HEIGHT / 2;
@@ -20,7 +20,7 @@ static void draw_trail(struct planet planet ){
 }
 
 //Draws a planet in a circular shape according to its position, radius and type
-void draw_planet(struct planet planet){
+void draw_planet(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT){
     Color color;
     if (strcmp(planet.type, "Star") == 0) {
         color = YELLOW;
@@ -45,15 +45,15 @@ void draw_planet(struct planet planet){
 }
 
 //Draws all planets in the planets_tab array by calling draw_planet for each of them.
-void draw_all_planets(struct planet *planets_tab, int num_planets){
+void draw_all_planets(struct planet *planets_tab, int num_planets, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
     if (planets_tab == NULL || num_planets <= 0) {
         return;
     }
     for (int i = 0; i < num_planets; i++) {
-        draw_trail(planets_tab[i]);
+        draw_trail(planets_tab[i], SCREEN_WIDTH, SCREEN_HEIGHT);
     }
     for (int i = 0; i < num_planets; i++) {
-        draw_planet(planets_tab[i]);
+        draw_planet(planets_tab[i], SCREEN_WIDTH, SCREEN_HEIGHT);
     }
 }
 

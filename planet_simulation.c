@@ -73,6 +73,8 @@ int main(void){
     struct Vector2 mouse_pos;
     bool mouse_pressed = false;
     
+    int SCREEN_WIDTH = GetScreenWidth();
+    int SCREEN_HEIGHT = GetScreenHeight();
     InitWindow(SCREEN_WIDTH,SCREEN_HEIGHT, "Planetary Simulator");
     SetTargetFPS(140);
 
@@ -84,83 +86,17 @@ int main(void){
 
     while (!WindowShouldClose() && t <= TOTAL_TIME && num_planets > 0) {
         
+        SCREEN_WIDTH = GetScreenWidth();
+        SCREEN_HEIGHT = GetScreenHeight();
         mouse_pos = GetMousePosition();
         mouse_pressed = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
 
-        //pause through space bar
-        if (IsKeyPressed(KEY_SPACE)) {
-            if (sim_speed == 0) {
-                // Unpause - restore last speed
-                sim_speed = last_speed;
-                printf("Resumed at %dx speed\n", sim_speed);
-            } else {
-                // Pause - remember current speed
-                last_speed = sim_speed;
-                sim_speed = 0;
-                printf("Simulation paused (space bar)\n");
-            }
-        }
-        if (IsKeyPressed(KEY_RIGHT)) {
-            if(sim_speed == 0) {
-                sim_speed = 1;
-            }
-            else if (sim_speed == 1) {
-                sim_speed = 2;
-            }
-            else if (sim_speed == 2) {
-                sim_speed = 4;
-            }
-            else if (sim_speed == 4) {
-                sim_speed = 10;
-            }
-            printf("Speed set to %dx (right arrow)\n", sim_speed);
-        }
-        if (IsKeyPressed(KEY_LEFT)) {
-            if(sim_speed == 10) {
-                sim_speed = 4;
-            }
-            else if (sim_speed == 4) {
-                sim_speed = 2;
-            }
-            else if (sim_speed == 2) {
-                sim_speed = 1;
-            }
-            else if (sim_speed == 1) {
-                sim_speed = 0;
-            }
-            printf("Speed set to %dx (left arrow)\n", sim_speed);
-        }
+        sim_speed_control(&sim_speed, &last_speed, mouse_pos, mouse_pressed, pause, speed_1x, speed_2x, speed_4x, speed_10x);
 
-
-        update_button(&pause, mouse_pos);
-        update_button(&speed_1x, mouse_pos);
-        update_button(&speed_2x, mouse_pos);
-        update_button(&speed_4x, mouse_pos);
-        update_button(&speed_10x, mouse_pos);
         
-        if (is_button_pressed(pause, mouse_pos, mouse_pressed)) {
-            sim_speed = 0;
-            printf("Simulation paused\n");
-        }
-        if (is_button_pressed(speed_1x, mouse_pos, mouse_pressed)) {
-            sim_speed = 1;
-            printf("Speed set to 1x\n");
-        }
-        if (is_button_pressed(speed_2x, mouse_pos, mouse_pressed)) {
-            sim_speed = 2;
-            printf("Speed set to 2x\n");
-        }
-        if (is_button_pressed(speed_4x, mouse_pos, mouse_pressed)) {
-            sim_speed = 4;
-            printf("Speed set to 4x\n");
-        }
-        if (is_button_pressed(speed_10x, mouse_pos, mouse_pressed)) {
-            sim_speed = 10;
-            printf("Speed set to 10x\n");
-        }
         if (sim_speed != 0) {
             for (int step = 0; step < sim_speed; step++) {
-            update_planets(&planets_tab, &num_planets, frame_count);
+            update_planets(&planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
             acceleration(planets_tab, num_planets);
             velocity(planets_tab, num_planets, TIME_STEP);
             position(planets_tab, num_planets, TIME_STEP);
@@ -193,7 +129,7 @@ int main(void){
         BeginDrawing();
         ClearBackground(BLACK);
         BeginMode2D(camera);
-        draw_all_planets(planets_tab, num_planets);
+        draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
         EndMode2D();
 
         DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
@@ -230,6 +166,13 @@ int main(void){
 
     while (!WindowShouldClose()) {
 
+        float wheel = GetMouseWheelMove();
+        if (wheel != 0) {
+            camera.zoom += wheel * 0.1f;  
+            if (camera.zoom < 0.1f) camera.zoom = 0.1f;  
+            if (camera.zoom > 10.0f) camera.zoom = 10.0f;  
+        }
+
         Vector2 mouseCurrentPos = GetMousePosition();
         if (IsMouseButtonDown(MOUSE_LEFT_BUTTON)) {  
             Vector2 delta = { 
@@ -244,11 +187,11 @@ int main(void){
         BeginDrawing();
         ClearBackground(BLACK);
         BeginMode2D(camera);
-        draw_all_planets(planets_tab, num_planets);
+        draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT );
         EndMode2D();
         DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
         DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
-        DrawText("SIMULATION COMPLETE", SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 20, GREEN);
+        DrawText("SIMULATION COMPLETE", SCREEN_WIDTH / 2 - 250, SCREEN_HEIGHT / 2, 40, GREEN);
         
         EndDrawing();
     }

@@ -16,3 +16,74 @@ void update_button( struct Button* button, struct Vector2 mouse_pos) {
 bool is_button_pressed(struct Button button, struct Vector2 mouse_pos, bool mouse_pressed) {
     return (button.is_hovered && mouse_pressed);
 }
+
+void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos, bool mouse_pressed, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x) {
+    if (IsKeyPressed(KEY_SPACE)) {
+            if (*sim_speed == 0) {
+                // Unpause - restore last speed
+                *sim_speed = *last_speed;
+                printf("Resumed at %dx speed\n", *sim_speed);
+            } else {
+                // Pause - remember current speed
+                *last_speed = *sim_speed;
+                *sim_speed = 0;
+                printf("Simulation paused (space bar)\n");
+            }
+        }
+    if (IsKeyPressed(KEY_RIGHT)) {
+        if(*sim_speed == 0) {
+            *sim_speed = 1;
+        }
+        else if ( *sim_speed == 1) {
+            *sim_speed = 2;
+        }
+        else if (*sim_speed == 2) {
+            *sim_speed = 4;
+        }
+        else if (*sim_speed == 4) {
+            *sim_speed = 10;
+        }
+        printf("Speed set to %dx (right arrow)\n", *sim_speed);
+    }
+    if (IsKeyPressed(KEY_LEFT)) {
+        if(*sim_speed == 10) {
+            *sim_speed = 4;
+        }
+        else if (*sim_speed == 4) {
+            *sim_speed = 2;
+        }
+        else if (*sim_speed == 2) {
+            *sim_speed = 1;
+        }
+        else if (*sim_speed == 1) {
+            *sim_speed = 0;
+        }
+        printf("Speed set to %dx (left arrow)\n", *sim_speed);
+    }
+    update_button(&pause, mouse_pos);
+    update_button(&speed_1x, mouse_pos);
+    update_button(&speed_2x, mouse_pos);
+    update_button(&speed_4x, mouse_pos);
+    update_button(&speed_10x, mouse_pos);
+    
+    if (is_button_pressed(pause, mouse_pos, mouse_pressed)) {
+        *sim_speed = 0;
+        printf("Simulation paused\n");
+    }
+    if (is_button_pressed(speed_1x, mouse_pos, mouse_pressed)) {
+        *sim_speed = 1;
+        printf("Speed set to 1x\n");
+    }
+    if (is_button_pressed(speed_2x, mouse_pos, mouse_pressed)) {
+        *sim_speed = 2;
+        printf("Speed set to 2x\n");
+    }
+    if (is_button_pressed(speed_4x, mouse_pos, mouse_pressed)) {
+        *sim_speed = 4;
+        printf("Speed set to 4x\n");
+    }
+    if (is_button_pressed(speed_10x, mouse_pos, mouse_pressed)) {
+        *sim_speed = 10;
+        printf("Speed set to 10x\n");
+    }
+}

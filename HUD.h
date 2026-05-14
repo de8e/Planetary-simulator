@@ -36,4 +36,20 @@ void update_button(struct Button* button, struct Vector2 mouse_pos);
  */
 bool is_button_pressed(struct Button button, struct Vector2 mouse_pos, bool mouse_pressed);
 
+/**
+ * Handles user input for controlling the simulation speed. 
+ * Space bar toggles pause/resume, right arrow increases speed, left arrow decreases speed.
+ *
+ * @param sim_speed Pointer to the current simulation speed multiplier (0 = paused, 1 = normal, etc.)
+ * @param last_speed Pointer to store the last non-zero speed for resuming after pause
+ * @param mouse_pos The current position of the mouse cursor as a Vector2
+ * @param mouse_pressed A boolean indicating whether the mouse button is currently pressed
+ * @param pause The Button struct for the pause button (not used in current implementation but can be extended for GUI controls)
+ * @param speed_1x The Button struct for the 1x speed button
+ * @param speed_2x The Button struct for the 2x speed button
+ * @param speed_4x The Button struct for the 4x speed button
+ * @param speed_10x The Button struct for the 10x speed button
+ */
+void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos, bool mouse_pressed, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x);
+
 #endif

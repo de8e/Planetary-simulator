@@ -96,7 +96,7 @@ float mass_planet(struct planet planet) {
 }
 
 //Completes the planet structure by calculating missing radius or mass values based on the type and known values. Also checks for unknown types and prints a warning.
-void update_planets(struct planet **planets_tab, int *num_planets, int frame_count) {
+void update_planets(struct planet **planets_tab, int *num_planets, int frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
     int i = 0;
     while (i < *num_planets) {
         // Check for unknown type and print warning
@@ -120,8 +120,8 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
             (*planets_tab)[i].position.y > 5 * SCREEN_HEIGHT*POSITION_SCALE || 
             (*planets_tab)[i].position.y < -5 * SCREEN_HEIGHT*POSITION_SCALE) {
             
-            printf("Deleting planet '%s' (out of bounds at frame %d)\n", 
-                   (*planets_tab)[i].name, frame_count);
+            printf("Deleting planet '%s' (out of bounds at frame %d), remaining planets number: %d\n", 
+                   (*planets_tab)[i].name, frame_count, *num_planets);
             
             (*planets_tab)[i] = (*planets_tab)[(*num_planets) - 1];
             (*num_planets)--;

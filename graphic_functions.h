@@ -15,6 +15,8 @@
  * Draws a single planet as a filled circle with its name label above it.
  *
  * @param planet The planet structure containing type, position and radius fields
+ * @param SCREEN_WIDTH The width of the screen for coordinate transformation
+ * @param SCREEN_HEIGHT The height of the screen for coordinate transformation
  *
  * Scaling:
  * - Position: divided by POSITION_SCALE (8e8 m/pixel), then offset to screen center
@@ -26,7 +28,7 @@
  *   - Asteroid:    Gray
  *   - Unknown:     White
  */
-void draw_planet(struct planet planet);
+void draw_planet(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 
 /**
  * Draws all trajectory trails then all planets on top, so planets always
@@ -35,8 +37,22 @@ void draw_planet(struct planet planet);
  *
  * @param *planets_tab The table of planet structures to draw
  * @param num_planets The number of planets in the array
+ * @param SCREEN_WIDTH The width of the screen for coordinate transformation
+ * @param SCREEN_HEIGHT The height of the screen for coordinate transformation
  */
-void draw_all_planets(struct planet *planets_tab, int num_planets);
+void draw_all_planets(struct planet *planets_tab, int num_planets, int SCREEN_WIDTH, int SCREEN_HEIGHT);
+
+/**
+ * Draws the trajectory trail of a planet as a series of line segments.
+ * Each segment connects two consecutive points in the planet's trail array.
+ *
+ * @param planet The planet structure containing the trail array and count
+ * @param SCREEN_WIDTH The width of the screen for coordinate transformation
+ * @param SCREEN_HEIGHT The height of the screen for coordinate transformation
+ *
+ */
+void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT);
+
 
 /**
  * Calculates the center of the world by averaging the positions of all planets.

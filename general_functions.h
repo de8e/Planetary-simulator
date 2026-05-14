@@ -8,8 +8,7 @@
 #include "raylib.h"
 
 #define TRAIL_LENGTH 400
-#define SCREEN_WIDTH 720
-#define SCREEN_HEIGHT 1280
+
 #define TIME_STEP 86400.0f // 1 day in seconds
 #define TOTAL_TIME 3.15e8f // 10 years in seconds
 // 1 pixel = POSITION_SCALE meters, sized so Mars's full orbit fits the 720px screen height
@@ -107,8 +106,9 @@ float mass_planet(struct planet planet);
  * @param *num_planets The number of planets in the array
  * @param frame_count The current frame number for logging purposes
  * @param SCREEN_HEIGHT The height of the screen for boundary checking
+ * @param SCREEN_WIDTH The width of the screen for boundary checking
  */
-void update_planets(struct planet **planets_tab, int *num_planets, int frame_count);
+void update_planets(struct planet **planets_tab, int *num_planets, int frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 
 /**
  * Appends the current position of each planet to its trail array.
