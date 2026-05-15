@@ -73,10 +73,11 @@ int main(void){
     struct Vector2 mouse_pos;
     bool mouse_pressed = false;
     
+    
+    InitWindow(600,800, "Planetary Simulator");
     int SCREEN_WIDTH = GetScreenWidth();
     int SCREEN_HEIGHT = GetScreenHeight();
-    InitWindow(SCREEN_WIDTH,SCREEN_HEIGHT, "Planetary Simulator");
-    SetTargetFPS(140);
+    SetTargetFPS(60);
 
     int frame_count = 0;
     float t = 0.0f;
@@ -92,19 +93,8 @@ int main(void){
         mouse_pressed = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
 
         sim_speed_control(&sim_speed, &last_speed, mouse_pos, mouse_pressed, pause, speed_1x, speed_2x, speed_4x, speed_10x);
-
-        
-        if (sim_speed != 0) {
-            for (int step = 0; step < sim_speed; step++) {
-            update_planets(&planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
-            acceleration(planets_tab, num_planets);
-            velocity(planets_tab, num_planets, TIME_STEP);
-            position(planets_tab, num_planets, TIME_STEP);
-            update_trail(planets_tab, num_planets);
-            t += TIME_STEP;
-            }
-        }
-        frame_count++;
+        simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
+        print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         float wheel = GetMouseWheelMove();
         if (wheel != 0) {

@@ -17,6 +17,7 @@ bool is_button_pressed(struct Button button, struct Vector2 mouse_pos, bool mous
     return (button.is_hovered && mouse_pressed);
 }
 
+//Controls the simulation speed based on user input mouse or button clicks 
 void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos, bool mouse_pressed, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x) {
     if (IsKeyPressed(KEY_SPACE)) {
             if (*sim_speed == 0) {

@@ -121,4 +121,16 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
  */
 void update_trail(struct planet *planets_tab, int num_planets);
 
+/**
+    * Advances the simulation by one time step, updating all planets' accelerations, velocities and positions, then checking for collisions and out-of-bounds planets.
+    * @param *planets_tab The table of planet structures to update
+    * @param num_planets The number of planets in the array
+    * @param sim_speed The current simulation speed multiplier (0 for pause, 1 for normal, etc.)
+    * @param *frame_count Pointer to the current frame count, incremented by this function
+    * @param SCREEN_WIDTH The width of the screen for boundary checking
+    * @param SCREEN_HEIGHT The height of the screen for boundary checking
+    * @param *t Pointer to the current simulation time in seconds, incremented by this function based on TIME_STEP
+ */
+void simulate_frame(struct planet *planets_tab, int *num_planets, int sim_speed, int *frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT, float *t);
+
 #endif

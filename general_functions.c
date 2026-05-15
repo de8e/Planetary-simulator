@@ -99,7 +99,7 @@ float mass_planet(struct planet planet) {
 void update_planets(struct planet **planets_tab, int *num_planets, int frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
     int i = 0;
     while (i < *num_planets) {
-        // Check for unknown type and print warning
+        // Check for unknown type
         if (density_planet((*planets_tab)[i]) == 0) {
             printf("Warning: planet '%s' has unknown type '%s', cannot calculate density\n", 
                    (*planets_tab)[i].name, (*planets_tab)[i].type);
@@ -114,23 +114,28 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
             (*planets_tab)[i].mass = mass_planet((*planets_tab)[i]); 
         }
 
-        // Check if planet is out of bounds (beyond 5x screen height in any direction)
-        if ((*planets_tab)[i].position.x > 5 * SCREEN_HEIGHT*POSITION_SCALE || 
-            (*planets_tab)[i].position.x < -5 * SCREEN_HEIGHT*POSITION_SCALE ||
-            (*planets_tab)[i].position.y > 5 * SCREEN_HEIGHT*POSITION_SCALE || 
-            (*planets_tab)[i].position.y < -5 * SCREEN_HEIGHT*POSITION_SCALE) {
+        // Check bounds
+        if ((*planets_tab)[i].position.x > 5 * SCREEN_HEIGHT * POSITION_SCALE || 
+            (*planets_tab)[i].position.x < -5 * SCREEN_HEIGHT * POSITION_SCALE ||
+            (*planets_tab)[i].position.y > 5 * SCREEN_HEIGHT * POSITION_SCALE || 
+            (*planets_tab)[i].position.y < -5 * SCREEN_HEIGHT * POSITION_SCALE) {
             
-            printf("Deleting planet '%s' (out of bounds at frame %d), remaining planets number: %d\n", 
-                   (*planets_tab)[i].name, frame_count, *num_planets);
+            printf("Deleting planet '%s' (out of bounds at frame %d)\n", 
+                   (*planets_tab)[i].name, frame_count);
             
             (*planets_tab)[i] = (*planets_tab)[(*num_planets) - 1];
             (*num_planets)--;
-            
-            struct planet *temp = realloc(*planets_tab, (*num_planets) * sizeof(struct planet));
-            if (temp == NULL && *num_planets > 0) {
-                printf("Error: realloc failed at frame %d\n", frame_count);
+    
+            if (*num_planets > 0) {
+                struct planet *temp = realloc(*planets_tab, (*num_planets) * sizeof(struct planet));
+                if (temp == NULL) {
+                    printf("Error: realloc failed at frame %d\n", frame_count);
+                } else {
+                    *planets_tab = temp;
+                }
             } else {
-                *planets_tab = temp;
+                free(*planets_tab);
+                *planets_tab = NULL;
             }
         } else {
             i++;  
@@ -157,3 +162,19 @@ void update_trail(struct planet *planets_tab, int num_planets){
         }
     }
 }
+
+//Simulates the current frame by updating planet properties, calculating accelerations, velocities and positions based on the time step. Also updates the trail of each planet.
+void simulate_frame(struct planet *planets_tab, int *num_planets, int sim_speed, int *frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT, float *t) {
+    if (sim_speed != 0) {
+        for (int step = 0; step < sim_speed; step++) {
+            update_planets(&planets_tab, num_planets, *frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
+            acceleration(planets_tab, *num_planets);
+            velocity(planets_tab, *num_planets, TIME_STEP);
+            position(planets_tab, *num_planets, TIME_STEP);
+            update_trail(planets_tab, *num_planets);
+            *t += TIME_STEP;
+        }
+    }
+    (*frame_count)++;
+}
+    
