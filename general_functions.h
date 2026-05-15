@@ -101,7 +101,8 @@ float mass_planet(struct planet planet);
  * Completes each planet in the array by computing whichever of mass or
  * radius is missing (set to 0 at initialisation).
  * Also prints a warning for planets whose type is unrecognised.
- *
+ * checks if any planet has moved out of bounds (beyond 5 times the screen height in either direction) and deletes it from the simulation, printing a message with the frame
+ * only uses realloc if there are still planets in the universe;
  * @param **planets_tab The table of planet structures to update
  * @param *num_planets The number of planets in the array
  * @param frame_count The current frame number for logging purposes

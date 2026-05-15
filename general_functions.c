@@ -96,6 +96,7 @@ float mass_planet(struct planet planet) {
 }
 
 //Completes the planet structure by calculating missing radius or mass values based on the type and known values. Also checks for unknown types and prints a warning.
+//also deletes planets that go out of bounds and prints a message when this happens with the frame when it happened. The bounds are set to 5 times the screen height in either direction.
 void update_planets(struct planet **planets_tab, int *num_planets, int frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
     int i = 0;
     while (i < *num_planets) {
