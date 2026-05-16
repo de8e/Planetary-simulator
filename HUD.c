@@ -89,6 +89,7 @@ void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos
     }
 }
 
+//zooms the camera based on the mouse wheel on the world potistion of the cursor 
 void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel) {
     if (wheel != 0) {
         Vector2 mouseWorldPosBefore = GetScreenToWorld2D(mouseCurrentPos, *camera);
