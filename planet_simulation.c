@@ -64,6 +64,7 @@ int main(void){
     camera.offset = (Vector2){ GetScreenWidth() / 2, GetScreenHeight() / 2 }; 
     camera.rotation = 0.0f;
 
+    struct Button play = { {10, 110, 60, 30}, ">>", false };
     struct Button pause = { {10, 110, 60, 30}, "| |", false };
     struct Button speed_1x = { {70, 110, 60, 30}, "1x", false };
     struct Button speed_2x = { {130, 110, 60, 30}, "2x", false };
@@ -91,7 +92,7 @@ int main(void){
         mouse_pressed = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
         float wheel = GetMouseWheelMove();
 
-        sim_speed_control(&sim_speed, &last_speed, mouseCurrentPos, mouse_pressed, pause, speed_1x, speed_2x, speed_4x, speed_10x);
+        sim_speed_control(&sim_speed, &last_speed, mouseCurrentPos, mouse_pressed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
         simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
         print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
@@ -105,7 +106,7 @@ int main(void){
         BeginMode2D(camera);
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
         EndMode2D();
-        draw_text_during_simulation(t, sim_speed, pause, speed_1x, speed_2x, speed_4x, speed_10x);
+        draw_text_during_simulation(t, sim_speed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
 
         EndDrawing();
     }

@@ -18,8 +18,16 @@ bool is_button_pressed(struct Button button, struct Vector2 mouse_pos, bool mous
 }
 
 //Controls the simulation speed based on user input mouse or button clicks 
-void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos, bool mouse_pressed, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x) {
-    if (IsKeyPressed(KEY_SPACE)) {
+void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos, bool mouse_pressed, struct Button play, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x) {
+    
+    update_button(&play, mouse_pos);
+    update_button(&pause, mouse_pos);
+    update_button(&speed_1x, mouse_pos);
+    update_button(&speed_2x, mouse_pos);
+    update_button(&speed_4x, mouse_pos);
+    update_button(&speed_10x, mouse_pos);
+    
+    if (IsKeyPressed(KEY_SPACE) || is_button_pressed(play, mouse_pos, mouse_pressed) || is_button_pressed(pause, mouse_pos, mouse_pressed)) {
             if (*sim_speed == 0) {
                 // Unpause - restore last speed
                 *sim_speed = *last_speed;
@@ -61,16 +69,7 @@ void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos
         }
         printf("Speed set to %dx (left arrow)\n", *sim_speed);
     }
-    update_button(&pause, mouse_pos);
-    update_button(&speed_1x, mouse_pos);
-    update_button(&speed_2x, mouse_pos);
-    update_button(&speed_4x, mouse_pos);
-    update_button(&speed_10x, mouse_pos);
     
-    if (is_button_pressed(pause, mouse_pos, mouse_pressed)) {
-        *sim_speed = 0;
-        printf("Simulation paused\n");
-    }
     if (is_button_pressed(speed_1x, mouse_pos, mouse_pressed)) {
         *sim_speed = 1;
         printf("Speed set to 1x\n");
@@ -116,18 +115,22 @@ void pan(Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool 
     *mousePrevPos = mouseCurrentPos;
 }
 
-void draw_text_during_simulation(float t, int sim_speed, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x) {
+void draw_text_during_simulation(float t, int sim_speed, struct Button play, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x) {
     DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
     DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
     if (sim_speed == 0) {
         DrawText("PAUSED", 10, 60, 20, RED);
+
+        DrawRectangleRec(play.rect, play.is_hovered ? DARKGRAY : GRAY);
+        DrawRectangleLinesEx(play.rect, 2, (sim_speed == 0) ? RED : WHITE);
+        DrawText(play.text, play.rect.x + 20, play.rect.y + 8, 20, WHITE);
     }
     else {
         DrawText(TextFormat("Current Speed: %dx", sim_speed), 10, 60, 20, GREEN);
+        DrawRectangleRec(pause.rect, pause.is_hovered ? DARKGRAY : GRAY);
+        DrawRectangleLinesEx(pause.rect, 2, (sim_speed == 0) ? GREEN : WHITE);
+        DrawText(pause.text, pause.rect.x + 20, pause.rect.y + 8, 20, WHITE);
     }
-    DrawRectangleRec(pause.rect, pause.is_hovered ? DARKGRAY : GRAY);
-    DrawRectangleLinesEx(pause.rect, 2, (sim_speed == 0) ? GREEN : WHITE);
-    DrawText(pause.text, pause.rect.x + 20, pause.rect.y + 8, 20, WHITE);
 
     DrawRectangleRec(speed_1x.rect, speed_1x.is_hovered ? DARKGRAY : GRAY);
     DrawRectangleLinesEx(speed_1x.rect, 2, (sim_speed == 1) ? GREEN : WHITE);

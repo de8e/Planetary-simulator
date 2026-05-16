@@ -44,13 +44,14 @@ bool is_button_pressed(struct Button button, struct Vector2 mouse_pos, bool mous
  * @param last_speed Pointer to store the last non-zero speed for resuming after pause
  * @param mouse_pos The current position of the mouse cursor as a Vector2
  * @param mouse_pressed A boolean indicating whether the mouse button is currently pressed
- * @param pause The Button struct for the pause button (not used in current implementation but can be extended for GUI controls)
+ * @param play The Button struct for the play button
+ * @param pause The Button struct for the pause button 
  * @param speed_1x The Button struct for the 1x speed button
  * @param speed_2x The Button struct for the 2x speed button
  * @param speed_4x The Button struct for the 4x speed button
  * @param speed_10x The Button struct for the 10x speed button
  */
-void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos, bool mouse_pressed, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x);
+void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos, bool mouse_pressed,  struct Button play, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x);
 
 /**
  * zooms the camera based on mouse wheel input, keeping the world position under the cursor fixed.
@@ -77,13 +78,14 @@ void pan(Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool 
  *
  * @param t The current simulation time in seconds
  * @param sim_speed The current simulation speed multiplier (0 = paused, 1 = normal, etc.)
+ * @param play The Button struct for the play button
  * @param pause The Button struct for the pause button
  * @param speed_1x The Button struct for the 1x speed button
  * @param speed_2x The Button struct for the 2x speed button
  * @param speed_4x The Button struct for the 4x speed button
  * @param speed_10x The Button struct for the 10x speed button
  */
-void draw_text_during_simulation(float t, int sim_speed, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x);
+void draw_text_during_simulation(float t, int sim_speed, struct Button play, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x);
 
 /**
  *checks if the mouse cursor is currently over the planet
