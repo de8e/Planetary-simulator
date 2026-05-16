@@ -99,6 +99,7 @@ int main(void){
         Vector2 mouseCurrentPos = GetMousePosition();
 
         float wheel = GetMouseWheelMove();
+
         zoom_control(&camera, mouseCurrentPos, wheel);
         
         
@@ -153,14 +154,11 @@ int main(void){
 
     while (!WindowShouldClose()) {
 
-        float wheel = GetMouseWheelMove();
-        if (wheel != 0) {
-            camera.zoom += wheel * 0.1f;  
-            if (camera.zoom < 0.1f) camera.zoom = 0.1f;  
-            if (camera.zoom > 10.0f) camera.zoom = 10.0f;  
-        }
-
         Vector2 mouseCurrentPos = GetMousePosition();
+        float wheel = GetMouseWheelMove();
+        zoom_control(&camera, mouseCurrentPos, wheel);
+
+        
         if (IsMouseButtonDown(MOUSE_LEFT_BUTTON)) {  
             Vector2 delta = { 
                 mouseCurrentPos.x - mousePrevPos.x, 
