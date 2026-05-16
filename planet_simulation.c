@@ -72,7 +72,6 @@ int main(void){
     Vector2 mousePrevPos = { 0 };
     bool mouse_pressed = false;
     
-    
     InitWindow(600,800, "Planetary Simulator");
     int SCREEN_WIDTH = GetScreenWidth();
     int SCREEN_HEIGHT = GetScreenHeight();
@@ -83,44 +82,42 @@ int main(void){
     int sim_speed = 1;
     int last_speed = 1;
 
-
     while (!WindowShouldClose() && t <= TOTAL_TIME && num_planets > 0) {
         
         SCREEN_WIDTH = GetScreenWidth();
         SCREEN_HEIGHT = GetScreenHeight();
         Vector2 mouseCurrentPos = GetMousePosition();
         mouse_pressed = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
+        float wheel = GetMouseWheelMove();
 
         sim_speed_control(&sim_speed, &last_speed, mouseCurrentPos, mouse_pressed, pause, speed_1x, speed_2x, speed_4x, speed_10x);
         simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
         print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
-        float wheel = GetMouseWheelMove();
-
         zoom_control(&camera, mouseCurrentPos, wheel);
-        
         pan(&camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
         
         BeginDrawing();
+
         ClearBackground(BLACK);
         BeginMode2D(camera);
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
         EndMode2D();
         draw_text_during_simulation(t, sim_speed, pause, speed_1x, speed_2x, speed_4x, speed_10x);
-        
+
         EndDrawing();
     }
-
 
     while (!WindowShouldClose()) {
 
         Vector2 mouseCurrentPos = GetMousePosition();
         float wheel = GetMouseWheelMove();
-        zoom_control(&camera, mouseCurrentPos, wheel);
 
+        zoom_control(&camera, mouseCurrentPos, wheel);
         pan(&camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
 
         BeginDrawing();
+
         ClearBackground(BLACK);
         BeginMode2D(camera);
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT );
@@ -131,8 +128,7 @@ int main(void){
         
         EndDrawing();
     }
-        
         free(planets_tab);
         CloseWindow();
         return 0;
-    }
+}
