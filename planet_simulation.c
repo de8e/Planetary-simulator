@@ -70,7 +70,6 @@ int main(void){
     struct Button speed_10x = { {250, 110, 60, 30}, "10x", false };
     
     Vector2 mousePrevPos = { 0 };
-    Vector2 mouse_pos;
     bool mouse_pressed = false;
     
     
@@ -89,31 +88,19 @@ int main(void){
         
         SCREEN_WIDTH = GetScreenWidth();
         SCREEN_HEIGHT = GetScreenHeight();
-        mouse_pos = GetMousePosition();
+        Vector2 mouseCurrentPos = GetMousePosition();
         mouse_pressed = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
 
-        sim_speed_control(&sim_speed, &last_speed, mouse_pos, mouse_pressed, pause, speed_1x, speed_2x, speed_4x, speed_10x);
+        sim_speed_control(&sim_speed, &last_speed, mouseCurrentPos, mouse_pressed, pause, speed_1x, speed_2x, speed_4x, speed_10x);
         simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
         print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
-
-        Vector2 mouseCurrentPos = GetMousePosition();
 
         float wheel = GetMouseWheelMove();
 
         zoom_control(&camera, mouseCurrentPos, wheel);
         
+        pan(&camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
         
-
-        if (IsMouseButtonDown(MOUSE_LEFT_BUTTON)) {  
-            Vector2 delta = { 
-                mouseCurrentPos.x - mousePrevPos.x, 
-                mouseCurrentPos.y - mousePrevPos.y 
-            };
-            camera.target.x -= delta.x / camera.zoom;
-            camera.target.y -= delta.y / camera.zoom;
-        }
-        mousePrevPos = mouseCurrentPos;
-
         BeginDrawing();
         ClearBackground(BLACK);
         BeginMode2D(camera);
@@ -158,16 +145,7 @@ int main(void){
         float wheel = GetMouseWheelMove();
         zoom_control(&camera, mouseCurrentPos, wheel);
 
-        
-        if (IsMouseButtonDown(MOUSE_LEFT_BUTTON)) {  
-            Vector2 delta = { 
-                mouseCurrentPos.x - mousePrevPos.x, 
-                mouseCurrentPos.y - mousePrevPos.y 
-            };
-            camera.target.x -= delta.x / camera.zoom;
-            camera.target.y -= delta.y / camera.zoom;
-        }
-        mousePrevPos = mouseCurrentPos;
+        pan(&camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
 
         BeginDrawing();
         ClearBackground(BLACK);

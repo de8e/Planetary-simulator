@@ -60,4 +60,15 @@ void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos
  * @param wheel The amount of mouse wheel movement (positive for zoom in, negative for zoom out)
  */
 void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel);
+
+/**
+ * cameras target is changed to create a panning effect with the same speed in all zooms 
+ * the mouse left button is held down to pan 
+ *
+ * @param camera Pointer to the Camera2D structure representing the current view
+ * @param mouseCurrentPos The current position of the mouse cursor in screen coordinates as a Vector2
+ * @param mousePrevPos Pointer to the previous position of the mouse cursor, used to calculate movement delta
+ * @param isMouseDown A boolean indicating whether the left mouse button is currently held down
+ */
+void pan(Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool isMouseDown);
 #endif

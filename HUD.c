@@ -101,3 +101,17 @@ void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel) {
         camera->target.y += (mouseWorldPosBefore.y - mouseWorldPosAfter.y);
     }
 }
+
+//when left ,ouse button is held down
+//the camera pans by the delta of the mouse movement before and after divided by zoom to hav ethe same panning speed
+void pan(Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool isPanning) {
+    if (isPanning) {
+        Vector2 delta = { 
+            mouseCurrentPos.x - (*mousePrevPos).x, 
+            mouseCurrentPos.y - (*mousePrevPos).y 
+        };
+        camera->target.x -= delta.x / camera->zoom;
+        camera->target.y -= delta.y / camera->zoom;
+    }
+    *mousePrevPos = mouseCurrentPos;
+}
