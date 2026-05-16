@@ -106,34 +106,7 @@ int main(void){
         BeginMode2D(camera);
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
         EndMode2D();
-
-        DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
-        DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
-        if (sim_speed == 0) {
-            DrawText("PAUSED", 10, 60, 20, RED);
-        }
-        else {
-            DrawText(TextFormat("Current Speed: %dx", sim_speed), 10, 60, 20, GREEN);
-        }
-        DrawRectangleRec(pause.rect, pause.is_hovered ? DARKGRAY : GRAY);
-        DrawRectangleLinesEx(pause.rect, 2, (sim_speed == 0) ? GREEN : WHITE);
-        DrawText(pause.text, pause.rect.x + 20, pause.rect.y + 8, 20, WHITE);
-
-        DrawRectangleRec(speed_1x.rect, speed_1x.is_hovered ? DARKGRAY : GRAY);
-        DrawRectangleLinesEx(speed_1x.rect, 2, (sim_speed == 1) ? GREEN : WHITE);
-        DrawText(speed_1x.text, speed_1x.rect.x + 20, speed_1x.rect.y + 8, 20, WHITE);
-        
-        DrawRectangleRec(speed_2x.rect, speed_2x.is_hovered ? DARKGRAY : GRAY);
-        DrawRectangleLinesEx(speed_2x.rect, 2, (sim_speed == 2) ? GREEN : WHITE);
-        DrawText(speed_2x.text, speed_2x.rect.x + 20, speed_2x.rect.y + 8, 20, WHITE);
-        
-        DrawRectangleRec(speed_4x.rect, speed_4x.is_hovered ? DARKGRAY : GRAY);
-        DrawRectangleLinesEx(speed_4x.rect, 2, (sim_speed == 4) ? GREEN : WHITE);
-        DrawText(speed_4x.text, speed_4x.rect.x + 20, speed_4x.rect.y + 8, 20, WHITE);
-        
-        DrawRectangleRec(speed_10x.rect, speed_10x.is_hovered ? DARKGRAY : GRAY);
-        DrawRectangleLinesEx(speed_10x.rect, 2, (sim_speed == 10) ? GREEN : WHITE);
-        DrawText(speed_10x.text, speed_10x.rect.x + 13, speed_10x.rect.y + 8, 20, WHITE);
+        draw_text_during_simulation(t, sim_speed, pause, speed_1x, speed_2x, speed_4x, speed_10x);
         
         EndDrawing();
     }

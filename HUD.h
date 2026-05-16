@@ -71,4 +71,20 @@ void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel);
  * @param isMouseDown A boolean indicating whether the left mouse button is currently held down
  */
 void pan(Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool isMouseDown);
+
+/**
+ * Draws all the buttons for simulation control speed, 
+ *
+ * @param t The current simulation time in seconds
+ * @param sim_speed The current simulation speed multiplier (0 = paused, 1 = normal, etc.)
+ * @param pause The Button struct for the pause button
+ * @param speed_1x The Button struct for the 1x speed button
+ * @param speed_2x The Button struct for the 2x speed button
+ * @param speed_4x The Button struct for the 4x speed button
+ * @param speed_10x The Button struct for the 10x speed button
+ */
+void draw_text_during_simulation(float t, int sim_speed, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x);
+
+
+
 #endif
