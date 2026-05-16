@@ -85,6 +85,38 @@ void pan(Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool 
  */
 void draw_text_during_simulation(float t, int sim_speed, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x);
 
+/**
+ *checks if the mouse cursor is currently over the planet
+ * updates the is_hovered field of said planet based on whether the mouse position is in its circle
+ *
+ * @param planet pointer to The planet structure containing its position, radius and hover state
+ * @param mouse_pos The current position of the mouse cursor as a Vector2
+ * @param SCREEN_WIDTH The width of the screen in pixels
+ * @param SCREEN_HEIGHT The height of the screen in pixels
+ */
+void update_planet_hover_state(struct planet *planet, Vector2 mouse_pos, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 
+/**
+ * Checks if the planet is hovered and the left mouse button is pressed
+ *
+ * @param planet pointer to The planet structure containing its position, radius and hover state
+ * @param mouse_pos The current position of the mouse cursor as a Vector2
+ * @param mouse_pressed A boolean indicating whether the mouse button is currently pressed
+ * @return A boolean indicating whether the planet is both hovered and pressed
+ */
+bool is_planet_pressed(struct planet *planet, struct Vector2 mouse_pos, bool mouse_pressed);
+
+/**
+ * Adjusts the camera's target to follow a specific planet, centering it in the view.
+ * The camera will only follow the planet if the mouse is not currently pressed, allowing for manual panning when desired.
+ *
+ * @param camera Pointer to the Camera2D structure representing the current view
+ * @param planets_tab The array of planet structures containing their positions
+ * @param num_planets The number of planets in the array
+ * @param mouse_pressed A boolean indicating whether the mouse button is currently pressed (if true, camera will not follow)
+ * @param SCREEN_WIDTH The width of the screen in pixels
+ * @param SCREEN_HEIGHT The height of the screen in pixels
+ */
+void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int num_planets, bool mouse_pressed, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 
 #endif

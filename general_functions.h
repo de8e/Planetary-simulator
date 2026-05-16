@@ -8,13 +8,10 @@
 #include "raylib.h"
 
 #define TRAIL_LENGTH 400
-
 #define TIME_STEP 86400.0f // 1 day in seconds
 #define TOTAL_TIME 3.15e8f // 10 years in seconds
-// 1 pixel = POSITION_SCALE meters, sized so Mars's full orbit fits the 720px screen height
-#define POSITION_SCALE 8e8f
-// planet radii are scaled separately so the Sun (7e8 m) appears as ~70 pixels
-#define RADIUS_SCALE 1e7f
+#define POSITION_SCALE 8e8f// 1 pixel = POSITION_SCALE meters, sized so Mars's full orbit fits the 720px screen height
+#define RADIUS_SCALE 1e7f// planet radii are scaled separately so the Sun (7e8 m) appears as ~70 pixels
 #define MIN_DRAW_RADIUS 5
 
 
@@ -27,6 +24,7 @@
  * update_planets() will compute the missing value from the other.
  */
 struct planet {
+    bool is_hovered;
     char name[20];
     char type[20];
     float mass;                       // kg  (0 = unknown, filled by update_planets)

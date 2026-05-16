@@ -145,3 +145,28 @@ void draw_text_during_simulation(float t, int sim_speed, struct Button pause, st
     DrawRectangleLinesEx(speed_10x.rect, 2, (sim_speed == 10) ? GREEN : WHITE);
     DrawText(speed_10x.text, speed_10x.rect.x + 13, speed_10x.rect.y + 8, 20, WHITE);
 }
+
+// checks if cursor is on planet and updates the hover state of the planet accordingly
+void update_planet_hover_state(struct planet *planet, Vector2 mouse_pos, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
+    float screen_x = (planet->position.x / POSITION_SCALE) + SCREEN_WIDTH / 2;
+    float screen_y = (planet->position.y / POSITION_SCALE) + SCREEN_HEIGHT / 2; 
+    float draw_radius = planet->radius / RADIUS_SCALE;
+    if (draw_radius < MIN_DRAW_RADIUS) draw_radius = MIN_DRAW_RADIUS;
+    planet->is_hovered = CheckCollisionPointCircle(mouse_pos, (Vector2){screen_x, screen_y}, draw_radius);
+}
+
+// Returns true if the planet is currently hovered and the mouse left button was pressed.
+bool is_planet_pressed(struct planet *planet, struct Vector2 mouse_pos, bool mouse_pressed) {
+    return (planet->is_hovered && mouse_pressed);
+}
+
+void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int num_planets, bool mouse_pressed, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
+    Vector2 mouse_pos = GetMousePosition();
+    for (int i = 0; i < num_planets; i++) {
+        update_planet_hover_state(&planets_tab[i], mouse_pos, SCREEN_WIDTH, SCREEN_HEIGHT);
+        if (is_planet_pressed(&planets_tab[i], mouse_pos, mouse_pressed)) {
+            camera->target = planets_tab[i].position;
+            break;
+        }
+    }
+}

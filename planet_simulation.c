@@ -44,6 +44,7 @@ int main(void){
         return 1;
     }
     for (int i = 0; i < num_planets; i++) {
+        planets_tab[i].is_hovered = false;
         strcpy(planets_tab[i].name, names[i]);
         strcpy(planets_tab[i].type, types[i]);
         planets_tab[i].mass = masses[i];
@@ -96,7 +97,8 @@ int main(void){
 
         zoom_control(&camera, mouseCurrentPos, wheel);
         pan(&camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
-        
+        follow_planet_with_camera(&camera, planets_tab, num_planets, mouse_pressed, SCREEN_WIDTH, SCREEN_HEIGHT);
+
         BeginDrawing();
 
         ClearBackground(BLACK);
@@ -115,6 +117,7 @@ int main(void){
 
         zoom_control(&camera, mouseCurrentPos, wheel);
         pan(&camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
+        follow_planet_with_camera(&camera, planets_tab, num_planets, mouse_pressed, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         BeginDrawing();
 
