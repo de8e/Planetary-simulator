@@ -88,3 +88,15 @@ void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos
         printf("Speed set to 10x\n");
     }
 }
+
+void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel) {
+    if (wheel != 0) {
+        Vector2 mouseWorldPosBefore = GetScreenToWorld2D(mouseCurrentPos, *camera);
+        camera->zoom += wheel * 0.1f;
+        if (camera->zoom < 0.1f) camera->zoom = 0.1f;
+        if (camera->zoom > 10.0f) camera->zoom = 10.0f;
+        Vector2 mouseWorldPosAfter = GetScreenToWorld2D(mouseCurrentPos, *camera);
+        camera->target.x += (mouseWorldPosBefore.x - mouseWorldPosAfter.x);
+        camera->target.y += (mouseWorldPosBefore.y - mouseWorldPosAfter.y);
+    }
+}

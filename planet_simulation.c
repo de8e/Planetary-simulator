@@ -57,7 +57,6 @@ int main(void){
     }
     
     Camera2D camera = { 0 };
-    static Vector2 mousePrevPos = { 0 };
     camera.zoom = 1.0f;  
     camera.target = World_center(planets_tab, num_planets);
     printf("Initial world center: (%.2f, %.2f)\n", camera.target.x, camera.target.y);
@@ -70,7 +69,8 @@ int main(void){
     struct Button speed_4x = { {190, 110, 60, 30}, "4x", false };
     struct Button speed_10x = { {250, 110, 60, 30}, "10x", false };
     
-    struct Vector2 mouse_pos;
+    Vector2 mousePrevPos = { 0 };
+    Vector2 mouse_pos;
     bool mouse_pressed = false;
     
     
@@ -96,15 +96,12 @@ int main(void){
         simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
         print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
-        float wheel = GetMouseWheelMove();
-        if (wheel != 0) {
-            camera.zoom += wheel * 0.1f;  
-            if (camera.zoom < 0.1f) camera.zoom = 0.1f;  
-            if (camera.zoom > 10.0f) camera.zoom = 10.0f;  
-        }
-        
-        
         Vector2 mouseCurrentPos = GetMousePosition();
+
+        float wheel = GetMouseWheelMove();
+        zoom_control(&camera, mouseCurrentPos, wheel);
+        
+        
 
         if (IsMouseButtonDown(MOUSE_LEFT_BUTTON)) {  
             Vector2 delta = { 

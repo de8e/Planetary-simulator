@@ -52,4 +52,12 @@ bool is_button_pressed(struct Button button, struct Vector2 mouse_pos, bool mous
  */
 void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos, bool mouse_pressed, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x);
 
+/**
+ * zooms the camera based on mouse wheel input, keeping the world position under the cursor fixed.
+ *
+ * @param camera Pointer to the Camera2D structure representing the current view
+ * @param mouseCurrentPos The current position of the mouse cursor in screen coordinates as a Vector2
+ * @param wheel The amount of mouse wheel movement (positive for zoom in, negative for zoom out)
+ */
+void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel);
 #endif
