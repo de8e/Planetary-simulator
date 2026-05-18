@@ -13,6 +13,7 @@
 
 // Euclidean distances between all planets in a 2D space.
 // Returns a 2D matrix where distances[i][j] is the distance between planet i and j.
+
 float** distance_planets(struct planet *planets_tab, int num_planets) {
     
     if (planets_tab == NULL) {
@@ -40,13 +41,13 @@ float** distance_planets(struct planet *planets_tab, int num_planets) {
         }
     }
     for (int i = 0; i < num_planets; i++) {
-        for (int j = 0; j < num_planets; j++) {
+        for (int j = 0; j < i; j++) {
             float dx = planets_tab[i].position.x - planets_tab[j].position.x;
             float dy = planets_tab[i].position.y - planets_tab[j].position.y;
             distances[i][j] = sqrt(dx * dx + dy * dy );
         }
     }
-    return distances;
+    return distances; 
 }
 
 //Checks the type of a planet and gives the average density based on its type. Returns 0 if the type is unknown.
