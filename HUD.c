@@ -101,19 +101,6 @@ void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel) {
     }
 }
 
-//when left ,ouse button is held down
-//the camera pans by the delta of the mouse movement before and after divided by zoom to hav ethe same panning speed
-void pan(Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool isPanning) {
-    if (isPanning) {
-        Vector2 delta = { 
-            mouseCurrentPos.x - (*mousePrevPos).x, 
-            mouseCurrentPos.y - (*mousePrevPos).y 
-        };
-        camera->target.x -= delta.x / camera->zoom;
-        camera->target.y -= delta.y / camera->zoom;
-    }
-    *mousePrevPos = mouseCurrentPos;
-}
 
 void draw_text_during_simulation(float t, int sim_speed, struct Button play, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x) {
     DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
@@ -163,13 +150,54 @@ bool is_planet_pressed(struct planet *planet, struct Vector2 mouse_pos, bool mou
     return (planet->is_hovered && mouse_pressed);
 }
 
-void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int num_planets, bool mouse_pressed, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
+void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int num_planets, bool mouse_pressed, int SCREEN_WIDTH, int SCREEN_HEIGHT, int *followed_planet_index) {
     Vector2 mouse_pos = GetMousePosition();
+    
     for (int i = 0; i < num_planets; i++) {
         update_planet_hover_state(&planets_tab[i], mouse_pos, SCREEN_WIDTH, SCREEN_HEIGHT);
-        if (is_planet_pressed(&planets_tab[i], mouse_pos, mouse_pressed)) {
-            camera->target = planets_tab[i].position;
-            break;
+    }
+    
+    if (mouse_pressed) {
+        bool planet_clicked = false;
+        for (int i = 0; i < num_planets; i++) {
+            if (planets_tab[i].is_hovered) {
+                *followed_planet_index = i;
+                planet_clicked = true;
+                printf("Now following planet: %s\n", planets_tab[i].name);
+                break;
+            }
+        }
+        if (!planet_clicked && *followed_planet_index != -1 && *followed_planet_index < num_planets) {
+            *followed_planet_index = -1;
+            printf("Stopped following planet\n");
         }
     }
+
+    if (*followed_planet_index != -1 && *followed_planet_index < num_planets) {
+        camera->target = planets_tab[*followed_planet_index].position;
+    }
+}
+
+bool is_any_planet_hovered(struct planet *planets_tab, int num_planets) {
+    for (int i = 0; i < num_planets; i++) {
+        if (planets_tab[i].is_hovered) {
+            return true;
+        }
+    }
+    return false;
+}
+
+//when left ,ouse button is held down
+//the camera pans by the delta of the mouse movement before and after divided by zoom to hav ethe same panning speed
+void pan(struct planet *planets_tab, int num_planets, Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool isClicking) {
+    // Only pan if left mouse is held down AND no planet is currently hovered
+    if (isClicking && !is_any_planet_hovered(planets_tab, num_planets)) {
+        Vector2 delta = { 
+            mouseCurrentPos.x - (*mousePrevPos).x, 
+            mouseCurrentPos.y - (*mousePrevPos).y 
+        };
+        camera->target.x -= delta.x / camera->zoom;
+        camera->target.y -= delta.y / camera->zoom;
+    }
+    *mousePrevPos = mouseCurrentPos;
 }

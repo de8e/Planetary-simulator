@@ -65,13 +65,15 @@ void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel);
 /**
  * cameras target is changed to create a panning effect with the same speed in all zooms 
  * the mouse left button is held down to pan 
- *
+ * @param planets_tab The array of planet structures containing their positions
+ * @param num_planets The number of planets in the array
  * @param camera Pointer to the Camera2D structure representing the current view
  * @param mouseCurrentPos The current position of the mouse cursor in screen coordinates as a Vector2
  * @param mousePrevPos Pointer to the previous position of the mouse cursor, used to calculate movement delta
  * @param isMouseDown A boolean indicating whether the left mouse button is currently held down
+ * @param isClicking A boolean indicating whether the camera should currently be panning (true if left mouse button is held down and no planet is hovered)
  */
-void pan(Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool isMouseDown);
+void pan(struct planet *planets_tab, int num_planets, Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool isClicking);
 
 /**
  * Draws all the buttons for simulation control speed, 
@@ -99,6 +101,15 @@ void draw_text_during_simulation(float t, int sim_speed, struct Button play, str
 void update_planet_hover_state(struct planet *planet, Vector2 mouse_pos, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 
 /**
+ * Checks if any planet is hovered 
+ *
+ * @param planets_tab The array of planet structures containing their position, radius and hover state
+ * @param num_planets The number of planets in the array
+ * @return A boolean indicating whether any planet is hovered
+ */
+bool is_any_planet_hovered(struct planet *planets_tab, int num_planets);
+
+/**
  * Checks if the planet is hovered and the left mouse button is pressed
  *
  * @param planet pointer to The planet structure containing its position, radius and hover state
@@ -118,7 +129,9 @@ bool is_planet_pressed(struct planet *planet, struct Vector2 mouse_pos, bool mou
  * @param mouse_pressed A boolean indicating whether the mouse button is currently pressed (if true, camera will not follow)
  * @param SCREEN_WIDTH The width of the screen in pixels
  * @param SCREEN_HEIGHT The height of the screen in pixels
+ * @param followed_planet_index Pointer to an integer that stores the index of the currently followed planet (-1 if none)
  */
-void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int num_planets, bool mouse_pressed, int SCREEN_WIDTH, int SCREEN_HEIGHT);
+void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int num_planets, bool mouse_pressed, int SCREEN_WIDTH, int SCREEN_HEIGHT, int *followed_planet_index);
+
 
 #endif

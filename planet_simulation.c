@@ -83,6 +83,7 @@ int main(void){
     float t = 0.0f;
     int sim_speed = 1;
     int last_speed = 1;
+    int followed_planet_index = -1; 
 
     while (!WindowShouldClose() && t <= TOTAL_TIME && num_planets > 0) {
         
@@ -97,8 +98,8 @@ int main(void){
         print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         zoom_control(&camera, mouseCurrentPos, wheel);
-        pan(&camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
-        follow_planet_with_camera(&camera, planets_tab, num_planets, mouse_pressed, SCREEN_WIDTH, SCREEN_HEIGHT);
+        pan(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
+        follow_planet_with_camera(&camera, planets_tab, num_planets, mouse_pressed, SCREEN_WIDTH, SCREEN_HEIGHT, &followed_planet_index);
 
         BeginDrawing();
 
@@ -117,8 +118,8 @@ int main(void){
         float wheel = GetMouseWheelMove();
 
         zoom_control(&camera, mouseCurrentPos, wheel);
-        pan(&camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
-        follow_planet_with_camera(&camera, planets_tab, num_planets, mouse_pressed, SCREEN_WIDTH, SCREEN_HEIGHT);
+        pan(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
+        follow_planet_with_camera(&camera, planets_tab, num_planets, mouse_pressed, SCREEN_WIDTH, SCREEN_HEIGHT, &followed_planet_index);
 
         BeginDrawing();
 
