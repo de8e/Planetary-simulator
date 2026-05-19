@@ -155,6 +155,9 @@ void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int
  * Draws the menu panel on the screen to add or delet planets and control the simulation.
  *
  * @param menu The Menu structure containing the panel rectangle, input fields, and buttons to be drawn
+ * @param SCREEN_WIDTH The width of the screen in pixels, used to position the menu panel on the right side of the screen
  */
-void draw_menu_panel(struct Menu menu);
+void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH);
+
+
 #endif
