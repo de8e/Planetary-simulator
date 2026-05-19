@@ -8,7 +8,7 @@
 #include "motion_trajectory_functions.h"
 #include "graphic_functions.h"
 #include "utility_functions.h"
-
+#include "planet_loader.h"
 
 
 /*
@@ -28,36 +28,13 @@ char *names[] = {"Pingo", "Mingo", "Earth", "Mars", "Sidna"};
 */
 
 int main(void){
-    //initialisation of planets through the HUD
-    char *names[] = {"Pingo", "Mingo", "Earth"};
-    char *types[] = {"Gas Giant", "Gas Giant", "Star"};
-    double masses[] = {1e30, 8e29, 5e30}; 
-    double radii[] = {7e7, 6e6, 3e8};
-    double pos_x[] = {0, 3e11, -1.5e11};
-    double pos_y[] = {0, 0, 0};
-    double vel_x[] = {0, 0, 0};
-    double vel_y[] = {0, 1.11e4, -2.1e4};
-    
-
-    int num_planets = 3;
-    struct planet *planets_tab = (struct planet*)malloc(num_planets * sizeof(struct planet));
+    int num_planets = 0;
+    struct planet *planets_tab = load_planets_from_file("planets.txt", &num_planets);
     if (planets_tab == NULL) {
-        printf("Error: Failed to allocate memory\n");
+        fprintf(stderr, "Failed to load planets from file\n");
         return 1;
     }
-    for (int i = 0; i < num_planets; i++) {
-        planets_tab[i].is_hovered = false;
-        strcpy(planets_tab[i].name, names[i]);
-        strcpy(planets_tab[i].type, types[i]);
-        planets_tab[i].mass = masses[i];
-        planets_tab[i].radius = radii[i];
-        planets_tab[i].position.x = pos_x[i];
-        planets_tab[i].position.y = pos_y[i];
-        planets_tab[i].velocity.x = vel_x[i];
-        planets_tab[i].velocity.y = vel_y[i];
-        planets_tab[i].acceleration.x = 0;
-        planets_tab[i].acceleration.y = 0;
-    }
+
     
     int SCREEN_WIDTH = GetScreenWidth();
     int SCREEN_HEIGHT = GetScreenHeight();
