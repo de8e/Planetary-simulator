@@ -16,6 +16,22 @@ struct Button{
     bool is_hovered;
 };
 
+#define MENU_TYPE_COUNT 4
+static const char *BODY_TYPES[MENU_TYPE_COUNT] = {
+    "Star", "Rock Planet", "Gas Giant", "Asteroid"
+};
+
+struct Menu {
+    Rectangle     panel;            // screen rectangle of the menu panel
+    char          name_input[20];   // name being typed for the new body
+    int           type_index;       // index into BODY_TYPES (0-3)
+    bool          input_is_mass;    // true = user typed mass, false = typed radius
+    char          value_input[20];  // the number being typed (mass or radius)
+    struct Button add_body;
+    struct Button delete_selected;
+    struct Button stop_sim;
+};
+
 /**
  * checks if the mouse cursor is currently over the button
  * updates the is_hovered field of the button based on whether the mouse position is within the button's rectangle 
