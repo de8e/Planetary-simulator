@@ -11,10 +11,7 @@
 
 
 #define MENU_TYPE_COUNT 4
-char *BODY_TYPES[MENU_TYPE_COUNT] = {
-    "Star", "Rock Planet", "Gas Giant", "Asteroid"
-};
-
+extern const char *BODY_TYPES[MENU_TYPE_COUNT];
 
 struct Button{
     Rectangle rect;

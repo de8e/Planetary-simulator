@@ -7,6 +7,9 @@
 #include "graphic_functions.h"
 #include "utility_functions.h"
 
+const char *BODY_TYPES[MENU_TYPE_COUNT] = {
+    "Star", "Rock Planet", "Gas Giant", "Asteroid"
+};
 
 
 
