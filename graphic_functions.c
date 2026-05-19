@@ -70,3 +70,23 @@ Vector2 World_center(struct planet *planets_tab, int num_planets) {
     center.y /= num_planets;
     return center;
 }
+
+void simulation_complete_text(int SCREEN_WIDTH, int SCREEN_HEIGHT) {
+    static float start_time = 0;
+    static int animation_done = 0;
+    float elapsed;
+    int y_position;
+    
+    if (start_time == 0) {
+        start_time = GetTime();
+    }
+    elapsed = GetTime() - start_time;
+    if (!animation_done && elapsed < 1.0f) {
+        float t = elapsed; 
+        y_position = (int)(20 + (1 - t) * (SCREEN_HEIGHT / 2 - 20));
+        DrawText("SIMULATION COMPLETE", SCREEN_WIDTH / 2 - 250, y_position, 40, GREEN);
+    } else {
+        animation_done = 1;
+        DrawText("SIMULATION COMPLETE", SCREEN_WIDTH / 2 - 250, 20, 40, GREEN);
+    }
+}

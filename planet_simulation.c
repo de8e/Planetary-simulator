@@ -145,7 +145,7 @@ int main(void){
         EndMode2D();
         DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
         DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
-        DrawText("SIMULATION COMPLETE", SCREEN_WIDTH / 2 - 250, SCREEN_HEIGHT / 2, 40, GREEN);
+        simulation_complete_text(SCREEN_WIDTH, SCREEN_HEIGHT);
         
         EndDrawing();
     }

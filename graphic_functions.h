@@ -68,6 +68,14 @@ void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT);
  */
 Vector2 World_center(struct planet *planets_tab, int num_planets);
 
-
+/**
+ * Draws a "SIMULATION COMPLETE" message at the center of the screen with a simple animation effect.
+ *
+ * @param SCREEN_WIDTH The width of the screen for positioning the text
+ * @param SCREEN_HEIGHT The height of the screen for positioning the text
+ 
+ * The text will appear to scroll upwards from the center of the screen until it reaches its final position.
+ */
+void simulation_complete_text(int SCREEN_WIDTH, int SCREEN_HEIGHT);
 
 #endif
