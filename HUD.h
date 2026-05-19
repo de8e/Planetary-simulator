@@ -16,10 +16,12 @@ struct Button{
     bool is_hovered;
 };
 
+/*
 #define MENU_TYPE_COUNT 4
 static const char *BODY_TYPES[MENU_TYPE_COUNT] = {
     "Star", "Rock Planet", "Gas Giant", "Asteroid"
 };
+*/
 
 struct Menu {
     Rectangle     panel;            // screen rectangle of the menu panel

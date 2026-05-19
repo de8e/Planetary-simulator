@@ -57,11 +57,13 @@ int main(void){
         planets_tab[i].acceleration.y = 0;
     }
     
+    int SCREEN_WIDTH = GetScreenWidth();
+    int SCREEN_HEIGHT = GetScreenHeight();
     Camera2D camera = { 0 };
     camera.zoom = 1.0f;  
     camera.target = World_center(planets_tab, num_planets);
     printf("Initial world center: (%.2f, %.2f)\n", camera.target.x, camera.target.y);
-    camera.offset = (Vector2){ GetScreenWidth() / 2, GetScreenHeight() / 2 }; 
+    camera.offset = (Vector2){ SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 }; 
     camera.rotation = 0.0f;
 
     struct Button play = { {10, 110, 60, 30}, ">>", false };
@@ -75,8 +77,7 @@ int main(void){
     bool mouse_pressed = false;
     
     InitWindow(600,800, "Planetary Simulator");
-    int SCREEN_WIDTH = GetScreenWidth();
-    int SCREEN_HEIGHT = GetScreenHeight();
+    
     SetTargetFPS(60);
 
     int frame_count = 0;
@@ -95,7 +96,7 @@ int main(void){
 
         sim_speed_control(&sim_speed, &last_speed, mouseCurrentPos, mouse_pressed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
         simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
-        print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
+        //print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         zoom_control(&camera, mouseCurrentPos, wheel);
         pan(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
@@ -113,6 +114,9 @@ int main(void){
     }
 
     while (!WindowShouldClose()) {
+
+        SCREEN_WIDTH = GetScreenWidth();
+        SCREEN_HEIGHT = GetScreenHeight();
 
         Vector2 mouseCurrentPos = GetMousePosition();
         float wheel = GetMouseWheelMove();
