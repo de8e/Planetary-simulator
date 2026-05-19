@@ -12,12 +12,6 @@ void update_button( struct Button* button, struct Vector2 mouse_pos) {
     button->is_hovered = CheckCollisionPointRec(mouse_pos, button->rect);
 }
 
-void draw_menu_panel(struct Menu menu) {
-    DrawRectangleRec(menu.panel, Fade(DARKGRAY, 0.85f));
-    DrawRectangleLinesEx(menu.panel, 2, LIGHTGRAY);
-    DrawText("Add Body", menu.panel.x + 10, menu.panel.y + 10, 16, WHITE);
-}
-
 // Returns true if the button is currently hovered and the mouse left button was pressed.
 bool is_button_pressed(struct Button button, struct Vector2 mouse_pos, bool mouse_pressed) {
     return (button.is_hovered && mouse_pressed);
@@ -206,4 +200,11 @@ void pan(struct planet *planets_tab, int num_planets, Camera2D *camera, Vector2 
         camera->target.y -= delta.y / camera->zoom;
     }
     *mousePrevPos = mouseCurrentPos;
+}
+
+// Draws the menu panel 
+void draw_menu_panel(struct Menu menu) {
+    DrawRectangleRec(menu.panel, Fade(DARKGRAY, 0.85f));
+    DrawRectangleLinesEx(menu.panel, 2, LIGHTGRAY);
+    DrawText("Add Body", menu.panel.x + 10, menu.panel.y + 10, 16, WHITE);
 }

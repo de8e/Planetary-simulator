@@ -151,5 +151,10 @@ bool is_planet_pressed(struct planet *planet, struct Vector2 mouse_pos, bool mou
  */
 void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int num_planets, bool mouse_pressed, int SCREEN_WIDTH, int SCREEN_HEIGHT, int *followed_planet_index);
 
-
+/**
+ * Draws the menu panel on the screen to add or delet planets and control the simulation.
+ *
+ * @param menu The Menu structure containing the panel rectangle, input fields, and buttons to be drawn
+ */
+void draw_menu_panel(struct Menu menu);
 #endif
