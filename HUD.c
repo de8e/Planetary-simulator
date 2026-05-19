@@ -12,6 +12,7 @@ void update_button( struct Button* button, struct Vector2 mouse_pos) {
     button->is_hovered = CheckCollisionPointRec(mouse_pos, button->rect);
 }
 
+
 // Returns true if the button is currently hovered and the mouse left button was pressed.
 bool is_button_pressed(struct Button button, struct Vector2 mouse_pos, bool mouse_pressed) {
     return (button.is_hovered && mouse_pressed);
@@ -203,8 +204,20 @@ void pan(struct planet *planets_tab, int num_planets, Camera2D *camera, Vector2 
 }
 
 // Draws the menu panel 
-void draw_menu_panel(struct Menu menu) {
-    DrawRectangleRec(menu.panel, Fade(DARKGRAY, 0.85f));
-    DrawRectangleLinesEx(menu.panel, 2, LIGHTGRAY);
-    DrawText("Add Body", menu.panel.x + 10, menu.panel.y + 10, 16, WHITE);
+void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH) {
+    int panel_x = SCREEN_WIDTH - 190;
+
+    DrawRectangle(panel_x, menu.panel.y, menu.panel.width, menu.panel.height, Fade(DARKGRAY, 0.85f));
+    DrawRectangleLinesEx((Rectangle){panel_x, menu.panel.y, menu.panel.width, menu.panel.height}, 2, LIGHTGRAY);
+    DrawText("Add Body", panel_x + 10, menu.panel.y + 10, 16, WHITE);
+    DrawText("Name:", panel_x + 10, menu.panel.y + 35, 14, LIGHTGRAY);
+    DrawRectangle(panel_x + 10, menu.panel.y + 52, 160, 22, BLACK);
+    DrawRectangleLines(panel_x + 10, menu.panel.y + 52, 160, 22, LIGHTGRAY);
+    DrawText(menu.name_input, panel_x + 14, menu.panel.y + 56, 14, WHITE);
+    DrawText("Type:", panel_x + 10, menu.panel.y + 80, 14, LIGHTGRAY);
+    DrawText(BODY_TYPES[menu.type_index], panel_x + 10, menu.panel.y + 100, 14, WHITE);
+    DrawText("Mass/Radius:", panel_x + 10, menu.panel.y + 130, 14, LIGHTGRAY);
+    DrawRectangle(panel_x + 10, menu.panel.y + 150, 160, 22, BLACK);
+    DrawRectangleLines(panel_x + 10, menu.panel.y + 150, 160, 22, LIGHTGRAY);
+    DrawText(menu.value_input, panel_x + 14, menu.panel.y + 154, 14, WHITE);
 }

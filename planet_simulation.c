@@ -120,7 +120,7 @@ int main(void){
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
         EndMode2D();
         draw_text_during_simulation(t, sim_speed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
-        draw_menu_panel(menu);
+        draw_menu_panel(menu, SCREEN_WIDTH);
 
         EndDrawing();
     }
