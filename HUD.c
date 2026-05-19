@@ -9,10 +9,6 @@
 
 
 
-#define MENU_TYPE_COUNT 4
-char *BODY_TYPES[MENU_TYPE_COUNT] = {
-    "Star", "Rock Planet", "Gas Giant", "Asteroid"
-};
 
 // Updates the button's hover state by checking if the mouse cursor is within its rectangle.
 void update_button( struct Button* button, struct Vector2 mouse_pos) {

@@ -10,10 +10,6 @@
 #include "utility_functions.h"
 
 
-#define MENU_TYPE_COUNT 4
-char *BODY_TYPES[MENU_TYPE_COUNT] = {
-    "Star", "Rock Planet", "Gas Giant", "Asteroid"
-};
 
 /*
 {"Mingo",  "Gas Giant", 8e29, 6e7, {3e11,    0}, {0,  1.11e4}, {0, 0}},

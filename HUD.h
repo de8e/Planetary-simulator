@@ -10,6 +10,12 @@
 #include "utility_functions.h"      
 
 
+#define MENU_TYPE_COUNT 4
+char *BODY_TYPES[MENU_TYPE_COUNT] = {
+    "Star", "Rock Planet", "Gas Giant", "Asteroid"
+};
+
+
 struct Button{
     Rectangle rect;
     const char* text;
