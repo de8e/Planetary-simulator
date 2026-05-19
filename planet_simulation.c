@@ -72,6 +72,17 @@ int main(void){
     struct Button speed_2x = { {130, 110, 60, 30}, "2x", false };
     struct Button speed_4x = { {190, 110, 60, 30}, "4x", false };
     struct Button speed_10x = { {250, 110, 60, 30}, "10x", false };
+
+    struct Menu menu = {
+        .panel           = { 410, 10, 180, 280 },
+        .name_input      = "",
+        .type_index      = 0,
+        .input_is_mass   = true,
+        .value_input     = "",
+        .add_body        = { {420, 240, 160, 30}, "Add Body", false },
+        .delete_selected = { {420, 240, 160, 30}, "Delete",   false },
+        .stop_sim        = { {420, 280, 160, 30}, "Stop",     false },
+    };
     
     Vector2 mousePrevPos = { 0 };
     bool mouse_pressed = false;
@@ -109,6 +120,7 @@ int main(void){
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
         EndMode2D();
         draw_text_during_simulation(t, sim_speed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
+        draw_menu_panel(menu);
 
         EndDrawing();
     }
