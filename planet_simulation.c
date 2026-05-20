@@ -95,6 +95,7 @@ int main(void){
         sim_speed_control(&sim_speed, &last_speed, mouseCurrentPos, mouse_pressed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
         update_menu_focus(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH);
         update_menu_typing(&menu);
+        update_menu_type(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_types);
         simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
         //print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
