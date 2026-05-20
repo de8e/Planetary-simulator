@@ -232,6 +232,33 @@ void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int 
     DrawText(menu.value_input, panel_x + 14, menu.panel.y + 154, 14, WHITE);
 }
 
+void update_menu_typing(struct Menu *menu) {
+    if (menu->active_field == 0) return;
+
+    char *buffer;
+    if (menu->active_field == 1) {
+        buffer = menu->name_input;
+    } else {
+        buffer = menu->value_input;
+    }
+    int max_len = 19;
+    int len     = strlen(buffer);
+
+    int ch = GetCharPressed();
+    while (ch > 0) {
+        if (len < max_len) {
+            buffer[len]     = (char)ch;
+            buffer[len + 1] = '\0';
+            len++;
+        }
+        ch = GetCharPressed();
+    }
+
+    if (IsKeyPressed(KEY_BACKSPACE) && len > 0) {
+        buffer[len - 1] = '\0';
+    }
+}
+
 void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH) {
     if (!mouse_pressed) return;
 
