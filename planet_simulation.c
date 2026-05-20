@@ -35,6 +35,14 @@ int main(void){
         return 1;
     }
 
+    int num_types = 0;
+    char **body_types = load_types_from_file("planets.txt", &num_types);
+    if (body_types == NULL) {
+        fprintf(stderr, "Failed to load types from file\n");
+        free(planets_tab);
+        return 1;
+    }
+
     
     InitWindow(600, 800, "Planetary Simulator");
     SetTargetFPS(60);
@@ -98,7 +106,7 @@ int main(void){
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
         EndMode2D();
         draw_text_during_simulation(t, sim_speed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
-        draw_menu_panel(menu, SCREEN_WIDTH);
+        draw_menu_panel(menu, SCREEN_WIDTH, body_types, num_types);
 
         EndDrawing();
     }
@@ -127,6 +135,8 @@ int main(void){
         
         EndDrawing();
     }
+        for (int i = 0; i < num_types; i++) free(body_types[i]);
+        free(body_types);
         free(planets_tab);
         CloseWindow();
         return 0;
