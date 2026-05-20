@@ -1,3 +1,4 @@
+TYPES:Star,Rock Planet,Gas Giant,Asteroid
 # Format: name, type, mass, radius, pos_x, pos_y, vel_x, vel_y
 # Mass in kg, Radius in m, Position in m, Velocity in m/s
 # 
@@ -27,8 +28,8 @@ HD 209458b,Gas Giant,6.9e26,9.4e7,1.5e11,0,0,1.5e4
 # Custom planets for your simulation
 Pingo,Gas Giant,1e30,7e7,0,0,0,0
 Mingo,Gas Giant,8e29,6e6,3e11,0,0,1.11e4
-Sidna sghir,Asteroid,1e20,1e5,0,2e11,-2e4,0
-Lmalik,Star,2e30,7e8,0,0,0,0
+St11,Asteroid,1e20,1e5,0,2e11,-2e4,0
+Lbig,Star,2e30,7e8,0,0,0,0
 
 # Binary star system example
 #BinaryStar1,Star,1.5e30,5e8,-5e11,0,0,2e4
