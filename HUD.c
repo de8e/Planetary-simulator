@@ -7,10 +7,6 @@
 #include "graphic_functions.h"
 #include "utility_functions.h"
 
-const char *BODY_TYPES[MENU_TYPE_COUNT] = {
-    "Star", "Rock Planet", "Gas Giant", "Asteroid"
-};
-
 
 
 // Updates the button's hover state by checking if the mouse cursor is within its rectangle.
@@ -218,12 +214,20 @@ void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int 
     DrawText("Add Body", panel_x + 10, menu.panel.y + 10, 16, GREEN);
     DrawText("Name:", panel_x + 10, menu.panel.y + 35, 14, LIGHTGRAY);
     DrawRectangle(panel_x + 10, menu.panel.y + 52, 160, 22, BLACK);
-    DrawRectangleLines(panel_x + 10, menu.panel.y + 52, 160, 22, LIGHTGRAY);
+    if (menu.active_field == 1) {
+        DrawRectangleLines(panel_x + 10, menu.panel.y + 52, 160, 22, WHITE);
+    } else {
+        DrawRectangleLines(panel_x + 10, menu.panel.y + 52, 160, 22, LIGHTGRAY);
+    }
     DrawText(menu.name_input, panel_x + 14, menu.panel.y + 56, 14, WHITE);
     DrawText("Type:", panel_x + 10, menu.panel.y + 80, 14, LIGHTGRAY);
     DrawText(body_types[menu.type_index], panel_x + 10, menu.panel.y + 100, 14, WHITE);
     DrawText("Mass/Radius:", panel_x + 10, menu.panel.y + 130, 14, LIGHTGRAY);
     DrawRectangle(panel_x + 10, menu.panel.y + 150, 160, 22, BLACK);
-    DrawRectangleLines(panel_x + 10, menu.panel.y + 150, 160, 22, LIGHTGRAY);
+    if (menu.active_field == 2) {
+        DrawRectangleLines(panel_x + 10, menu.panel.y + 150, 160, 22, WHITE);
+    } else {
+        DrawRectangleLines(panel_x + 10, menu.panel.y + 150, 160, 22, LIGHTGRAY);
+    }
     DrawText(menu.value_input, panel_x + 14, menu.panel.y + 154, 14, WHITE);
 }
