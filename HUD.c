@@ -231,3 +231,19 @@ void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int 
     }
     DrawText(menu.value_input, panel_x + 14, menu.panel.y + 154, 14, WHITE);
 }
+
+void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH) {
+    if (!mouse_pressed) return;
+
+    int panel_x = SCREEN_WIDTH - 190;
+    Rectangle name_box  = { panel_x + 10, menu->panel.y + 52,  160, 22 };
+    Rectangle value_box = { panel_x + 10, menu->panel.y + 150, 160, 22 };
+
+    if (CheckCollisionPointRec(mouse_pos, name_box)) {
+        menu->active_field = 1;
+    } else if (CheckCollisionPointRec(mouse_pos, value_box)) {
+        menu->active_field = 2;
+    } else {
+        menu->active_field = 0;
+    }
+}
