@@ -222,7 +222,11 @@ void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int 
     DrawText(menu.name_input, panel_x + 14, menu.panel.y + 56, 14, WHITE);
     DrawText("Type:", panel_x + 10, menu.panel.y + 80, 14, LIGHTGRAY);
     DrawText(body_types[menu.type_index], panel_x + 10, menu.panel.y + 100, 14, WHITE);
-    DrawText("Mass/Radius:", panel_x + 10, menu.panel.y + 130, 14, LIGHTGRAY);
+    if (menu.input_is_mass) {
+        DrawText("Mass (kg): [click to switch]", panel_x + 10, menu.panel.y + 130, 12, LIGHTGRAY);
+    } else {
+        DrawText("Radius (m): [click to switch]", panel_x + 10, menu.panel.y + 130, 12, LIGHTGRAY);
+    }
     DrawRectangle(panel_x + 10, menu.panel.y + 150, 160, 22, BLACK);
     if (menu.active_field == 2) {
         DrawRectangleLines(panel_x + 10, menu.panel.y + 150, 160, 22, WHITE);
@@ -230,6 +234,7 @@ void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int 
         DrawRectangleLines(panel_x + 10, menu.panel.y + 150, 160, 22, LIGHTGRAY);
     }
     DrawText(menu.value_input, panel_x + 14, menu.panel.y + 154, 14, WHITE);
+    DrawText(menu.computed_display, panel_x + 10, menu.panel.y + 178, 12, YELLOW);
 }
 
 void update_menu_typing(struct Menu *menu) {
@@ -269,6 +274,33 @@ void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, 
         menu->type_index = menu->type_index + 1;
         if (menu->type_index >= num_types) {
             menu->type_index = 0;
+        }
+    }
+}
+
+void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types) {
+    int panel_x = SCREEN_WIDTH - 190;
+    Rectangle label_box = { panel_x + 10, menu->panel.y + 125, 160, 20 };
+
+    if (mouse_pressed && CheckCollisionPointRec(mouse_pos, label_box)) {
+        menu->input_is_mass = !menu->input_is_mass;
+        menu->value_input[0] = '\0';
+        menu->computed_display[0] = '\0';
+    }
+
+    if (IsKeyPressed(KEY_ENTER) && menu->active_field == 2) {
+        struct planet temp = { 0 };
+        strcpy(temp.type, body_types[menu->type_index]);
+        float val = atof(menu->value_input);
+
+        if (menu->input_is_mass) {
+            temp.mass = val;
+            float r = radius_planet(temp);
+            snprintf(menu->computed_display, 40, "Radius: %.2e m", r);
+        } else {
+            temp.radius = val;
+            float m = mass_planet(temp);
+            snprintf(menu->computed_display, 40, "Mass: %.2e kg", m);
         }
     }
 }
