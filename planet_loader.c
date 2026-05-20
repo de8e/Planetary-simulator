@@ -49,3 +49,33 @@ struct planet* load_planets_from_file(const char *filename, int *num_planets) {
     fclose(file);
     return planets_tab;
 }
+
+char **load_types_from_file(const char *filename, int *num_types) {
+    FILE *file = fopen(filename, "r");
+    if (!file) return NULL;
+
+    char line[256];
+    while (fgets(line, sizeof(line), file)) {
+        if (strncmp(line, "TYPES:", 6) == 0) {
+            fclose(file);
+            char *list = line + 6;
+            list[strcspn(list, "\n")] = '\0';
+
+            int count = 1;
+            for (int i = 0; list[i]; i++) if (list[i] == ',') count++;
+
+            char **types = malloc(count * sizeof(char *));
+            *num_types = count;
+
+            int i = 0;
+            char *token = strtok(list, ",");
+            while (token) {
+                types[i++] = strdup(token);
+                token = strtok(NULL, ",");
+            }
+            return types;
+        }
+    }
+    fclose(file);
+    return NULL;
+}
