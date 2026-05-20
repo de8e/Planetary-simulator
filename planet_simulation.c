@@ -69,6 +69,7 @@ int main(void){
         .type_index      = 0,
         .input_is_mass   = true,
         .value_input     = "",
+        .active_field    = 0,
         .add_body        = { {420, 240, 160, 30}, "Add Body", false },
         .delete_selected = { {420, 240, 160, 30}, "Delete",   false },
         .stop_sim        = { {420, 280, 160, 30}, "Stop",     false },
