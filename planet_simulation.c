@@ -36,13 +36,16 @@ int main(void){
     }
 
     
+    InitWindow(600, 800, "Planetary Simulator");
+    SetTargetFPS(60);
+
     int SCREEN_WIDTH = GetScreenWidth();
     int SCREEN_HEIGHT = GetScreenHeight();
     Camera2D camera = { 0 };
-    camera.zoom = 1.0f;  
+    camera.zoom = 1.0f;
     camera.target = World_center(planets_tab, num_planets);
     printf("Initial world center: (%.2f, %.2f)\n", camera.target.x, camera.target.y);
-    camera.offset = (Vector2){ SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 }; 
+    camera.offset = (Vector2){ SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 };
     camera.rotation = 0.0f;
 
     struct Button play = { {10, 110, 60, 30}, ">>", false };
@@ -62,13 +65,9 @@ int main(void){
         .delete_selected = { {420, 240, 160, 30}, "Delete",   false },
         .stop_sim        = { {420, 280, 160, 30}, "Stop",     false },
     };
-    
+
     Vector2 mousePrevPos = { 0 };
     bool mouse_pressed = false;
-    
-    InitWindow(600,800, "Planetary Simulator");
-    
-    SetTargetFPS(60);
 
     int frame_count = 0;
     float t = 0.0f;
