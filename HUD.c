@@ -259,6 +259,20 @@ void update_menu_typing(struct Menu *menu) {
     }
 }
 
+void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_types) {
+    if (!mouse_pressed) return;
+
+    int panel_x = SCREEN_WIDTH - 190;
+    Rectangle type_box = { panel_x + 10, menu->panel.y + 90, 160, 25 };
+
+    if (CheckCollisionPointRec(mouse_pos, type_box)) {
+        menu->type_index = menu->type_index + 1;
+        if (menu->type_index >= num_types) {
+            menu->type_index = 0;
+        }
+    }
+}
+
 void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH) {
     if (!mouse_pressed) return;
 
