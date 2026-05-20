@@ -23,6 +23,7 @@ struct Menu {
     int           type_index;       // index into BODY_TYPES (0-3)
     bool          input_is_mass;    // true = user typed mass, false = typed radius
     char          value_input[20];  // the number being typed (mass or radius)
+    int           active_field;     // 0 = none, 1 = name box, 2 = value box
     struct Button add_body;
     struct Button delete_selected;
     struct Button stop_sim;
