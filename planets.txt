@@ -1,4 +1,5 @@
 TYPES:Star,Rock Planet,Gas Giant,Asteroid
+#
 # Format: name, type, mass, radius, pos_x, pos_y, vel_x, vel_y
 # Mass in kg, Radius in m, Position in m, Velocity in m/s
 # 
@@ -16,9 +17,9 @@ Uranus,Gas Giant,8.681e25,2.54e7,2.87e12,0,0,6.81e3
 Neptune,Gas Giant,1.024e26,2.46e7,4.50e12,0,0,5.43e3
 
 # Dwarf Planets
-#Ceres,Asteroid,9.39e20,4.73e5,4.14e11,0,0,1.79e4
-#Pluto,Asteroid,1.31e22,1.19e6,5.91e12,0,0,4.74e3
-#Eris,Asteroid,1.66e22,1.16e6,1.01e13,0,0,3.44e3
+Ceres,Asteroid,9.39e20,4.73e5,4.14e11,0,0,1.79e4
+Pluto,Asteroid,1.31e22,1.19e6,5.91e12,0,0,4.74e3
+Eris,Asteroid,1.66e22,1.16e6,1.01e13,0,0,3.44e3
 
 # Exoplanets (hypothetical examples for variety)
 Alpha Centauri Bb,Rock Planet,1.13e25,7.8e6,0,4.5e12,-5.0e4,0
