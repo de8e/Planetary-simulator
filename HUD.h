@@ -155,5 +155,6 @@ void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int
 void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int num_types);
 
 void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH);
+void update_menu_typing(struct Menu *menu);
 
 #endif
