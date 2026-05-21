@@ -27,9 +27,15 @@ char *names[] = {"Pingo", "Mingo", "Earth", "Mars", "Sidna"};
     double vel_y[] = {1.11e4, -2.1e4, -1.7e4, 0, 0};
 */
 
-int main(void){
+int main(int argc, char *argv[]){
+    const char *planet_file;
+    if (argc > 1) {
+        planet_file = argv[1];
+    } else {
+        planet_file = "planets.txt";
+    }
     int num_planets = 0;
-    struct planet *planets_tab = load_planets_from_file("planets.txt", &num_planets);
+    struct planet *planets_tab = load_planets_from_file(planet_file, &num_planets);
     if (planets_tab == NULL) {
         fprintf(stderr, "Failed to load planets from file\n");
         free(planets_tab);
@@ -37,7 +43,7 @@ int main(void){
     }
 
     int num_types = 0;
-    char **body_types = load_types_from_file("planets.txt", &num_types);
+    char **body_types = load_types_from_file(planet_file, &num_types);
     if (body_types == NULL) {
         fprintf(stderr, "Failed to load types from file\n");
         free(planets_tab);

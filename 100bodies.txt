@@ -1,0 +1,71 @@
+TYPES:Star,Rock Planet,Gas Giant,Asteroid
+#
+# Format: name, type, mass, radius, pos_x, pos_y, vel_x, vel_y
+# Mass in kg, Radius in m, Position in m, Velocity in m/s
+# 100-Body Test System
+#
+Star_Core,Star,2.5e30,8.0e8,0,0,0,0
+GasGiant_1,Gas Giant,1.2e27,7.2e7,1.2e11,0,0,1.85e4
+GasGiant_2,Gas Giant,9.8e26,6.8e7,-9.5e10,0,0,-1.92e4
+GasGiant_3,Gas Giant,1.5e27,7.5e7,0,1.8e11,-1.75e4,0
+GasGiant_4,Gas Giant,1.1e27,7.0e7,0,-1.6e11,1.68e4,0
+Rock_1,Rock Planet,3.2e24,6.5e6,8.5e10,5.2e10,1.5e4,2.1e4
+Rock_2,Rock Planet,2.8e24,6.2e6,-7.2e10,6.8e10,1.6e4,-2.0e4
+Rock_3,Rock Planet,3.5e24,6.8e6,9.2e10,-4.5e10,-1.4e4,1.9e4
+Rock_4,Rock Planet,2.9e24,6.4e6,-8.8e10,-5.8e10,1.7e4,1.8e4
+Rock_5,Rock Planet,3.1e24,6.6e6,0,1.2e11,-2.2e4,0
+Rock_6,Rock Planet,2.7e24,6.1e6,1.1e11,0,0,2.3e4
+Rock_7,Rock Planet,3.3e24,6.7e6,-6.5e10,9.5e10,1.9e4,-1.5e4
+Rock_8,Rock Planet,2.6e24,6.0e6,7.5e10,-9.2e10,-1.8e4,-1.6e4
+Rock_9,Rock Planet,3.4e24,6.9e6,-1.0e11,-3.5e10,0.8e4,2.2e4
+Rock_10,Rock Planet,3.0e24,6.5e6,4.2e10,-1.1e11,2.0e4,-0.5e4
+Asteroid_1,Asteroid,1.2e20,1.5e5,1.5e11,1.8e11,1.2e4,1.1e4
+Asteroid_2,Asteroid,8.5e19,1.2e5,-1.6e11,1.3e11,-1.3e4,1.4e4
+Asteroid_3,Asteroid,1.1e20,1.4e5,1.8e11,-1.2e11,1.1e4,-1.5e4
+Asteroid_4,Asteroid,9.2e19,1.3e5,-1.4e11,-1.6e11,-1.5e4,-1.2e4
+Asteroid_5,Asteroid,1.4e20,1.6e5,0,2.2e11,-1.8e4,0
+Asteroid_6,Asteroid,7.8e19,1.1e5,2.0e11,0,0,1.6e4
+Asteroid_7,Asteroid,1.3e20,1.5e5,-1.2e11,1.9e11,1.6e4,-1.3e4
+Asteroid_8,Asteroid,6.5e19,1.0e5,1.3e11,-1.8e11,-1.4e4,-1.4e4
+Asteroid_9,Asteroid,1.0e20,1.4e5,-1.9e11,-0.8e11,0.9e4,1.7e4
+Asteroid_10,Asteroid,1.5e20,1.7e5,0.8e11,-2.0e11,1.7e4,-0.7e4
+Asteroid_11,Asteroid,9.5e19,1.3e5,2.2e11,1.5e11,1.0e4,1.5e4
+Asteroid_12,Asteroid,7.2e19,1.1e5,-2.1e11,1.2e11,-1.1e4,1.3e4
+Asteroid_13,Asteroid,1.6e20,1.6e5,1.7e11,-1.5e11,1.3e4,-1.2e4
+Asteroid_14,Asteroid,8.8e19,1.2e5,-1.8e11,-1.4e11,-1.2e4,-1.3e4
+Asteroid_15,Asteroid,1.1e20,1.4e5,0,2.5e11,-2.0e4,0
+Asteroid_16,Asteroid,6.9e19,1.0e5,2.4e11,0,0,1.9e4
+Asteroid_17,Asteroid,1.4e20,1.6e5,-1.5e11,2.1e11,1.8e4,-1.1e4
+Asteroid_18,Asteroid,7.5e19,1.1e5,1.6e11,-2.2e11,-1.6e4,-1.4e4
+Asteroid_19,Asteroid,1.2e20,1.5e5,-2.2e11,-0.6e11,0.7e4,1.9e4
+Asteroid_20,Asteroid,1.3e20,1.5e5,0.6e11,-2.3e11,1.9e4,-0.8e4
+Asteroid_21,Asteroid,1.0e20,1.4e5,2.6e11,1.2e11,0.8e4,1.8e4
+Asteroid_22,Asteroid,8.0e19,1.2e5,-2.5e11,1.0e11,-1.0e4,1.6e4
+Asteroid_23,Asteroid,1.7e20,1.7e5,1.9e11,-1.8e11,1.5e4,-1.3e4
+Asteroid_24,Asteroid,9.0e19,1.3e5,-2.0e11,-1.7e11,-1.4e4,-1.5e4
+Asteroid_25,Asteroid,1.2e20,1.5e5,0,2.8e11,-2.2e4,0
+Asteroid_26,Asteroid,7.0e19,1.0e5,2.7e11,0,0,2.1e4
+Asteroid_27,Asteroid,1.5e20,1.6e5,-1.8e11,2.4e11,2.0e4,-1.4e4
+Asteroid_28,Asteroid,6.0e19,1.0e5,1.9e11,-2.5e11,-1.8e4,-1.6e4
+Asteroid_29,Asteroid,1.3e20,1.5e5,-2.5e11,-0.4e11,0.5e4,2.0e4
+Asteroid_30,Asteroid,1.1e20,1.4e5,0.4e11,-2.6e11,2.1e4,-0.9e4
+Asteroid_31,Asteroid,9.8e19,1.3e5,3.0e11,1.0e11,0.6e4,2.2e4
+Asteroid_32,Asteroid,7.8e19,1.1e5,-2.9e11,0.8e11,-0.9e4,1.9e4
+Asteroid_33,Asteroid,1.8e20,1.7e5,2.1e11,-2.0e11,1.7e4,-1.5e4
+Asteroid_34,Asteroid,8.5e19,1.2e5,-2.2e11,-1.9e11,-1.6e4,-1.7e4
+Asteroid_35,Asteroid,1.4e20,1.6e5,0,3.1e11,-2.4e4,0
+Asteroid_36,Asteroid,6.5e19,1.0e5,3.0e11,0,0,2.3e4
+Asteroid_37,Asteroid,1.6e20,1.7e5,-2.0e11,2.7e11,2.2e4,-1.6e4
+Asteroid_38,Asteroid,5.5e19,9.0e4,2.2e11,-2.8e11,-2.0e4,-1.8e4
+Asteroid_39,Asteroid,1.2e20,1.5e5,-2.8e11,-0.2e11,0.3e4,2.3e4
+Asteroid_40,Asteroid,1.0e20,1.4e5,0.2e11,-2.9e11,2.4e4,-1.0e4
+Asteroid_41,Asteroid,9.5e19,1.3e5,3.4e11,0.8e11,0.4e4,2.5e4
+Asteroid_42,Asteroid,7.2e19,1.1e5,-3.2e11,0.6e11,-0.7e4,2.1e4
+Asteroid_43,Asteroid,1.9e20,1.8e5,2.3e11,-2.3e11,1.9e4,-1.7e4
+Asteroid_44,Asteroid,8.2e19,1.2e5,-2.5e11,-2.2e11,-1.8e4,-1.9e4
+Asteroid_45,Asteroid,1.5e20,1.6e5,0,3.4e11,-2.7e4,0
+Asteroid_46,Asteroid,6.2e19,1.0e5,3.3e11,0,0,2.6e4
+Asteroid_47,Asteroid,1.7e20,1.7e5,-2.3e11,3.0e11,2.5e4,-1.8e4
+Asteroid_48,Asteroid,5.2e19,8.5e4,2.5e11,-3.1e11,-2.2e4,-2.0e4
+Asteroid_49,Asteroid,1.3e20,1.5e5,-3.1e11,0,0,2.4e4
+Asteroid_50,Asteroid,1.1e20,1.4e5,0,-3.2e11,2.5e4,0
