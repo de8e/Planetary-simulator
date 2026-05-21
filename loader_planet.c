@@ -16,7 +16,6 @@ struct planet* load_planets_from_file(const char *filename, int *num_planets) {
         if (line[0] != '\n' && line[0] != '#' && strncmp(line, "TYPES:", 6) != 0) count++;
     }
     
-    printf("DEBUG: Total count = %d\n", count);
     *num_planets = count;
     struct planet *planets_tab = malloc(count * sizeof(struct planet));
     

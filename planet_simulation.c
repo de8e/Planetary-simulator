@@ -82,8 +82,7 @@ int main(void){
     float t = 0.0f;
     int sim_speed = 1;
     int last_speed = 1;
-    int followed_planet_index = -1; 
-    printf("Initial number of planets: %d\n", num_planets);   
+    int followed_planet_index = -1;  
 
     while (!WindowShouldClose() && t <= TOTAL_TIME && num_planets > 0) {
         
