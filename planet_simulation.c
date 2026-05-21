@@ -9,6 +9,7 @@
 #include "graphic_functions.h"
 #include "utility_functions.h"
 #include "loader_planet.h"
+#include "collision_functions.h"
 
 
 /*
@@ -51,7 +52,6 @@ int main(int argc, char *argv[]){
         return 1;
     }
 
-    
     InitWindow(600, 800, "Planetary Simulator");
     SetTargetFPS(60);
 
@@ -88,8 +88,8 @@ int main(int argc, char *argv[]){
 
     int frame_count = 0;
     float t = 0.0f;
-    int sim_speed = 1;
-    int last_speed = 1;
+    int sim_speed = 10;
+    int last_speed = 10;
     int followed_planet_index = -1;  
 
     while (!WindowShouldClose() && t <= TOTAL_TIME && num_planets > 0) {
@@ -105,6 +105,7 @@ int main(int argc, char *argv[]){
         update_menu_typing(&menu);
         update_menu_type(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_types);
         simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
+        handle_collisions(planets_tab, &num_planets);
         //print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         zoom_control(&camera, mouseCurrentPos, wheel);
@@ -133,7 +134,6 @@ int main(int argc, char *argv[]){
 
         zoom_control(&camera, mouseCurrentPos, wheel);
         pan(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
-        follow_planet_with_camera(&camera, planets_tab, num_planets, mouse_pressed, SCREEN_WIDTH, SCREEN_HEIGHT, &followed_planet_index);
 
         BeginDrawing();
 

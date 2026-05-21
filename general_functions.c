@@ -197,9 +197,11 @@ float *contribution_mass(struct planet *planets_tab, int num_planets) {
         percentages[i] = (int)roundf((planets_tab[i].mass / total_mass) * 100.0f);
         percentages[i] = percentages[i] / 100.0f;
     }
+    /*
     for(int i = 0; i < num_planets; i++) {
         printf("Planet '%s' contributes %.2f%% of total mass\n", planets_tab[i].name, percentages[i]);
     }
+        */
     return percentages;
 }
 
