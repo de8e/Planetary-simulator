@@ -23,12 +23,16 @@ void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
         } else {
             color = WHITE;
         }
-        int x1 = (int)(planet.trail[i][0] / POSITION_SCALE) + SCREEN_WIDTH / 2;
-        int y1 = (int)(planet.trail[i][1] / POSITION_SCALE) + SCREEN_HEIGHT / 2;
-        int x2 = (int)(planet.trail[i + 1][0] / POSITION_SCALE) + SCREEN_WIDTH / 2;
-        int y2 = (int)(planet.trail[i + 1][1] / POSITION_SCALE) + SCREEN_HEIGHT / 2;
-        DrawLineEx((Vector2){x1, y1}, (Vector2){x2, y2}, 2.5f, color);
-    }
+        for (int i = 0; i < planet.trail_count - 1; i++) {
+            int idx1 = (planet.trail_start + i) % TRAIL_LENGTH;
+            int idx2 = (planet.trail_start + i + 1) % TRAIL_LENGTH;
+            int x1 = (int)(planet.trail[idx1].x / POSITION_SCALE) + SCREEN_WIDTH / 2;
+            int y1 = (int)(planet.trail[idx1].y / POSITION_SCALE) + SCREEN_HEIGHT / 2;
+            int x2 = (int)(planet.trail[idx2].x / POSITION_SCALE) + SCREEN_WIDTH / 2;
+            int y2 = (int)(planet.trail[idx2].y / POSITION_SCALE) + SCREEN_HEIGHT / 2;
+            DrawLineEx((Vector2){x1, y1}, (Vector2){x2, y2}, 2.5f, color);
+            }
+    }   
 }
 
 //Draws a planet in a circular shape according to its position, radius and type

@@ -27,13 +27,14 @@ struct planet {
     bool is_hovered;
     char name[20];
     char type[20];
-    float mass;                       // kg  (0 = unknown, filled by update_planets)
-    float radius;                     // m   (0 = unknown, filled by update_planets)
-    Vector2 position;                 // m   {x, y}
-    Vector2 velocity;                // m/s {vx, vy}
-    Vector2 acceleration;            // m/s² {ax, ay}
-    float trail[TRAIL_LENGTH][2];     // past positions, trail[0] is oldest
-    int trail_count;                  // how many positions are stored so far
+    float mass;                        // kg  (0 = unknown, filled by update_planets)
+    float radius;                      // m   (0 = unknown, filled by update_planets)
+    Vector2 position;                  // m   {x, y}
+    Vector2 velocity;                  // m/s {vx, vy}
+    Vector2 acceleration;              // m/s² {ax, ay}
+    Vector2 trail[TRAIL_LENGTH];       // past positions, trail[0] is oldest
+    int trail_count;                   // how many positions are stored so far
+    int trail_start;                   // index of the oldest position in the trail
 };
 
 /**
@@ -110,9 +111,9 @@ float mass_planet(struct planet planet);
 void update_planets(struct planet **planets_tab, int *num_planets, int frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 
 /**
- * Appends the current position of each planet to its trail array.
+ * Updates the current position of each planet to its trail array.
  * While the trail has fewer than TRAIL_LENGTH points, positions are added at the end.
- * Once the trail is full, the entire array shifts left by one to drop the oldest
+ * Once the trail is full, the oldest point point is overwritten and the new oldest point will still be at start index,
  * point and the new position is written at the last slot.
  *
  * @param *planets_tab The table of planet structures to update

@@ -148,19 +148,16 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
 
 
 //Adds the current position of each planet to its trail. Shifts the array when full so the oldest point is dropped.
-void update_trail(struct planet *planets_tab, int num_planets){
+void update_trail(struct planet *planets_tab, int num_planets) {
     for (int i = 0; i < num_planets; i++) {
+        int idx = (planets_tab[i].trail_start + planets_tab[i].trail_count) % TRAIL_LENGTH; 
+        planets_tab[i].trail[idx].x = planets_tab[i].position.x;
+        planets_tab[i].trail[idx].y = planets_tab[i].position.y;
+        
         if (planets_tab[i].trail_count < TRAIL_LENGTH) {
-            planets_tab[i].trail[planets_tab[i].trail_count][0] = planets_tab[i].position.x;
-            planets_tab[i].trail[planets_tab[i].trail_count][1] = planets_tab[i].position.y;
             planets_tab[i].trail_count++;
         } else {
-            for (int j = 0; j < TRAIL_LENGTH - 1; j++) {
-                planets_tab[i].trail[j][0] = planets_tab[i].trail[j + 1][0];
-                planets_tab[i].trail[j][1] = planets_tab[i].trail[j + 1][1];
-            }
-            planets_tab[i].trail[TRAIL_LENGTH - 1][0] = planets_tab[i].position.x;
-            planets_tab[i].trail[TRAIL_LENGTH - 1][1] = planets_tab[i].position.y;
+            planets_tab[i].trail_start = (planets_tab[i].trail_start + 1) % TRAIL_LENGTH;
         }
     }
 }
