@@ -139,7 +139,7 @@ void simulate_frame(struct planet *planets_tab, int *num_planets, int sim_speed,
  * @param num_planets The number of planets in the array
  * @return An array of integers where each element is the percentage of total mass for each planet 
  */
-int *percentage_mass(struct planet *planets_tab, int num_planets);
+int *contribution_mass(struct planet *planets_tab, int num_planets);
 
 /**
  * Calculates the center of the world by averaging the positions of all planets.
