@@ -15,19 +15,19 @@ planet_simulation.x: $(OBJS)
 	@rm -f *.o *.d
 
 run: planet_simulation.x
-	./planet_simulation.x planets.txt planets.txt
+	./planet_simulation.x planets.txt 
 
 runsolar: planet_simulation.x
-	./planet_simulation.x planets.txt planets.txt
+	./planet_simulation.x planets.txt
 	@rm -f planet_simulation.x
 
 run100: planet_simulation.x
-	./planet_simulation.x 100bodies.txt 100bodies.txt
+	./planet_simulation.x 100bodies.txt 
 	@rm -f planet_simulation.x
 
 #make run FILE=planets2.txt
 run_custom: planet_simulation.x
-	./planet_simulation.x $(FILE) planets.txt
+	./planet_simulation.x $(FILE) 
 	@rm -f planet_simulation.x
 
 %.o: %.c
