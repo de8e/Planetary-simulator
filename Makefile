@@ -16,6 +16,7 @@ profile: planet_simulation.x
 	./planet_simulation.x 100bodies.txt planets.txt
 	gprof planet_simulation.x gmon.out > profile_report.txt
 	@echo "Profile saved to profile_report.txt"
+	@rm -f *.o *.d gmon.out planet_simulation.x
 
 planet_simulation.x: $(OBJS)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)

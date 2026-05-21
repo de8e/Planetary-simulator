@@ -11,7 +11,7 @@ int acceleration(struct planet *planets_tab, int num_planets){
     if (planets_tab == NULL || num_planets <= 0) {
         return EXIT_FAILURE;
     }
-    float **distances = distance_planets(planets_tab, num_planets);
+    //float **distances = distance_planets(planets_tab, num_planets);
     for (int i = 0; i < num_planets; i++) {
         planets_tab[i].acceleration.x = 0.0f;
         planets_tab[i].acceleration.y = 0.0f;
@@ -25,14 +25,7 @@ int acceleration(struct planet *planets_tab, int num_planets){
             if (i == j) {
                 continue;
             }
-
-            else if( j < i ){
-                r = distances[i][j];
-            }
-            else {
-                r = distances[j][i];
-            }
-
+            r = sqrtf(dx * dx + dy * dy);
             float factor = G * planets_tab[j].mass / (r * r * r);
 
             planets_tab[i].acceleration.x += factor * dx;
