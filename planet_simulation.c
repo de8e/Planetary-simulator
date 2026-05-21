@@ -83,6 +83,7 @@ int main(void){
     int sim_speed = 1;
     int last_speed = 1;
     int followed_planet_index = -1; 
+    printf("Initial number of planets: %d\n", num_planets);   
 
     while (!WindowShouldClose() && t <= TOTAL_TIME && num_planets > 0) {
         
@@ -97,7 +98,7 @@ int main(void){
         update_menu_typing(&menu);
         update_menu_type(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_types);
         simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
-        print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
+        //print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         zoom_control(&camera, mouseCurrentPos, wheel);
         pan(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));

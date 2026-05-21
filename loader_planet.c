@@ -13,9 +13,10 @@ struct planet* load_planets_from_file(const char *filename, int *num_planets) {
     int count = 0;
     char line[256];
     while (fgets(line, sizeof(line), file)) {
-        if (line[0] != '#') count++;
+        if (line[0] != '\n' && line[0] != '#' && strncmp(line, "TYPES:", 6) != 0) count++;
     }
     
+    printf("DEBUG: Total count = %d\n", count);
     *num_planets = count;
     struct planet *planets_tab = malloc(count * sizeof(struct planet));
     
@@ -23,7 +24,7 @@ struct planet* load_planets_from_file(const char *filename, int *num_planets) {
     
     int i = 0;
     while (fgets(line, sizeof(line), file) && i < count) {
-        if (line[0] == '#') continue; // Skip comments
+        if (line[0] == '\n' || line[0] == '#' || strncmp(line, "TYPES:", 6) == 0) continue; // Skip empty lines, comments and type definitions
         
         char name[50], type[50];
         double mass, radius, pos_x, pos_y, vel_x, vel_y;

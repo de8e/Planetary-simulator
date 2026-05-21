@@ -11,20 +11,20 @@ Earth,Rock Planet,5.972e24,6.37e6,1.50e11,0,0,2.98e4
 Mars,Rock Planet,6.39e23,3.39e6,2.28e11,0,0,2.41e4
 
 # Outer Planets - Gas Giants
-Jupiter,Gas Giant,1.898e27,6.99e7,7.79e11,0,0,1.31e4
-Saturn,Gas Giant,5.683e26,5.82e7,1.43e12,0,0,9.69e3
-Uranus,Gas Giant,8.681e25,2.54e7,2.87e12,0,0,6.81e3
-Neptune,Gas Giant,1.024e26,2.46e7,4.50e12,0,0,5.43e3
+#Jupiter,Gas Giant,1.898e27,6.99e7,7.79e11,0,0,1.31e4
+#Saturn,Gas Giant,5.683e26,5.82e7,1.43e12,0,0,9.69e3
+#Uranus,Gas Giant,8.681e25,2.54e7,2.87e12,0,0,6.81e3
+#Neptune,Gas Giant,1.024e26,2.46e7,4.50e12,0,0,5.43e3
 
 # Dwarf Planets
-Ceres,Asteroid,9.39e20,4.73e5,4.14e11,0,0,1.79e4
-Pluto,Asteroid,1.31e22,1.19e6,5.91e12,0,0,4.74e3
-Eris,Asteroid,1.66e22,1.16e6,1.01e13,0,0,3.44e3
+#Ceres,Asteroid,9.39e20,4.73e5,4.14e11,0,0,1.79e4
+#Pluto,Asteroid,1.31e22,1.19e6,5.91e12,0,0,4.74e3
+#Eris,Asteroid,1.66e22,1.16e6,1.01e13,0,0,3.44e3
 
 # Exoplanets (hypothetical examples for variety)
-Alpha Centauri Bb,Rock Planet,1.13e25,7.8e6,0,4.5e12,-5.0e4,0
-Proxima Centauri b,Rock Planet,7.8e24,6.2e6,0,-3.2e12,3.8e4,0
-HD 209458b,Gas Giant,6.9e26,9.4e7,1.5e11,0,0,1.5e4
+#Alpha Centauri Bb,Rock Planet,1.13e25,7.8e6,0,4.5e12,-5.0e4,0
+#Proxima Centauri b,Rock Planet,7.8e24,6.2e6,0,-3.2e12,3.8e4,0
+#HD 209458b,Gas Giant,6.9e26,9.4e7,1.5e11,0,0,1.5e4
 
 # Custom planets for your simulation
 #Pingo,Gas Giant,8e29,7e7,3e11,0,0,1.11e4
