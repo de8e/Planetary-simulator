@@ -42,7 +42,12 @@ struct planet* load_planets_from_file(const char *filename, int *num_planets) {
         planets_tab[i].acceleration.x = 0;
         planets_tab[i].acceleration.y = 0;
         planets_tab[i].is_hovered = false;
-        
+        planets_tab[i].trail_count = 0;
+        planets_tab[i].trail_start = 0;
+        for (int j = 0; j < TRAIL_LENGTH; j++) {
+            planets_tab[i].trail[j].x = 0;
+            planets_tab[i].trail[j].y = 0;
+        }
         i++;
     }
     
