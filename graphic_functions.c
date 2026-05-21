@@ -26,8 +26,6 @@ void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT, float
     } else {
         color = WHITE;
     }
-    rlBegin(RL_LINES);
-    rlColor4ub(color.r, color.g, color.b, color.a);
     for (int i = 0; i < planet.trail_count - 1; i++) {
         int idx1 = (planet.trail_start + i) % TRAIL_LENGTH;
         int idx2 = (planet.trail_start + i + 1) % TRAIL_LENGTH;
@@ -35,10 +33,8 @@ void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT, float
         int y1 = (int)(planet.trail[idx1].y / POSITION_SCALE) + SCREEN_HEIGHT / 2;
         int x2 = (int)(planet.trail[idx2].x / POSITION_SCALE) + SCREEN_WIDTH / 2;
         int y2 = (int)(planet.trail[idx2].y / POSITION_SCALE) + SCREEN_HEIGHT / 2;
-        rlVertex2f(x1, y1);
-        rlVertex2f(x2, y2);
+        DrawLineEx((Vector2){x1, y1}, (Vector2){x2, y2}, thickness, color);
     }   
-    rlEnd();
 }
 
 //Draws a planet in a circular shape according to its position, radius and type
