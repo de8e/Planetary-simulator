@@ -41,7 +41,7 @@ void draw_planet(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT);
  * @param SCREEN_HEIGHT The height of the screen for coordinate transformation
  * @param zoom The zoom level for scaling the trail thickness
  */
-void draw_all_planets(struct planet *planets_tab, int num_planets, int SCREEN_WIDTH, int SCREEN_HEIGHT, int zoom);
+void draw_all_planets(struct planet *planets_tab, int num_planets, int SCREEN_WIDTH, int SCREEN_HEIGHT, float zoom);
 
 /**
  * Draws the trajectory trail of a planet as a series of line segments.
@@ -53,7 +53,7 @@ void draw_all_planets(struct planet *planets_tab, int num_planets, int SCREEN_WI
  * @param zoom The zoom level for scaling the trail thickness
  *
  */
-void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT, int zoom);
+void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT, float zoom);
 
 /**
  * Draws a "SIMULATION COMPLETE" message at the center of the screen with a simple animation effect.
