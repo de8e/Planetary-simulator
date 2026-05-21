@@ -89,8 +89,8 @@ int main(int argc, char *argv[]){
 
     int frame_count = 0;
     float t = 0.0f;
-    int sim_speed = 10;
-    int last_speed = 10;
+    int sim_speed = 1;
+    int last_speed = sim_speed;
     int followed_planet_index = -1;  
 
     while (!WindowShouldClose() && t <= TOTAL_TIME && num_planets > 0) {
