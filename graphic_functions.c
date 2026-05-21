@@ -11,11 +11,23 @@
 //Draws the trajectory trail of a planet as a series of line segments.
 void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
     for (int i = 0; i < planet.trail_count - 1; i++) {
+        Color color;
+        if (strcmp(planet.type, "Star") == 0) {
+            color = YELLOW;
+        } else if (strcmp(planet.type, "Rock Planet") == 0) {
+            color = BLUE;
+        } else if (strcmp(planet.type, "Gas Giant") == 0) {
+            color = PURPLE;
+        } else if (strcmp(planet.type, "Asteroid") == 0) {
+            color = GRAY;
+        } else {
+            color = WHITE;
+        }
         int x1 = (int)(planet.trail[i][0] / POSITION_SCALE) + SCREEN_WIDTH / 2;
         int y1 = (int)(planet.trail[i][1] / POSITION_SCALE) + SCREEN_HEIGHT / 2;
         int x2 = (int)(planet.trail[i + 1][0] / POSITION_SCALE) + SCREEN_WIDTH / 2;
         int y2 = (int)(planet.trail[i + 1][1] / POSITION_SCALE) + SCREEN_HEIGHT / 2;
-        DrawLine(x1, y1, x2, y2, DARKGRAY);
+        DrawLineEx((Vector2){x1, y1}, (Vector2){x2, y2}, 2.5f, color);
     }
 }
 
