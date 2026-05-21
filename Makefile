@@ -6,9 +6,16 @@ CC=gcc
 CFLAGS=-Wall -Werror -MMD -MP
 LDFLAGS=-lraylib -lm -lGL -lpthread -ldl -lrt -lX11
 
-.PHONY: all run test clean realclean run100 runsolar run_custom
+.PHONY: all run clean realclean run100 runsolar run_custom
 
 all: planet_simulation.x
+
+profile: CFLAGS += -pg
+profile: LDFLAGS += -pg
+profile: planet_simulation.x
+	./planet_simulation.x 100bodies.txt planets.txt
+	gprof planet_simulation.x gmon.out > profile_report.txt
+	@echo "Profile saved to profile_report.txt"
 
 planet_simulation.x: $(OBJS)
 	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
