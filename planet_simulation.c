@@ -77,7 +77,8 @@ int main(int argc, char *argv[]){
         .type_index      = 0,
         .input_is_mass   = true,
         .value_input     = "",
-        .active_field    = 0,
+        .active_field       = 0,
+        .computed_display   = "",
         .add_body        = { {420, 240, 160, 30}, "Add Body", false },
         .delete_selected = { {420, 240, 160, 30}, "Delete",   false },
         .stop_sim        = { {420, 280, 160, 30}, "Stop",     false },
@@ -104,6 +105,7 @@ int main(int argc, char *argv[]){
         update_menu_focus(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH);
         update_menu_typing(&menu);
         update_menu_type(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_types);
+        update_menu_compute(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types);
         simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
         handle_collisions(planets_tab, &num_planets);
         //print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -120,6 +122,7 @@ int main(int argc, char *argv[]){
         EndMode2D();
         draw_text_during_simulation(t, sim_speed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
         draw_menu_panel(menu, SCREEN_WIDTH, body_types, num_types);
+        menu_add_body(&menu, &planets_tab, &num_planets, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types);
 
         EndDrawing();
     }

@@ -208,8 +208,9 @@ void pan(struct planet *planets_tab, int num_planets, Camera2D *camera, Vector2 
 // Draws the menu panel 
 void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int num_types) {
     int panel_x = SCREEN_WIDTH - 190;
+    int panel_height = 240;
 
-    DrawRectangle(panel_x, menu.panel.y, menu.panel.width, menu.panel.height, Fade(DARKGRAY, 0.85f));
+    DrawRectangle(panel_x, menu.panel.y, menu.panel.width, panel_height, Fade(DARKGRAY, 0.85f));
     DrawRectangleLinesEx((Rectangle){panel_x, menu.panel.y, menu.panel.width, menu.panel.height}, 2, LIGHTGRAY);
     DrawText("Add Body", panel_x + 10, menu.panel.y + 10, 16, GREEN);
     DrawText("Name:", panel_x + 10, menu.panel.y + 35, 14, LIGHTGRAY);
@@ -303,6 +304,45 @@ void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_presse
             snprintf(menu->computed_display, 40, "Mass: %.2e kg", m);
         }
     }
+}
+
+void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_planets,
+                   Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types) {
+    int panel_x = SCREEN_WIDTH - 190;
+    menu->add_body.rect = (Rectangle){ panel_x + 10, menu->panel.y + 200, 160, 28 };
+    update_button(&menu->add_body, mouse_pos);
+
+    if (menu->add_body.is_hovered) {
+        DrawRectangleRec(menu->add_body.rect, DARKGREEN);
+    } else {
+        DrawRectangleRec(menu->add_body.rect, GREEN);
+    }
+    DrawRectangleLinesEx(menu->add_body.rect, 2, WHITE);
+    DrawText("Add Body", panel_x + 45, menu->panel.y + 206, 14, BLACK);
+
+    if (!is_button_pressed(menu->add_body, mouse_pos, mouse_pressed)) return;
+    if (strlen(menu->name_input) == 0 || strlen(menu->value_input) == 0) return;
+
+    *planets_tab = realloc(*planets_tab, (*num_planets + 1) * sizeof(struct planet));
+    struct planet *p = &(*planets_tab)[*num_planets];
+    memset(p, 0, sizeof(struct planet));
+
+    strcpy(p->name, menu->name_input);
+    strcpy(p->type, body_types[menu->type_index]);
+    float val = atof(menu->value_input);
+    if (menu->input_is_mass) {
+        p->mass   = val;
+        p->radius = radius_planet(*p);
+    } else {
+        p->radius = val;
+        p->mass   = mass_planet(*p);
+    }
+    (*num_planets)++;
+
+    menu->name_input[0]       = '\0';
+    menu->value_input[0]      = '\0';
+    menu->computed_display[0] = '\0';
+    menu->active_field        = 0;
 }
 
 void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH) {
