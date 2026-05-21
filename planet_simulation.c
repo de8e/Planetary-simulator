@@ -97,7 +97,7 @@ int main(void){
         update_menu_typing(&menu);
         update_menu_type(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_types);
         simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
-        //print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
+        print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         zoom_control(&camera, mouseCurrentPos, wheel);
         pan(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
@@ -107,7 +107,7 @@ int main(void){
 
         ClearBackground(BLACK);
         BeginMode2D(camera);
-        draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
+        draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT, camera.zoom);
         EndMode2D();
         draw_text_during_simulation(t, sim_speed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
         draw_menu_panel(menu, SCREEN_WIDTH, body_types, num_types);
@@ -131,7 +131,7 @@ int main(void){
 
         ClearBackground(BLACK);
         BeginMode2D(camera);
-        draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT );
+        draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT, camera.zoom);
         EndMode2D();
         DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
         DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);

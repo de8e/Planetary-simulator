@@ -27,10 +27,10 @@ Proxima Centauri b,Rock Planet,7.8e24,6.2e6,0,-3.2e12,3.8e4,0
 HD 209458b,Gas Giant,6.9e26,9.4e7,1.5e11,0,0,1.5e4
 
 # Custom planets for your simulation
-Pingo,Gas Giant,8e29,7e7,3e11,0,0,1.11e4
-Mingo,Gas Giant,5e28,6e6,-1.5e11,0,0,-2.1e4
-St11,Asteroid,1e20,1e5,0,2e11,-2e4,0
-Lbig,Star,2e30,7e8,0,0,0,0
+#Pingo,Gas Giant,8e29,7e7,3e11,0,0,1.11e4
+#Mingo,Gas Giant,5e28,6e6,-1.5e11,0,0,-2.1e4
+#St11,Asteroid,1e20,1e5,0,2e11,-2e4,0
+#Lbig,Star,2e30,7e8,0,0,0,0
 
 # Binary star system example
 #BinaryStar1,Star,1.5e30,5e8,-5e11,0,0,2e4

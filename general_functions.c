@@ -127,6 +127,7 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
             
             (*planets_tab)[i] = (*planets_tab)[(*num_planets) - 1];
             (*num_planets)--;
+            printf("Number of planets after deletion: %d\n", *num_planets);
     
             if (*num_planets > 0) {
                 struct planet *temp = realloc(*planets_tab, (*num_planets) * sizeof(struct planet));
