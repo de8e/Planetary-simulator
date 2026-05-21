@@ -74,20 +74,6 @@ void draw_all_planets(struct planet *planets_tab, int num_planets, int SCREEN_WI
     }
 }
 
-//Calculates the center of the world by averaging the positions of all planets, returns a Vector2
-Vector2 World_center(struct planet *planets_tab, int num_planets) {
-    Vector2 center = {0, 0};
-    for (int i = 0; i < num_planets; i++) {
-        center.x += planets_tab[i].position.x;
-        center.y += planets_tab[i].position.y;
-    }
-    center.x /= POSITION_SCALE;
-    center.y /= POSITION_SCALE;
-    center.x /= num_planets;
-    center.y /= num_planets;
-    return center;
-}
-
 void simulation_complete_text(int SCREEN_WIDTH, int SCREEN_HEIGHT) {
     static float start_time = 0;
     static int animation_done = 0;

@@ -32,6 +32,7 @@ int main(void){
     struct planet *planets_tab = load_planets_from_file("planets.txt", &num_planets);
     if (planets_tab == NULL) {
         fprintf(stderr, "Failed to load planets from file\n");
+        free(planets_tab);
         return 1;
     }
 
@@ -40,6 +41,7 @@ int main(void){
     if (body_types == NULL) {
         fprintf(stderr, "Failed to load types from file\n");
         free(planets_tab);
+        free(body_types);
         return 1;
     }
 
@@ -53,7 +55,7 @@ int main(void){
     camera.zoom = 1.0f;
     camera.target = World_center(planets_tab, num_planets);
     printf("Initial world center: (%.2f, %.2f)\n", camera.target.x, camera.target.y);
-    camera.offset = (Vector2){ SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 };
+    camera.offset = (Vector2){ 0, 0 };
     camera.rotation = 0.0f;
 
     struct Button play = { {10, 110, 60, 30}, ">>", false };
@@ -101,7 +103,7 @@ int main(void){
 
         zoom_control(&camera, mouseCurrentPos, wheel);
         pan(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
-        follow_planet_with_camera(&camera, planets_tab, num_planets, mouse_pressed, SCREEN_WIDTH, SCREEN_HEIGHT, &followed_planet_index);
+        ////follow_planet_with_camera(&camera, planets_tab, num_planets, mouse_pressed, SCREEN_WIDTH, SCREEN_HEIGHT, &followed_planet_index);
 
         BeginDrawing();
 

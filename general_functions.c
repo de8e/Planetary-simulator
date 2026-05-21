@@ -177,4 +177,36 @@ void simulate_frame(struct planet *planets_tab, int *num_planets, int sim_speed,
     }
     (*frame_count)++;
 }
-    
+
+//Calculates the percentage of total mass that each planet represents and returns an array of these percentages. Useful for the mass distribution graph in the HUD.
+int *percentage_mass(struct planet *planets_tab, int num_planets) {
+    float total_mass = 0;
+    for (int i = 0; i < num_planets; i++) {
+        total_mass += planets_tab[i].mass;
+    }
+    int *percentages = malloc(num_planets * sizeof(int));
+    if (percentages == NULL) {
+        fprintf(stderr, "Error: failed to allocate percentages array\n");
+        return NULL;
+    }
+    for (int i = 0; i < num_planets; i++) {
+        percentages[i] = (int)((planets_tab[i].mass / total_mass) * 100);
+    }
+    return percentages;
+}
+
+//Calculates the center of the world by averaging the positions of all  weighed by their mass, returns a Vector2
+Vector2 World_center(struct planet *planets_tab, int num_planets) {
+    Vector2 center = {0, 0};
+    int *mass_percentage = percentage_mass(planets_tab, num_planets);
+    for (int i = 0; i < num_planets; i++) {
+        center.x += planets_tab[i].position.x * mass_percentage[i];
+        center.y += planets_tab[i].position.y * mass_percentage[i];
+    }
+    center.x /= POSITION_SCALE;
+    center.y /= POSITION_SCALE;
+    center.x /= num_planets;
+    center.y /= num_planets;
+    free(mass_percentage);
+    return center;
+}

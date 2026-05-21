@@ -55,21 +55,6 @@ void draw_all_planets(struct planet *planets_tab, int num_planets, int SCREEN_WI
  */
 void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT, int zoom);
 
-
-/**
- * Calculates the center of the world by averaging the positions of all planets.
- *
- * @param *planets_tab The table of planet structures
- * @param num_planets The number of planets in the array
- *
- * Formula used:
- * center_x = (sum of all planet x positions) / num_planets
- * center_y = (sum of all planet y positions) / num_planets
- *
- * @return A Vector2 containing the world center coordinates in meters.
- */
-Vector2 World_center(struct planet *planets_tab, int num_planets);
-
 /**
  * Draws a "SIMULATION COMPLETE" message at the center of the screen with a simple animation effect.
  *

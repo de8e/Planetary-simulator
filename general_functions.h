@@ -11,7 +11,7 @@
 #define TIME_STEP 86400.0f // 1 day in seconds
 #define TOTAL_TIME 3.15e8f // 10 years in seconds
 #define POSITION_SCALE 8e8f// 1 pixel = POSITION_SCALE meters, sized so Mars's full orbit fits the 720px screen height
-#define RADIUS_SCALE 1e7f// planet radii are scaled separately so the Sun (7e8 m) appears as ~70 pixels
+#define RADIUS_SCALE 5e7f// 1e7f planet radii are scaled separately so the Sun (7e8 m) appears as ~15 pixels
 #define MIN_DRAW_RADIUS 5
 
 
@@ -122,15 +122,36 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
 void update_trail(struct planet *planets_tab, int num_planets);
 
 /**
-    * Advances the simulation by one time step, updating all planets' accelerations, velocities and positions, then checking for collisions and out-of-bounds planets.
-    * @param *planets_tab The table of planet structures to update
-    * @param num_planets The number of planets in the array
-    * @param sim_speed The current simulation speed multiplier (0 for pause, 1 for normal, etc.)
-    * @param *frame_count Pointer to the current frame count, incremented by this function
-    * @param SCREEN_WIDTH The width of the screen for boundary checking
-    * @param SCREEN_HEIGHT The height of the screen for boundary checking
-    * @param *t Pointer to the current simulation time in seconds, incremented by this function based on TIME_STEP
+ * Advances the simulation by one time step, updating all planets' accelerations, velocities and positions, then checking for collisions and out-of-bounds planets.
+ * @param *planets_tab The table of planet structures to update
+ * @param num_planets The number of planets in the array
+ * @param sim_speed The current simulation speed multiplier (0 for pause, 1 for normal, etc.)
+ * @param *frame_count Pointer to the current frame count, incremented by this function
+ * @param SCREEN_WIDTH The width of the screen for boundary checking
+ * @param SCREEN_HEIGHT The height of the screen for boundary checking
+ * @param *t Pointer to the current simulation time in seconds, incremented by this function based on TIME_STEP
  */
 void simulate_frame(struct planet *planets_tab, int *num_planets, int sim_speed, int *frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT, float *t);
 
+/**
+ * Calculates the percentage of the total mass of the system that each planet represents.
+ * @param *planets_tab The table of planet structures to analyze
+ * @param num_planets The number of planets in the array
+ * @return An array of integers where each element is the percentage of total mass for each planet 
+ */
+int *percentage_mass(struct planet *planets_tab, int num_planets);
+
+/**
+ * Calculates the center of the world by averaging the positions of all planets.
+ *
+ * @param *planets_tab The table of planet structures
+ * @param num_planets The number of planets in the array
+ *
+ * Formula used:
+ * center_x = (sum of all planet x positions) / num_planets
+ * center_y = (sum of all planet y positions) / num_planets
+ *
+ * @return A Vector2 containing the world center coordinates in meters.
+ */
+Vector2 World_center(struct planet *planets_tab, int num_planets);
 #endif
