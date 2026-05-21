@@ -100,6 +100,7 @@ float mass_planet(struct planet planet) {
 //also deletes planets that go out of bounds and prints a message when this happens with the frame when it happened. The bounds are set to 5 times the screen height in either direction.
 void update_planets(struct planet **planets_tab, int *num_planets, int frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
     int i = 0;
+    int deleted_count = 0;
     while (i < *num_planets) {
         // Check for unknown type
         if (density_planet((*planets_tab)[i]) == 0) {
@@ -121,13 +122,12 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
             (*planets_tab)[i].position.x < -5 * SCREEN_HEIGHT * POSITION_SCALE ||
             (*planets_tab)[i].position.y > 5 * SCREEN_HEIGHT * POSITION_SCALE || 
             (*planets_tab)[i].position.y < -5 * SCREEN_HEIGHT * POSITION_SCALE) {
-            
+            deleted_count++;
             printf("Deleting planet '%s' (out of bounds at frame %d)\n", 
                    (*planets_tab)[i].name, frame_count);
             
             (*planets_tab)[i] = (*planets_tab)[(*num_planets) - 1];
             (*num_planets)--;
-            printf("Number of planets after deletion: %d\n", *num_planets);
     
             if (*num_planets > 0) {
                 struct planet *temp = realloc(*planets_tab, (*num_planets) * sizeof(struct planet));
@@ -143,6 +143,10 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
         } else {
             i++;  
         }
+    }
+    if (deleted_count > 0) {
+        printf("Deleted %d planet(s) at frame %d, there are still %d remaining\n", 
+               deleted_count, frame_count, *num_planets);
     }
 }
 

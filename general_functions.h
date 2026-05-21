@@ -8,7 +8,7 @@
 #include "raylib.h"
 
 #define TRAIL_LENGTH 400
-#define TIME_STEP 86400.0f // 1 day in seconds
+#define TIME_STEP 43200.0f // half a day in seconds, a day is 86400 seconds
 #define TOTAL_TIME 3.15e8f // 10 years in seconds
 #define POSITION_SCALE 8e8f// 1 pixel = POSITION_SCALE meters, sized so Mars's full orbit fits the 720px screen height
 #define RADIUS_SCALE 5e7f// 1e7f planet radii are scaled separately so the Sun (7e8 m) appears as ~15 pixels

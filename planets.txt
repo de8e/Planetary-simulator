@@ -4,11 +4,11 @@ TYPES:Star,Rock Planet,Gas Giant,Asteroid
 # Mass in kg, Radius in m, Position in m, Velocity in m/s
 # 
 # Our Solar System - Inner Planets
-Sun,Star,1.989e30,6.96e8,0,0,0,0
-Mercury,Rock Planet,3.285e23,2.44e6,5.79e10,0,0,4.74e4
-Venus,Rock Planet,4.867e24,6.05e6,1.08e11,0,0,3.50e4
-Earth,Rock Planet,5.972e24,6.37e6,1.50e11,0,0,2.98e4
-Mars,Rock Planet,6.39e23,3.39e6,2.28e11,0,0,2.41e4
+#Sun,Star,1.989e30,6.96e8,0,0,0,0
+#Mercury,Rock Planet,3.285e23,2.44e6,5.79e10,0,0,4.74e4
+#Venus,Rock Planet,4.867e24,6.05e6,1.08e11,0,0,3.50e4
+#Earth,Rock Planet,5.972e24,6.37e6,1.50e11,0,0,2.98e4
+#Mars,Rock Planet,6.39e23,3.39e6,2.28e11,0,0,2.41e4
 
 # Outer Planets - Gas Giants
 #Jupiter,Gas Giant,1.898e27,6.99e7,7.79e11,0,0,1.31e4
@@ -21,16 +21,11 @@ Mars,Rock Planet,6.39e23,3.39e6,2.28e11,0,0,2.41e4
 #Pluto,Asteroid,1.31e22,1.19e6,5.91e12,0,0,4.74e3
 #Eris,Asteroid,1.66e22,1.16e6,1.01e13,0,0,3.44e3
 
-# Exoplanets (hypothetical examples for variety)
-#Alpha Centauri Bb,Rock Planet,1.13e25,7.8e6,0,4.5e12,-5.0e4,0
-#Proxima Centauri b,Rock Planet,7.8e24,6.2e6,0,-3.2e12,3.8e4,0
-#HD 209458b,Gas Giant,6.9e26,9.4e7,1.5e11,0,0,1.5e4
-
 # Custom planets for your simulation
-#Pingo,Gas Giant,8e29,7e7,3e11,0,0,1.11e4
-#Mingo,Gas Giant,5e28,6e6,-1.5e11,0,0,-2.1e4
-#St11,Asteroid,1e20,1e5,0,2e11,-2e4,0
-#Lbig,Star,2e30,7e8,0,0,0,0
+Pingo,Gas Giant,8e29,7e7,3e11,0,0,1.11e4
+Mingo,Gas Giant,5e28,6e6,-1.5e11,0,0,-2.1e4
+St11,Asteroid,1e20,1e5,0,2e11,-2e4,0
+Lbig,Star,2e30,7e8,0,0,0,0
 
 # Binary star system example
 #BinaryStar1,Star,1.5e30,5e8,-5e11,0,0,2e4

@@ -74,6 +74,7 @@ void draw_all_planets(struct planet *planets_tab, int num_planets, int SCREEN_WI
     }
 }
 
+//Draws a "SIMULATION COMPLETE" message at the center of the screen with a simple animation effect to the top.
 void simulation_complete_text(int SCREEN_WIDTH, int SCREEN_HEIGHT) {
     static float start_time = 0;
     static int animation_done = 0;
