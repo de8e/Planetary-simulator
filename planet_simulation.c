@@ -123,6 +123,7 @@ int main(int argc, char *argv[]){
         draw_text_during_simulation(t, sim_speed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
         draw_menu_panel(menu, SCREEN_WIDTH, body_types, num_types);
         menu_add_body(&menu, &planets_tab, &num_planets, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types);
+        draw_planet_list(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         EndDrawing();
     }

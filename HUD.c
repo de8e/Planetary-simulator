@@ -360,3 +360,19 @@ void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed,
         menu->active_field = 0;
     }
 }
+
+void draw_planet_list(struct planet *planets_tab, int num_planets, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
+    int panel_x = SCREEN_WIDTH - 190;
+    int start_y = 270;
+
+    DrawText("Bodies:", panel_x + 10, start_y, 14, LIGHTGRAY);
+    for (int i = 0; i < num_planets; i++) {
+        Color c;
+        if (planets_tab[i].is_hovered) {
+            c = YELLOW;
+        } else {
+            c = WHITE;
+        }
+        DrawText(planets_tab[i].name, panel_x + 10, start_y + 20 + i * 18, 13, c);
+    }
+}
