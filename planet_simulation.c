@@ -59,9 +59,9 @@ int main(int argc, char *argv[]){
     int SCREEN_HEIGHT = GetScreenHeight();
     Camera2D camera = { 0 };
     camera.zoom = 1.0f;
-    camera.target = World_center(planets_tab, num_planets);
-    printf("Initial world center: (%.2f, %.2f)\n", camera.target.x, camera.target.y);
-    camera.offset = (Vector2){ 0, 0 };
+    Vector2 wc = World_center(planets_tab, num_planets);
+    camera.target = (Vector2){ wc.x + SCREEN_WIDTH / 2.0f, wc.y + SCREEN_HEIGHT / 2.0f };
+    camera.offset = (Vector2){ SCREEN_WIDTH / 2.0f, SCREEN_HEIGHT / 2.0f };
     camera.rotation = 0.0f;
 
     struct Button play = { {10, 110, 60, 30}, ">>", false };
@@ -97,6 +97,7 @@ int main(int argc, char *argv[]){
         
         SCREEN_WIDTH = GetScreenWidth();
         SCREEN_HEIGHT = GetScreenHeight();
+        camera.offset = (Vector2){ SCREEN_WIDTH / 2.0f, SCREEN_HEIGHT / 2.0f };
         Vector2 mouseCurrentPos = GetMousePosition();
         mouse_pressed = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
         float wheel = GetMouseWheelMove();
@@ -132,6 +133,7 @@ int main(int argc, char *argv[]){
 
         SCREEN_WIDTH = GetScreenWidth();
         SCREEN_HEIGHT = GetScreenHeight();
+        camera.offset = (Vector2){ SCREEN_WIDTH / 2.0f, SCREEN_HEIGHT / 2.0f };
 
         Vector2 mouseCurrentPos = GetMousePosition();
         float wheel = GetMouseWheelMove();

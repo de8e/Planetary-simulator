@@ -112,7 +112,7 @@ void draw_text_during_simulation(float t, int sim_speed, struct Button play, str
  * @param SCREEN_WIDTH The width of the screen in pixels
  * @param SCREEN_HEIGHT The height of the screen in pixels
  */
-void update_planet_hover_state(struct planet *planet, Vector2 mouse_pos, int SCREEN_WIDTH, int SCREEN_HEIGHT);
+void update_planet_hover_state(struct planet *planet, Vector2 mouse_pos, int SCREEN_WIDTH, int SCREEN_HEIGHT, Camera2D camera);
 
 /**
  * Checks if any planet is hovered 

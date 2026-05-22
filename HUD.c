@@ -140,12 +140,15 @@ void draw_text_during_simulation(float t, int sim_speed, struct Button play, str
 }
 
 // checks if cursor is on planet and updates the hover state of the planet accordingly
-void update_planet_hover_state(struct planet *planet, Vector2 mouse_pos, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
-    float screen_x = (planet->position.x / POSITION_SCALE) + SCREEN_WIDTH / 2;
-    float screen_y = (planet->position.y / POSITION_SCALE) + SCREEN_HEIGHT / 2; 
+void update_planet_hover_state(struct planet *planet, Vector2 mouse_pos, int SCREEN_WIDTH, int SCREEN_HEIGHT, Camera2D camera) {
+    Vector2 world_pos = {
+        planet->position.x / POSITION_SCALE + SCREEN_WIDTH / 2.0f,
+        planet->position.y / POSITION_SCALE + SCREEN_HEIGHT / 2.0f
+    };
+    Vector2 screen_pos = GetWorldToScreen2D(world_pos, camera);
     float draw_radius = planet->radius / RADIUS_SCALE;
-    if (draw_radius < MIN_DRAW_RADIUS) draw_radius = MIN_DRAW_RADIUS;
-    planet->is_hovered = CheckCollisionPointCircle(mouse_pos, (Vector2){screen_x, screen_y}, draw_radius);
+    if (draw_radius < 10.0f) draw_radius = 10.0f;
+    planet->is_hovered = CheckCollisionPointCircle(mouse_pos, screen_pos, draw_radius);
 }
 
 // Returns true if the planet is currently hovered and the mouse left button was pressed.
@@ -157,7 +160,7 @@ void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int
     Vector2 mouse_pos = GetMousePosition();
     
     for (int i = 0; i < num_planets; i++) {
-        update_planet_hover_state(&planets_tab[i], mouse_pos, SCREEN_WIDTH, SCREEN_HEIGHT);
+        update_planet_hover_state(&planets_tab[i], mouse_pos, SCREEN_WIDTH, SCREEN_HEIGHT, *camera);
     }
     
     if (mouse_pressed) {
@@ -177,7 +180,9 @@ void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int
     }
 
     if (*followed_planet_index != -1 && *followed_planet_index < num_planets) {
-        camera->target = planets_tab[*followed_planet_index].position;
+        Vector2 pos = planets_tab[*followed_planet_index].position;
+        camera->target.x = pos.x / POSITION_SCALE + SCREEN_WIDTH / 2.0f;
+        camera->target.y = pos.y / POSITION_SCALE + SCREEN_HEIGHT / 2.0f;
     }
 }
 
