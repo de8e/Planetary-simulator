@@ -102,10 +102,10 @@ int main(int argc, char *argv[]){
         float wheel = GetMouseWheelMove();
 
         sim_speed_control(&sim_speed, &last_speed, mouseCurrentPos, mouse_pressed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
-        update_menu_focus(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH);
+        update_menu_focus(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets);
         update_menu_typing(&menu);
-        update_menu_type(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_types);
-        update_menu_compute(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types);
+        update_menu_type(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_types, num_planets);
+        update_menu_compute(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types, num_planets);
         simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
         handle_collisions(planets_tab, &num_planets);
         //print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -121,9 +121,8 @@ int main(int argc, char *argv[]){
         draw_all_planets(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT, camera.zoom);
         EndMode2D();
         draw_text_during_simulation(t, sim_speed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
-        draw_menu_panel(menu, SCREEN_WIDTH, body_types, num_types);
+        draw_menu_panel(menu, SCREEN_WIDTH, body_types, num_types, planets_tab, num_planets);
         menu_add_body(&menu, &planets_tab, &num_planets, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types);
-        draw_planet_list(planets_tab, num_planets, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         EndDrawing();
     }

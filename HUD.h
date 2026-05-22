@@ -153,13 +153,12 @@ void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int
  * @param menu The Menu structure containing the panel rectangle, input fields, and buttons to be drawn
  * @param SCREEN_WIDTH The width of the screen in pixels, used to position the menu panel on the right side of the screen
  */
-void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int num_types);
+void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int num_types, struct planet *planets_tab, int num_planets);
 
-void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH);
+void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_planets);
 void update_menu_typing(struct Menu *menu);
-void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_types);
-void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types);
+void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_types, int num_planets);
+void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, int num_planets);
 void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types);
-void draw_planet_list(struct planet *planets_tab, int num_planets, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 
 #endif

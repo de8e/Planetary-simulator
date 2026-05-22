@@ -205,37 +205,57 @@ void pan(struct planet *planets_tab, int num_planets, Camera2D *camera, Vector2 
     *mousePrevPos = mouseCurrentPos;
 }
 
-// Draws the menu panel 
-void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int num_types) {
+// Draws the menu panel
+void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int num_types, struct planet *planets_tab, int num_planets) {
     int panel_x = SCREEN_WIDTH - 190;
-    int panel_height = 240;
+    int list_height = 20 + num_planets * 16;
+    int panel_height = list_height + 250;
 
     DrawRectangle(panel_x, menu.panel.y, menu.panel.width, panel_height, Fade(DARKGRAY, 0.85f));
-    DrawRectangleLinesEx((Rectangle){panel_x, menu.panel.y, menu.panel.width, menu.panel.height}, 2, LIGHTGRAY);
-    DrawText("Add Body", panel_x + 10, menu.panel.y + 10, 16, GREEN);
-    DrawText("Name:", panel_x + 10, menu.panel.y + 35, 14, LIGHTGRAY);
-    DrawRectangle(panel_x + 10, menu.panel.y + 52, 160, 22, BLACK);
+    DrawRectangleLinesEx((Rectangle){panel_x, menu.panel.y, menu.panel.width, panel_height}, 2, LIGHTGRAY);
+
+    // Planet list at the top
+    DrawText("Bodies:", panel_x + 10, menu.panel.y + 10, 14, LIGHTGRAY);
+    for (int i = 0; i < num_planets; i++) {
+        Color c;
+        if (planets_tab[i].is_hovered) {
+            c = YELLOW;
+        } else {
+            c = WHITE;
+        }
+        DrawText(planets_tab[i].name, panel_x + 10, menu.panel.y + 28 + i * 16, 13, c);
+    }
+
+    // Separator
+    int sep_y = menu.panel.y + list_height + 5;
+    DrawLine(panel_x + 5, sep_y, panel_x + menu.panel.width - 5, sep_y, LIGHTGRAY);
+
+    // Add Body form below separator
+    int form_y = sep_y + 8;
+    DrawText("Add Body", panel_x + 10, form_y, 14, GREEN);
+    DrawText("Name:", panel_x + 10, form_y + 20, 14, LIGHTGRAY);
+    DrawRectangle(panel_x + 10, form_y + 36, 160, 22, BLACK);
     if (menu.active_field == 1) {
-        DrawRectangleLines(panel_x + 10, menu.panel.y + 52, 160, 22, WHITE);
+        DrawRectangleLines(panel_x + 10, form_y + 36, 160, 22, WHITE);
     } else {
-        DrawRectangleLines(panel_x + 10, menu.panel.y + 52, 160, 22, LIGHTGRAY);
+        DrawRectangleLines(panel_x + 10, form_y + 36, 160, 22, LIGHTGRAY);
     }
-    DrawText(menu.name_input, panel_x + 14, menu.panel.y + 56, 14, WHITE);
-    DrawText("Type:", panel_x + 10, menu.panel.y + 80, 14, LIGHTGRAY);
-    DrawText(body_types[menu.type_index], panel_x + 10, menu.panel.y + 100, 14, WHITE);
+    DrawText(menu.name_input, panel_x + 14, form_y + 40, 14, WHITE);
+    DrawText("Type:", panel_x + 10, form_y + 64, 14, LIGHTGRAY);
+    DrawText(body_types[menu.type_index], panel_x + 10, form_y + 82, 14, WHITE);
     if (menu.input_is_mass) {
-        DrawText("Mass (kg): [click to switch]", panel_x + 10, menu.panel.y + 130, 12, LIGHTGRAY);
+        DrawText("Mass(kg):[click to switch]", panel_x + 10, form_y + 105, 11, LIGHTGRAY);
     } else {
-        DrawText("Radius (m): [click to switch]", panel_x + 10, menu.panel.y + 130, 12, LIGHTGRAY);
+        DrawText("Radius(m):[click to switch]", panel_x + 10, form_y + 105, 11, LIGHTGRAY);
     }
-    DrawRectangle(panel_x + 10, menu.panel.y + 150, 160, 22, BLACK);
+    DrawRectangle(panel_x + 10, form_y + 120, 160, 22, BLACK);
     if (menu.active_field == 2) {
-        DrawRectangleLines(panel_x + 10, menu.panel.y + 150, 160, 22, WHITE);
+        DrawRectangleLines(panel_x + 10, form_y + 120, 160, 22, WHITE);
     } else {
-        DrawRectangleLines(panel_x + 10, menu.panel.y + 150, 160, 22, LIGHTGRAY);
+        DrawRectangleLines(panel_x + 10, form_y + 120, 160, 22, LIGHTGRAY);
     }
-    DrawText(menu.value_input, panel_x + 14, menu.panel.y + 154, 14, WHITE);
-    DrawText(menu.computed_display, panel_x + 10, menu.panel.y + 178, 12, YELLOW);
+    DrawText(menu.value_input, panel_x + 14, form_y + 124, 14, WHITE);
+    DrawText(menu.computed_display, panel_x + 10, form_y + 148, 12, YELLOW);
 }
 
 void update_menu_typing(struct Menu *menu) {
@@ -265,11 +285,12 @@ void update_menu_typing(struct Menu *menu) {
     }
 }
 
-void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_types) {
+void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_types, int num_planets) {
     if (!mouse_pressed) return;
 
-    int panel_x = SCREEN_WIDTH - 190;
-    Rectangle type_box = { panel_x + 10, menu->panel.y + 90, 160, 25 };
+    int panel_x    = SCREEN_WIDTH - 190;
+    int form_y     = menu->panel.y + 20 + num_planets * 16 + 13;
+    Rectangle type_box = { panel_x + 10, form_y + 82, 160, 25 };
 
     if (CheckCollisionPointRec(mouse_pos, type_box)) {
         menu->type_index = menu->type_index + 1;
@@ -279,9 +300,10 @@ void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, 
     }
 }
 
-void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types) {
+void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, int num_planets) {
     int panel_x = SCREEN_WIDTH - 190;
-    Rectangle label_box = { panel_x + 10, menu->panel.y + 125, 160, 20 };
+    int form_y  = menu->panel.y + 20 + num_planets * 16 + 13;
+    Rectangle label_box = { panel_x + 10, form_y + 105, 160, 20 };
 
     if (mouse_pressed && CheckCollisionPointRec(mouse_pos, label_box)) {
         menu->input_is_mass = !menu->input_is_mass;
@@ -308,8 +330,12 @@ void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_presse
 
 void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_planets,
                    Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types) {
-    int panel_x = SCREEN_WIDTH - 190;
-    menu->add_body.rect = (Rectangle){ panel_x + 10, menu->panel.y + 200, 160, 28 };
+    int panel_x   = SCREEN_WIDTH - 190;
+    int list_height = 20 + (*num_planets) * 16;
+    int form_y    = menu->panel.y + list_height + 13;
+    int btn_y     = form_y + 168;
+
+    menu->add_body.rect = (Rectangle){ panel_x + 10, btn_y, 160, 28 };
     update_button(&menu->add_body, mouse_pos);
 
     if (menu->add_body.is_hovered) {
@@ -318,7 +344,7 @@ void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_plan
         DrawRectangleRec(menu->add_body.rect, GREEN);
     }
     DrawRectangleLinesEx(menu->add_body.rect, 2, WHITE);
-    DrawText("Add Body", panel_x + 45, menu->panel.y + 206, 14, BLACK);
+    DrawText("Add Body", panel_x + 45, btn_y + 6, 14, BLACK);
 
     if (!is_button_pressed(menu->add_body, mouse_pos, mouse_pressed)) return;
     if (strlen(menu->name_input) == 0 || strlen(menu->value_input) == 0) return;
@@ -345,12 +371,13 @@ void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_plan
     menu->active_field        = 0;
 }
 
-void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH) {
+void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_planets) {
     if (!mouse_pressed) return;
 
-    int panel_x = SCREEN_WIDTH - 190;
-    Rectangle name_box  = { panel_x + 10, menu->panel.y + 52,  160, 22 };
-    Rectangle value_box = { panel_x + 10, menu->panel.y + 150, 160, 22 };
+    int panel_x  = SCREEN_WIDTH - 190;
+    int form_y   = menu->panel.y + 20 + num_planets * 16 + 13;
+    Rectangle name_box  = { panel_x + 10, form_y + 36, 160, 22 };
+    Rectangle value_box = { panel_x + 10, form_y + 120, 160, 22 };
 
     if (CheckCollisionPointRec(mouse_pos, name_box)) {
         menu->active_field = 1;
@@ -361,18 +388,3 @@ void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed,
     }
 }
 
-void draw_planet_list(struct planet *planets_tab, int num_planets, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
-    int panel_x = SCREEN_WIDTH - 190;
-    int start_y = 270;
-
-    DrawText("Bodies:", panel_x + 10, start_y, 14, LIGHTGRAY);
-    for (int i = 0; i < num_planets; i++) {
-        Color c;
-        if (planets_tab[i].is_hovered) {
-            c = YELLOW;
-        } else {
-            c = WHITE;
-        }
-        DrawText(planets_tab[i].name, panel_x + 10, start_y + 20 + i * 18, 13, c);
-    }
-}
