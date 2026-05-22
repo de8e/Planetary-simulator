@@ -371,6 +371,48 @@ void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_plan
     menu->active_field        = 0;
 }
 
+void menu_delete_selected(struct Menu *menu, struct planet **planets_tab, int *num_planets,
+                          Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int *followed_planet_index) {
+    int panel_x = SCREEN_WIDTH - 190;
+    int form_y  = menu->panel.y + 20 + (*num_planets) * 16 + 13;
+    int btn_y   = form_y + 200;
+
+    menu->delete_selected.rect = (Rectangle){ panel_x + 10, btn_y, 160, 28 };
+    update_button(&menu->delete_selected, mouse_pos);
+
+    int hovered_index = *followed_planet_index;
+
+    if (hovered_index >= 0) {
+        if (menu->delete_selected.is_hovered) {
+            DrawRectangleRec(menu->delete_selected.rect, MAROON);
+        } else {
+            DrawRectangleRec(menu->delete_selected.rect, RED);
+        }
+        DrawRectangleLinesEx(menu->delete_selected.rect, 2, WHITE);
+        DrawText("Delete Selected", panel_x + 15, btn_y + 6, 14, WHITE);
+    } else {
+        DrawRectangleRec(menu->delete_selected.rect, DARKGRAY);
+        DrawRectangleLinesEx(menu->delete_selected.rect, 2, GRAY);
+        DrawText("Delete Selected", panel_x + 15, btn_y + 6, 14, GRAY);
+        return;
+    }
+
+    if (!is_button_pressed(menu->delete_selected, mouse_pos, mouse_pressed)) return;
+
+    for (int i = hovered_index; i < *num_planets - 1; i++) {
+        (*planets_tab)[i] = (*planets_tab)[i + 1];
+    }
+    (*num_planets)--;
+    if (*num_planets > 0) {
+        *planets_tab = realloc(*planets_tab, (*num_planets) * sizeof(struct planet));
+    }
+    if (*followed_planet_index == hovered_index) {
+        *followed_planet_index = -1;
+    } else if (*followed_planet_index > hovered_index) {
+        (*followed_planet_index)--;
+    }
+}
+
 void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_planets) {
     if (!mouse_pressed) return;
 

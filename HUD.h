@@ -160,5 +160,6 @@ void update_menu_typing(struct Menu *menu);
 void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_types, int num_planets);
 void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, int num_planets);
 void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types);
+void menu_delete_selected(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int *followed_planet_index);
 
 #endif
