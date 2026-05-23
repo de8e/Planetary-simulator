@@ -10,9 +10,9 @@
 #include "rlgl.h"
 
 //Draws the trajectory trail of a planet as a series of line segments.
-void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT, float zoom) {
+void draw_trail(struct planet planet, float zoom) {
     Color color;
-    float thickness = 2.5 / zoom; 
+    float thickness = 2.5 / zoom;
     if (thickness <= 2.5f) thickness = 2.5f;
     if (thickness > 5.0f) thickness = 5.0f;
     if (strcmp(planet.type, "Star") == 0) {
@@ -31,17 +31,17 @@ void draw_trail(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT, float
     for (int i = 0; i < planet.trail_count - 1; i++) {
         int idx1 = (planet.trail_start + i) % TRAIL_LENGTH;
         int idx2 = (planet.trail_start + i + 1) % TRAIL_LENGTH;
-        int x1 = (int)(planet.trail[idx1].x / POSITION_SCALE) + SCREEN_WIDTH / 2;
-        int y1 = (int)(planet.trail[idx1].y / POSITION_SCALE) + SCREEN_HEIGHT / 2;
-        int x2 = (int)(planet.trail[idx2].x / POSITION_SCALE) + SCREEN_WIDTH / 2;
-        int y2 = (int)(planet.trail[idx2].y / POSITION_SCALE) + SCREEN_HEIGHT / 2;
+        float x1 = planet.trail[idx1].x / POSITION_SCALE;
+        float y1 = planet.trail[idx1].y / POSITION_SCALE;
+        float x2 = planet.trail[idx2].x / POSITION_SCALE;
+        float y2 = planet.trail[idx2].y / POSITION_SCALE;
         rlVertex2f(x1, y1);
         rlVertex2f(x2, y2);
-    }   
+    }
 }
 
 //Draws a planet in a circular shape according to its position, radius and type
-void draw_planet(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT){
+void draw_planet(struct planet planet){
     Color color;
     if (strcmp(planet.type, "Star") == 0) {
         color = YELLOW;
@@ -55,8 +55,8 @@ void draw_planet(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT){
         color = WHITE;
     }
 
-    int x = (int)(planet.position.x / POSITION_SCALE) + SCREEN_WIDTH / 2;
-    int y = (int)(planet.position.y / POSITION_SCALE) + SCREEN_HEIGHT / 2;
+    float x = planet.position.x / POSITION_SCALE;
+    float y = planet.position.y / POSITION_SCALE;
     int draw_radius = (int)(planet.radius / RADIUS_SCALE);
     if (draw_radius < MIN_DRAW_RADIUS) draw_radius = MIN_DRAW_RADIUS;
 
@@ -66,15 +66,15 @@ void draw_planet(struct planet planet, int SCREEN_WIDTH, int SCREEN_HEIGHT){
 }
 
 //Draws all planets in the planets_tab array by calling draw_planet for each of them.
-void draw_all_planets(struct planet *planets_tab, int num_planets, int SCREEN_WIDTH, int SCREEN_HEIGHT, float zoom) {
+void draw_all_planets(struct planet *planets_tab, int num_planets, float zoom) {
     if (planets_tab == NULL || num_planets <= 0) {
         return;
     }
     for (int i = 0; i < num_planets; i++) {
-        draw_trail(planets_tab[i], SCREEN_WIDTH, SCREEN_HEIGHT, zoom);
+        draw_trail(planets_tab[i], zoom);
     }
     for (int i = 0; i < num_planets; i++) {
-        draw_planet(planets_tab[i], SCREEN_WIDTH, SCREEN_HEIGHT);
+        draw_planet(planets_tab[i]);
     }
 }
 

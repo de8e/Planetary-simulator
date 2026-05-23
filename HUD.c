@@ -142,8 +142,8 @@ void draw_text_during_simulation(float t, int sim_speed, struct Button play, str
 // checks if cursor is on planet and updates the hover state of the planet accordingly
 void update_planet_hover_state(struct planet *planet, Vector2 mouse_pos, int SCREEN_WIDTH, int SCREEN_HEIGHT, Camera2D camera) {
     Vector2 world_pos = {
-        planet->position.x / POSITION_SCALE + SCREEN_WIDTH / 2.0f,
-        planet->position.y / POSITION_SCALE + SCREEN_HEIGHT / 2.0f
+        planet->position.x / POSITION_SCALE,
+        planet->position.y / POSITION_SCALE
     };
     Vector2 screen_pos = GetWorldToScreen2D(world_pos, camera);
     float draw_radius = planet->radius / RADIUS_SCALE;
@@ -181,8 +181,8 @@ void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int
 
     if (*followed_planet_index != -1 && *followed_planet_index < num_planets) {
         Vector2 pos = planets_tab[*followed_planet_index].position;
-        camera->target.x = pos.x / POSITION_SCALE + SCREEN_WIDTH / 2.0f;
-        camera->target.y = pos.y / POSITION_SCALE + SCREEN_HEIGHT / 2.0f;
+        camera->target.x = pos.x / POSITION_SCALE;
+        camera->target.y = pos.y / POSITION_SCALE;
     }
 }
 
