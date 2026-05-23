@@ -108,7 +108,7 @@ float mass_planet(struct planet planet);
  * @param SCREEN_HEIGHT The height of the screen for boundary checking
  * @param SCREEN_WIDTH The width of the screen for boundary checking
  */
-void update_planets(struct planet **planets_tab, int *num_planets, int frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT);
+void update_planets(struct planet **planets_tab, int *num_planets, int frame_count);
 
 /**
  * Updates the current position of each planet to its trail array.

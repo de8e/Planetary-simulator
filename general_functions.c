@@ -98,7 +98,7 @@ float mass_planet(struct planet planet) {
 
 //Completes the planet structure by calculating missing radius or mass values based on the type and known values. Also checks for unknown types and prints a warning.
 //also deletes planets that go out of bounds and prints a message when this happens with the frame when it happened. The bounds are set to 5 times the screen height in either direction.
-void update_planets(struct planet **planets_tab, int *num_planets, int frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
+void update_planets(struct planet **planets_tab, int *num_planets, int frame_count) {
     int i = 0;
     int deleted_count = 0;
     while (i < *num_planets) {
@@ -118,10 +118,10 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
         }
 
         // Check bounds
-        if ((*planets_tab)[i].position.x > 5 * SCREEN_HEIGHT * POSITION_SCALE || 
-            (*planets_tab)[i].position.x < -5 * SCREEN_HEIGHT * POSITION_SCALE ||
-            (*planets_tab)[i].position.y > 5 * SCREEN_HEIGHT * POSITION_SCALE || 
-            (*planets_tab)[i].position.y < -5 * SCREEN_HEIGHT * POSITION_SCALE) {
+        if ((*planets_tab)[i].position.x > 5 * 1400 * POSITION_SCALE || 
+            (*planets_tab)[i].position.x < -5 * 1400 * POSITION_SCALE ||
+            (*planets_tab)[i].position.y > 5 * 1400 * POSITION_SCALE || 
+            (*planets_tab)[i].position.y < -5 * 1400 * POSITION_SCALE) {
             deleted_count++;
             printf("Deleting planet '%s' (out of bounds at frame %d)\n", 
                    (*planets_tab)[i].name, frame_count);
@@ -171,7 +171,7 @@ void update_trail(struct planet *planets_tab, int num_planets) {
 void simulate_frame(struct planet *planets_tab, int *num_planets, int sim_speed, int *frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT, float *t) {
     if (sim_speed != 0) {
         for (int step = 0; step < sim_speed; step++) {
-            update_planets(&planets_tab, num_planets, *frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
+            update_planets(&planets_tab, num_planets, *frame_count);
             acceleration(planets_tab, *num_planets);
             velocity(planets_tab, *num_planets, TIME_STEP);
             position(planets_tab, *num_planets, TIME_STEP);

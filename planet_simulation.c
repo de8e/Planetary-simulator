@@ -53,7 +53,7 @@ int main(int argc, char *argv[]){
     }
 
     InitWindow(600, 800, "Planetary Simulator");
-    SetTargetFPS(60);
+    SetTargetFPS(140);
 
     int SCREEN_WIDTH = GetScreenWidth();
     int SCREEN_HEIGHT = GetScreenHeight();
@@ -93,9 +93,12 @@ int main(int argc, char *argv[]){
     int sim_speed = 1;
     int last_speed = sim_speed;
     int followed_planet_index = -1;  
+    Vector2 mouseCurrentPos = GetMousePosition();
 
-    while (!WindowShouldClose() && num_planets > 0) {
+    while (!WindowShouldClose() && !menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) {
         
+        if (menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) break;
+
         SCREEN_WIDTH = GetScreenWidth();
         SCREEN_HEIGHT = GetScreenHeight();
         camera.offset = (Vector2){ SCREEN_WIDTH / 2.0f, SCREEN_HEIGHT / 2.0f };
@@ -108,8 +111,10 @@ int main(int argc, char *argv[]){
         update_menu_typing(&menu);
         update_menu_type(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_types, num_planets);
         update_menu_compute(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types, num_planets);
-        simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
-        handle_collisions(planets_tab, &num_planets);
+        if(sim_speed > 0) {
+            simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
+            handle_collisions(planets_tab, &num_planets);
+        }
         //print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         zoom_control(&camera, mouseCurrentPos, wheel);
@@ -126,7 +131,6 @@ int main(int argc, char *argv[]){
         draw_menu_panel(menu, SCREEN_WIDTH, body_types, num_types, planets_tab, num_planets);
         menu_add_body(&menu, &planets_tab, &num_planets, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types, planet_file);
         menu_delete_selected(&menu, &planets_tab, &num_planets, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, &followed_planet_index);
-        if (menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) break;
 
         EndDrawing();
     }
