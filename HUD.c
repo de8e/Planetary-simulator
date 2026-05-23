@@ -263,6 +263,24 @@ void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int 
     }
     DrawText(menu.value_input, panel_x + 14, form_y + 124, 14, WHITE);
     DrawText(menu.computed_display, panel_x + 10, form_y + 148, 12, YELLOW);
+
+    DrawText("Pos X (m):", panel_x + 10, form_y + 164, 14, LIGHTGRAY);
+    DrawRectangle(panel_x + 10, form_y + 180, 160, 22, BLACK);
+    if (menu.active_field == 3) {
+        DrawRectangleLines(panel_x + 10, form_y + 180, 160, 22, WHITE);
+    } else {
+        DrawRectangleLines(panel_x + 10, form_y + 180, 160, 22, LIGHTGRAY);
+    }
+    DrawText(menu.pos_x_input, panel_x + 14, form_y + 184, 14, WHITE);
+
+    DrawText("Pos Y (m):", panel_x + 10, form_y + 208, 14, LIGHTGRAY);
+    DrawRectangle(panel_x + 10, form_y + 224, 160, 22, BLACK);
+    if (menu.active_field == 4) {
+        DrawRectangleLines(panel_x + 10, form_y + 224, 160, 22, WHITE);
+    } else {
+        DrawRectangleLines(panel_x + 10, form_y + 224, 160, 22, LIGHTGRAY);
+    }
+    DrawText(menu.pos_y_input, panel_x + 14, form_y + 228, 14, WHITE);
 }
 
 void update_menu_typing(struct Menu *menu) {
@@ -271,8 +289,14 @@ void update_menu_typing(struct Menu *menu) {
     char *buffer;
     if (menu->active_field == 1) {
         buffer = menu->name_input;
-    } else {
+    } else if (menu->active_field == 2) {
         buffer = menu->value_input;
+    } else if (menu->active_field == 3) {
+        buffer = menu->pos_x_input;
+    } else if (menu->active_field == 4) {
+        buffer = menu->pos_y_input;
+    } else {
+        return;
     }
     int max_len = 19;
     int len     = strlen(buffer);
@@ -336,11 +360,12 @@ void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_presse
 }
 
 void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_planets,
-                   Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types) {
+                   Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types,
+                   const char *planet_file) {
     int panel_x   = SCREEN_WIDTH - 190;
     int list_height = 20 + (*num_planets) * 16;
     int form_y    = menu->panel.y + list_height + 13;
-    int btn_y     = form_y + 168;
+    int btn_y     = form_y + 252;
 
     menu->add_body.rect = (Rectangle){ panel_x + 10, btn_y, 160, 28 };
     update_button(&menu->add_body, mouse_pos);
@@ -355,6 +380,7 @@ void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_plan
 
     if (!is_button_pressed(menu->add_body, mouse_pos, mouse_pressed)) return;
     if (strlen(menu->name_input) == 0 || strlen(menu->value_input) == 0) return;
+    if (strlen(menu->pos_x_input) == 0 || strlen(menu->pos_y_input) == 0) return;
 
     *planets_tab = realloc(*planets_tab, (*num_planets + 1) * sizeof(struct planet));
     struct planet *p = &(*planets_tab)[*num_planets];
@@ -370,11 +396,23 @@ void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_plan
         p->radius = val;
         p->mass   = mass_planet(*p);
     }
+    p->position.x = atof(menu->pos_x_input);
+    p->position.y = atof(menu->pos_y_input);
     (*num_planets)++;
+
+    FILE *f = fopen(planet_file, "a");
+    if (f) {
+        fprintf(f, "%s,%s,%.6e,%.6e,%.6e,%.6e,0,0\n",
+                p->name, p->type, p->mass, p->radius,
+                p->position.x, p->position.y);
+        fclose(f);
+    }
 
     menu->name_input[0]       = '\0';
     menu->value_input[0]      = '\0';
     menu->computed_display[0] = '\0';
+    menu->pos_x_input[0]      = '\0';
+    menu->pos_y_input[0]      = '\0';
     menu->active_field        = 0;
 }
 
@@ -382,7 +420,7 @@ void menu_delete_selected(struct Menu *menu, struct planet **planets_tab, int *n
                           Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int *followed_planet_index) {
     int panel_x = SCREEN_WIDTH - 190;
     int form_y  = menu->panel.y + 20 + (*num_planets) * 16 + 13;
-    int btn_y   = form_y + 200;
+    int btn_y   = form_y + 284;
 
     menu->delete_selected.rect = (Rectangle){ panel_x + 10, btn_y, 160, 28 };
     update_button(&menu->delete_selected, mouse_pos);
@@ -425,13 +463,19 @@ void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed,
 
     int panel_x  = SCREEN_WIDTH - 190;
     int form_y   = menu->panel.y + 20 + num_planets * 16 + 13;
-    Rectangle name_box  = { panel_x + 10, form_y + 36, 160, 22 };
+    Rectangle name_box  = { panel_x + 10, form_y + 36,  160, 22 };
     Rectangle value_box = { panel_x + 10, form_y + 120, 160, 22 };
+    Rectangle pos_x_box = { panel_x + 10, form_y + 180, 160, 22 };
+    Rectangle pos_y_box = { panel_x + 10, form_y + 224, 160, 22 };
 
     if (CheckCollisionPointRec(mouse_pos, name_box)) {
         menu->active_field = 1;
     } else if (CheckCollisionPointRec(mouse_pos, value_box)) {
         menu->active_field = 2;
+    } else if (CheckCollisionPointRec(mouse_pos, pos_x_box)) {
+        menu->active_field = 3;
+    } else if (CheckCollisionPointRec(mouse_pos, pos_y_box)) {
+        menu->active_field = 4;
     } else {
         menu->active_field = 0;
     }

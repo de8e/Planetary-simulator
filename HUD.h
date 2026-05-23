@@ -23,8 +23,10 @@ struct Menu {
     int           type_index;       // index into BODY_TYPES (0-3)
     bool          input_is_mass;    // true = user typed mass, false = typed radius
     char          value_input[20];  // the number being typed (mass or radius)
-    int           active_field;     // 0 = none, 1 = name box, 2 = value box
+    int           active_field;     // 0=none, 1=name, 2=value, 3=pos_x, 4=pos_y
     char          computed_display[40]; // shows the auto-computed mass or radius
+    char          pos_x_input[20];  // initial x position in metres
+    char          pos_y_input[20];  // initial y position in metres
     struct Button add_body;
     struct Button delete_selected;
     struct Button stop_sim;
@@ -159,7 +161,7 @@ void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed,
 void update_menu_typing(struct Menu *menu);
 void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_types, int num_planets);
 void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, int num_planets);
-void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types);
+void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, const char *planet_file);
 void menu_delete_selected(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int *followed_planet_index);
 
 #endif
