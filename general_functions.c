@@ -168,16 +168,39 @@ void update_trail(struct planet *planets_tab, int num_planets) {
 }
 
 //Simulates the current frame by updating planet properties, calculating accelerations, velocities and positions based on the time step. Also updates the trail of each planet.
-void simulate_frame(struct planet *planets_tab, int *num_planets, int sim_speed, int *frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT, float *t) {
-    if (sim_speed != 0) {
-        for (int step = 0; step < sim_speed; step++) {
-            update_planets(&planets_tab, num_planets, *frame_count);
-            acceleration(planets_tab, *num_planets);
-            velocity(planets_tab, *num_planets, TIME_STEP);
-            position(planets_tab, *num_planets, TIME_STEP);
-            update_trail(planets_tab, *num_planets);
-            *t += TIME_STEP;
+void simulate_frame(struct planet *planets_tab, int *num_planets, int sim_speed, 
+                    int *frame_count, int SCREEN_WIDTH, int SCREEN_HEIGHT, float *t) {
+    if (planets_tab == NULL || num_planets == NULL || *num_planets <= 0) return;
+    if (sim_speed == 0) return;
+    
+    for (int step = 0; step < sim_speed; step++) {
+        
+
+        
+        //Euler integration:
+        acceleration(planets_tab, *num_planets);
+        velocity(planets_tab, *num_planets, TIME_STEP);
+        position(planets_tab, *num_planets, TIME_STEP);
+        
+
+        /*
+        //Semi Symplectic Euler integration:
+        acceleration(planets_tab, *num_planets);
+        for (int i = 0; i < *num_planets; i++) {
+            planets_tab[i].velocity.x += planets_tab[i].acceleration.x * TIME_STEP;
+            planets_tab[i].velocity.y += planets_tab[i].acceleration.y * TIME_STEP;
+            planets_tab[i].position.x += planets_tab[i].velocity.x * TIME_STEP;
+            planets_tab[i].position.y += planets_tab[i].velocity.y * TIME_STEP;
         }
+        */
+
+        /*
+        //Verlet integration:
+        verlet_step(planets_tab, *num_planets, TIME_STEP); 
+        */
+        update_trail(planets_tab, *num_planets);
+        update_planets(&planets_tab, num_planets, *frame_count);
+        *t += TIME_STEP;
     }
     (*frame_count)++;
 }

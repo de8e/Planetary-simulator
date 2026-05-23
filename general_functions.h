@@ -35,6 +35,7 @@ struct planet {
     Vector2 trail[TRAIL_LENGTH];       // past positions, trail[0] is oldest
     int trail_count;                   // how many positions are stored so far
     int trail_start;                   // index of the oldest position in the trail
+    Vector2 previous_position;             // m   {x, y} position in the previous frame
 };
 
 /**

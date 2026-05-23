@@ -89,12 +89,13 @@ int main(int argc, char *argv[]){
 
     int frame_count = 0;
     float t = 0.0f;
-    int sim_speed = 1;
+    int sim_speed = 10;
     int last_speed = sim_speed;
     int followed_planet_index = -1;  
     Vector2 mouseCurrentPos = GetMousePosition();
+    init_verlet(planets_tab, num_planets, TIME_STEP);
 
-    while (!WindowShouldClose() && !menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) {
+    while (!WindowShouldClose() && t < 3.15e8f && !menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) {
         
         SetTargetFPS(140);
 
@@ -112,6 +113,7 @@ int main(int argc, char *argv[]){
         update_menu_typing(&menu);
         update_menu_type(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_types, num_planets);
         update_menu_compute(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types, num_planets);
+
         if(sim_speed > 0) {
             simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
             handle_collisions(planets_tab, &num_planets);

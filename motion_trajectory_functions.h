@@ -42,5 +42,26 @@ int velocity(struct planet *planets_tab, int num_planets, float dt);
  */
 int position(struct planet *planets_tab, int num_planets, float dt);
 
+/**
+ * Initializes the previous_position field for Verlet integration by performing a first step with Euler integration.
+ *
+ * @param *planets_tab The table of planet structures
+ * @param num_planets The number of planets in the array
+ * @param dt The time step in seconds
+ */
+void init_verlet(struct planet *planets_tab, int num_planets, float dt);
+
+/**
+ * Performs a Verlet integration step to update the positions of the planets.
+ *
+ * @param *planets_tab The table of planet structures
+ * @param num_planets The number of planets in the array
+ * @param dt The time step in seconds
+ * Formula used:
+ * position(t+dt) = 2*position(t) - position(t-dt) + acceleration(t)*dt^2
+ *
+ * @return EXIT_SUCCESS if the update is successful, EXIT_FAILURE otherwise.
+ */
+int verlet_step(struct planet *planets_tab, int num_planets, float dt);
 
 #endif

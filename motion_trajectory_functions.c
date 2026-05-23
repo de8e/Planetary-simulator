@@ -60,3 +60,41 @@ int position(struct planet *planets_tab, int num_planets, float dt){
     }
     return EXIT_SUCCESS;
 }
+
+// Initialisation (à faire une fois au début)
+void init_verlet(struct planet *planets_tab, int num_planets, float dt) {
+    for (int i = 0; i < num_planets; i++) {
+        planets_tab[i].velocity.x += planets_tab[i].acceleration.x * dt;
+        planets_tab[i].velocity.y += planets_tab[i].acceleration.y * dt;
+        planets_tab[i].position.x += planets_tab[i].velocity.x * dt;
+        planets_tab[i].position.y += planets_tab[i].velocity.y * dt;
+        
+        planets_tab[i].previous_position.x = planets_tab[i].position.x - planets_tab[i].velocity.x * dt;
+        planets_tab[i].previous_position.y = planets_tab[i].position.y - planets_tab[i].velocity.y * dt;
+    }
+}
+
+// Verlet integration step: position(t+dt) = 2*position(t) - position(t-dt) + acceleration(t)*dt^2
+int verlet_step(struct planet *planets_tab, int num_planets, float dt) {
+    if (planets_tab == NULL || num_planets <= 0) {
+        return EXIT_FAILURE;
+    }
+    
+    acceleration(planets_tab, num_planets);
+    
+    for (int i = 0; i < num_planets; i++) {
+        Vector2 current_pos = planets_tab[i].position;
+        
+        planets_tab[i].position.x = 2.0f * current_pos.x - planets_tab[i].previous_position.x 
+                                   + planets_tab[i].acceleration.x * dt * dt;
+        planets_tab[i].position.y = 2.0f * current_pos.y - planets_tab[i].previous_position.y 
+                                   + planets_tab[i].acceleration.y * dt * dt;
+        
+        planets_tab[i].previous_position = current_pos;
+        
+        planets_tab[i].velocity.x = (planets_tab[i].position.x - planets_tab[i].previous_position.x) / dt;
+        planets_tab[i].velocity.y = (planets_tab[i].position.y - planets_tab[i].previous_position.y) / dt;
+    }
+    
+    return EXIT_SUCCESS;
+}
