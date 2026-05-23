@@ -3,55 +3,47 @@ Flat profile:
 Each sample counts as 0.01 seconds.
   %   cumulative   self              self     total           
  time   seconds   seconds    calls  us/call  us/call  name    
- 47.69      2.17     2.17                             rlVertex3f
- 16.48      2.92     0.75   162041     4.63     4.63  draw_trail
-  7.69      3.27     0.35                             DrawTextCodepoint
-  6.37      3.56     0.29                             DrawTextEx
-  4.18      3.75     0.19     2890    65.74   328.72  draw_all_planets
-  2.64      3.87     0.12     2515    47.71    47.71  update_planets
-  2.20      3.97     0.10                             MeasureTextEx
-  2.20      4.07     0.10                             rlVertex2f
-  1.98      4.16     0.09                             DrawTexturePro
-  1.76      4.24     0.08                             DrawCircleSector
-  1.32      4.30     0.06     2515    23.86    23.86  acceleration
-  1.10      4.35     0.05                             glfwGetTime
-  0.88      4.39     0.04                             rlTexCoord2f
-  0.66      4.42     0.03     2890    10.38    10.38  detect_collisions
-  0.22      4.43     0.01   162041     0.06     0.06  draw_planet
-  0.22      4.44     0.01   162041     0.06     0.06  update_planet_hover_state
-  0.22      4.45     0.01     2890     3.46     3.46  draw_menu_panel
-  0.22      4.46     0.01     2515     3.98     3.98  position
-  0.22      4.47     0.01     2515     3.98     3.98  velocity
-  0.22      4.48     0.01                             DrawCircleLinesV
-  0.22      4.49     0.01                             DrawText
-  0.22      4.50     0.01                             GetFPS
-  0.22      4.51     0.01                             MeasureText
-  0.22      4.52     0.01                             glfwWindowShouldClose
-  0.22      4.53     0.01                             rlBegin
-  0.22      4.54     0.01                             rlColor4ub
-  0.22      4.55     0.01                             rlDrawRenderBatch
-  0.00      4.55     0.00   140135     0.00     0.00  density_planet
-  0.00      4.55     0.00    23120     0.00     0.00  update_button
-  0.00      4.55     0.00    21075     0.00     0.00  is_button_pressed
-  0.00      4.55     0.00     2890     0.00     0.00  draw_text_during_simulation
-  0.00      4.55     0.00     2890     0.00     3.46  follow_planet_with_camera
-  0.00      4.55     0.00     2890     0.00    10.38  handle_collisions
-  0.00      4.55     0.00     2890     0.00     0.00  menu_add_body
-  0.00      4.55     0.00     2890     0.00     0.00  menu_delete_selected
-  0.00      4.55     0.00     2890     0.00     0.00  pan
-  0.00      4.55     0.00     2890     0.00     0.00  sim_speed_control
-  0.00      4.55     0.00     2890     0.00    69.20  simulate_frame
-  0.00      4.55     0.00     2890     0.00     0.00  update_menu_compute
-  0.00      4.55     0.00     2890     0.00     0.00  update_menu_focus
-  0.00      4.55     0.00     2890     0.00     0.00  update_menu_type
-  0.00      4.55     0.00     2890     0.00     0.00  update_menu_typing
-  0.00      4.55     0.00     2890     0.00     0.00  zoom_control
-  0.00      4.55     0.00     2515     0.00     0.00  update_trail
-  0.00      4.55     0.00       93     0.00     0.00  is_any_planet_hovered
-  0.00      4.55     0.00        1     0.00     0.00  World_center
-  0.00      4.55     0.00        1     0.00     0.00  contribution_mass
-  0.00      4.55     0.00        1     0.00     0.00  load_planets_from_file
-  0.00      4.55     0.00        1     0.00     0.00  load_types_from_file
+ 30.77      0.08     0.08                             rlVertex3f
+ 19.23      0.13     0.05                             glfwGetTime
+ 11.54      0.16     0.03    31104     0.96     0.96  draw_trail
+ 11.54      0.19     0.03                             DrawTextCodepoint
+  7.69      0.21     0.02      484    41.32   103.31  draw_all_planets
+  7.69      0.23     0.02                             DrawCircleLinesV
+  3.85      0.24     0.01                             DrawCircleSector
+  3.85      0.25     0.01                             DrawTextEx
+  3.85      0.26     0.01                             DrawTexturePro
+  0.00      0.26     0.00    31104     0.00     0.00  draw_planet
+  0.00      0.26     0.00    18945     0.00     0.00  density_planet
+  0.00      0.26     0.00    18944     0.00     0.00  update_planet_hover_state
+  0.00      0.26     0.00     2646     0.00     0.00  update_button
+  0.00      0.26     0.00     2352     0.00     0.00  is_button_pressed
+  0.00      0.26     0.00      484     0.00     0.00  pan
+  0.00      0.26     0.00      484     0.00     0.00  zoom_control
+  0.00      0.26     0.00      294     0.00     0.00  acceleration
+  0.00      0.26     0.00      294     0.00     0.00  detect_collisions
+  0.00      0.26     0.00      294     0.00     0.00  draw_menu_panel
+  0.00      0.26     0.00      294     0.00     0.00  draw_text_during_simulation
+  0.00      0.26     0.00      294     0.00     0.00  follow_planet_with_camera
+  0.00      0.26     0.00      294     0.00     0.00  handle_collisions
+  0.00      0.26     0.00      294     0.00     0.00  menu_add_body
+  0.00      0.26     0.00      294     0.00     0.00  menu_delete_selected
+  0.00      0.26     0.00      294     0.00     0.00  menu_stop_sim
+  0.00      0.26     0.00      294     0.00     0.00  position
+  0.00      0.26     0.00      294     0.00     0.00  sim_speed_control
+  0.00      0.26     0.00      294     0.00     0.00  simulate_frame
+  0.00      0.26     0.00      294     0.00     0.00  update_menu_compute
+  0.00      0.26     0.00      294     0.00     0.00  update_menu_focus
+  0.00      0.26     0.00      294     0.00     0.00  update_menu_type
+  0.00      0.26     0.00      294     0.00     0.00  update_menu_typing
+  0.00      0.26     0.00      294     0.00     0.00  update_planets
+  0.00      0.26     0.00      294     0.00     0.00  update_trail
+  0.00      0.26     0.00      294     0.00     0.00  velocity
+  0.00      0.26     0.00      190     0.00     0.00  simulation_complete_text
+  0.00      0.26     0.00       43     0.00     0.00  is_any_planet_hovered
+  0.00      0.26     0.00        1     0.00     0.00  World_center
+  0.00      0.26     0.00        1     0.00     0.00  contribution_mass
+  0.00      0.26     0.00        1     0.00     0.00  load_planets_from_file
+  0.00      0.26     0.00        1     0.00     0.00  load_types_from_file
 
  %         the percentage of the total running time of the
 time       program used by this function.
@@ -89,198 +81,178 @@ notice and this notice are preserved.
 		     Call graph (explanation follows)
 
 
-granularity: each sample hit covers 4 byte(s) for 0.22% of 4.55 seconds
+granularity: each sample hit covers 4 byte(s) for 3.85% of 0.26 seconds
 
 index % time    self  children    called     name
                                                  <spontaneous>
-[1]     47.7    2.17    0.00                 rlVertex3f [1]
+[1]     30.8    0.08    0.00                 rlVertex3f [1]
+-----------------------------------------------
+                0.02    0.03     484/484         main [4]
+[2]     19.2    0.02    0.03     484         draw_all_planets [2]
+                0.03    0.00   31104/31104       draw_trail [5]
+                0.00    0.00   31104/31104       draw_planet [11]
 -----------------------------------------------
                                                  <spontaneous>
-[2]     26.4    0.00    1.20                 main [2]
-                0.19    0.76    2890/2890        draw_all_planets [3]
-                0.00    0.20    2890/2890        simulate_frame [7]
-                0.00    0.03    2890/2890        handle_collisions [17]
-                0.00    0.01    2890/2890        follow_planet_with_camera [21]
-                0.01    0.00    2890/2890        draw_menu_panel [20]
-                0.00    0.00    2890/2890        sim_speed_control [39]
-                0.00    0.00    2890/2890        update_menu_focus [41]
-                0.00    0.00    2890/2890        update_menu_typing [43]
-                0.00    0.00    2890/2890        update_menu_type [42]
-                0.00    0.00    2890/2890        update_menu_compute [40]
-                0.00    0.00    2890/2890        zoom_control [44]
-                0.00    0.00    2890/2890        pan [38]
-                0.00    0.00    2890/2890        draw_text_during_simulation [35]
-                0.00    0.00    2890/2890        menu_add_body [36]
-                0.00    0.00    2890/2890        menu_delete_selected [37]
-                0.00    0.00       1/1           load_planets_from_file [49]
-                0.00    0.00       1/1           load_types_from_file [50]
-                0.00    0.00       1/1           World_center [47]
------------------------------------------------
-                0.19    0.76    2890/2890        main [2]
-[3]     20.9    0.19    0.76    2890         draw_all_planets [3]
-                0.75    0.00  162041/162041      draw_trail [4]
-                0.01    0.00  162041/162041      draw_planet [18]
------------------------------------------------
-                0.75    0.00  162041/162041      draw_all_planets [3]
-[4]     16.5    0.75    0.00  162041         draw_trail [4]
+[3]     19.2    0.05    0.00                 glfwGetTime [3]
 -----------------------------------------------
                                                  <spontaneous>
-[5]      7.7    0.35    0.00                 DrawTextCodepoint [5]
+[4]     19.2    0.00    0.05                 main [4]
+                0.02    0.03     484/484         draw_all_planets [2]
+                0.00    0.00     484/484         zoom_control [17]
+                0.00    0.00     484/484         pan [16]
+                0.00    0.00     294/294         sim_speed_control [28]
+                0.00    0.00     294/294         update_menu_focus [31]
+                0.00    0.00     294/294         update_menu_typing [33]
+                0.00    0.00     294/294         update_menu_type [32]
+                0.00    0.00     294/294         update_menu_compute [30]
+                0.00    0.00     294/294         simulate_frame [29]
+                0.00    0.00     294/294         handle_collisions [23]
+                0.00    0.00     294/294         follow_planet_with_camera [22]
+                0.00    0.00     294/294         draw_text_during_simulation [21]
+                0.00    0.00     294/294         draw_menu_panel [20]
+                0.00    0.00     294/294         menu_add_body [24]
+                0.00    0.00     294/294         menu_delete_selected [25]
+                0.00    0.00     294/294         menu_stop_sim [26]
+                0.00    0.00     190/190         simulation_complete_text [37]
+                0.00    0.00       1/1           load_planets_from_file [41]
+                0.00    0.00       1/1           load_types_from_file [42]
+                0.00    0.00       1/1           World_center [39]
+-----------------------------------------------
+                0.03    0.00   31104/31104       draw_all_planets [2]
+[5]     11.5    0.03    0.00   31104         draw_trail [5]
 -----------------------------------------------
                                                  <spontaneous>
-[6]      6.4    0.29    0.00                 DrawTextEx [6]
------------------------------------------------
-                0.00    0.20    2890/2890        main [2]
-[7]      4.4    0.00    0.20    2890         simulate_frame [7]
-                0.12    0.00    2515/2515        update_planets [8]
-                0.06    0.00    2515/2515        acceleration [13]
-                0.01    0.00    2515/2515        velocity [23]
-                0.01    0.00    2515/2515        position [22]
-                0.00    0.00    2515/2515        update_trail [45]
------------------------------------------------
-                0.12    0.00    2515/2515        simulate_frame [7]
-[8]      2.6    0.12    0.00    2515         update_planets [8]
-                0.00    0.00  140135/140135      density_planet [32]
+[6]     11.5    0.03    0.00                 DrawTextCodepoint [6]
 -----------------------------------------------
                                                  <spontaneous>
-[9]      2.2    0.10    0.00                 MeasureTextEx [9]
+[7]      7.7    0.02    0.00                 DrawCircleLinesV [7]
 -----------------------------------------------
                                                  <spontaneous>
-[10]     2.2    0.10    0.00                 rlVertex2f [10]
+[8]      3.8    0.01    0.00                 DrawCircleSector [8]
 -----------------------------------------------
                                                  <spontaneous>
-[11]     2.0    0.09    0.00                 DrawTexturePro [11]
+[9]      3.8    0.01    0.00                 DrawTextEx [9]
 -----------------------------------------------
                                                  <spontaneous>
-[12]     1.8    0.08    0.00                 DrawCircleSector [12]
+[10]     3.8    0.01    0.00                 DrawTexturePro [10]
 -----------------------------------------------
-                0.06    0.00    2515/2515        simulate_frame [7]
-[13]     1.3    0.06    0.00    2515         acceleration [13]
+                0.00    0.00   31104/31104       draw_all_planets [2]
+[11]     0.0    0.00    0.00   31104         draw_planet [11]
 -----------------------------------------------
-                                                 <spontaneous>
-[14]     1.1    0.05    0.00                 glfwGetTime [14]
+                0.00    0.00   18945/18945       update_planets [34]
+[12]     0.0    0.00    0.00   18945         density_planet [12]
 -----------------------------------------------
-                                                 <spontaneous>
-[15]     0.9    0.04    0.00                 rlTexCoord2f [15]
+                0.00    0.00   18944/18944       follow_planet_with_camera [22]
+[13]     0.0    0.00    0.00   18944         update_planet_hover_state [13]
 -----------------------------------------------
-                0.03    0.00    2890/2890        handle_collisions [17]
-[16]     0.7    0.03    0.00    2890         detect_collisions [16]
+                0.00    0.00     294/2646        menu_add_body [24]
+                0.00    0.00     294/2646        menu_delete_selected [25]
+                0.00    0.00     294/2646        menu_stop_sim [26]
+                0.00    0.00    1764/2646        sim_speed_control [28]
+[14]     0.0    0.00    0.00    2646         update_button [14]
 -----------------------------------------------
-                0.00    0.03    2890/2890        main [2]
-[17]     0.7    0.00    0.03    2890         handle_collisions [17]
-                0.03    0.00    2890/2890        detect_collisions [16]
+                0.00    0.00     294/2352        menu_add_body [24]
+                0.00    0.00     294/2352        menu_stop_sim [26]
+                0.00    0.00    1764/2352        sim_speed_control [28]
+[15]     0.0    0.00    0.00    2352         is_button_pressed [15]
 -----------------------------------------------
-                0.01    0.00  162041/162041      draw_all_planets [3]
-[18]     0.2    0.01    0.00  162041         draw_planet [18]
+                0.00    0.00     484/484         main [4]
+[16]     0.0    0.00    0.00     484         pan [16]
+                0.00    0.00      43/43          is_any_planet_hovered [38]
 -----------------------------------------------
-                0.01    0.00  162041/162041      follow_planet_with_camera [21]
-[19]     0.2    0.01    0.00  162041         update_planet_hover_state [19]
+                0.00    0.00     484/484         main [4]
+[17]     0.0    0.00    0.00     484         zoom_control [17]
 -----------------------------------------------
-                0.01    0.00    2890/2890        main [2]
-[20]     0.2    0.01    0.00    2890         draw_menu_panel [20]
+                0.00    0.00     294/294         simulate_frame [29]
+[18]     0.0    0.00    0.00     294         acceleration [18]
 -----------------------------------------------
-                0.00    0.01    2890/2890        main [2]
-[21]     0.2    0.00    0.01    2890         follow_planet_with_camera [21]
-                0.01    0.00  162041/162041      update_planet_hover_state [19]
+                0.00    0.00     294/294         handle_collisions [23]
+[19]     0.0    0.00    0.00     294         detect_collisions [19]
 -----------------------------------------------
-                0.01    0.00    2515/2515        simulate_frame [7]
-[22]     0.2    0.01    0.00    2515         position [22]
+                0.00    0.00     294/294         main [4]
+[20]     0.0    0.00    0.00     294         draw_menu_panel [20]
 -----------------------------------------------
-                0.01    0.00    2515/2515        simulate_frame [7]
-[23]     0.2    0.01    0.00    2515         velocity [23]
+                0.00    0.00     294/294         main [4]
+[21]     0.0    0.00    0.00     294         draw_text_during_simulation [21]
 -----------------------------------------------
-                                                 <spontaneous>
-[24]     0.2    0.01    0.00                 DrawCircleLinesV [24]
+                0.00    0.00     294/294         main [4]
+[22]     0.0    0.00    0.00     294         follow_planet_with_camera [22]
+                0.00    0.00   18944/18944       update_planet_hover_state [13]
 -----------------------------------------------
-                                                 <spontaneous>
-[25]     0.2    0.01    0.00                 DrawText [25]
+                0.00    0.00     294/294         main [4]
+[23]     0.0    0.00    0.00     294         handle_collisions [23]
+                0.00    0.00     294/294         detect_collisions [19]
 -----------------------------------------------
-                                                 <spontaneous>
-[26]     0.2    0.01    0.00                 GetFPS [26]
+                0.00    0.00     294/294         main [4]
+[24]     0.0    0.00    0.00     294         menu_add_body [24]
+                0.00    0.00     294/2646        update_button [14]
+                0.00    0.00     294/2352        is_button_pressed [15]
 -----------------------------------------------
-                                                 <spontaneous>
-[27]     0.2    0.01    0.00                 MeasureText [27]
+                0.00    0.00     294/294         main [4]
+[25]     0.0    0.00    0.00     294         menu_delete_selected [25]
+                0.00    0.00     294/2646        update_button [14]
 -----------------------------------------------
-                                                 <spontaneous>
-[28]     0.2    0.01    0.00                 glfwWindowShouldClose [28]
+                0.00    0.00     294/294         main [4]
+[26]     0.0    0.00    0.00     294         menu_stop_sim [26]
+                0.00    0.00     294/2646        update_button [14]
+                0.00    0.00     294/2352        is_button_pressed [15]
 -----------------------------------------------
-                                                 <spontaneous>
-[29]     0.2    0.01    0.00                 rlBegin [29]
+                0.00    0.00     294/294         simulate_frame [29]
+[27]     0.0    0.00    0.00     294         position [27]
 -----------------------------------------------
-                                                 <spontaneous>
-[30]     0.2    0.01    0.00                 rlColor4ub [30]
+                0.00    0.00     294/294         main [4]
+[28]     0.0    0.00    0.00     294         sim_speed_control [28]
+                0.00    0.00    1764/2646        update_button [14]
+                0.00    0.00    1764/2352        is_button_pressed [15]
 -----------------------------------------------
-                                                 <spontaneous>
-[31]     0.2    0.01    0.00                 rlDrawRenderBatch [31]
+                0.00    0.00     294/294         main [4]
+[29]     0.0    0.00    0.00     294         simulate_frame [29]
+                0.00    0.00     294/294         update_planets [34]
+                0.00    0.00     294/294         acceleration [18]
+                0.00    0.00     294/294         velocity [36]
+                0.00    0.00     294/294         position [27]
+                0.00    0.00     294/294         update_trail [35]
 -----------------------------------------------
-                0.00    0.00  140135/140135      update_planets [8]
-[32]     0.0    0.00    0.00  140135         density_planet [32]
+                0.00    0.00     294/294         main [4]
+[30]     0.0    0.00    0.00     294         update_menu_compute [30]
 -----------------------------------------------
-                0.00    0.00    2890/23120       menu_add_body [36]
-                0.00    0.00    2890/23120       menu_delete_selected [37]
-                0.00    0.00   17340/23120       sim_speed_control [39]
-[33]     0.0    0.00    0.00   23120         update_button [33]
+                0.00    0.00     294/294         main [4]
+[31]     0.0    0.00    0.00     294         update_menu_focus [31]
 -----------------------------------------------
-                0.00    0.00     853/21075       menu_delete_selected [37]
-                0.00    0.00    2890/21075       menu_add_body [36]
-                0.00    0.00   17332/21075       sim_speed_control [39]
-[34]     0.0    0.00    0.00   21075         is_button_pressed [34]
+                0.00    0.00     294/294         main [4]
+[32]     0.0    0.00    0.00     294         update_menu_type [32]
 -----------------------------------------------
-                0.00    0.00    2890/2890        main [2]
-[35]     0.0    0.00    0.00    2890         draw_text_during_simulation [35]
+                0.00    0.00     294/294         main [4]
+[33]     0.0    0.00    0.00     294         update_menu_typing [33]
 -----------------------------------------------
-                0.00    0.00    2890/2890        main [2]
-[36]     0.0    0.00    0.00    2890         menu_add_body [36]
-                0.00    0.00    2890/23120       update_button [33]
-                0.00    0.00    2890/21075       is_button_pressed [34]
+                0.00    0.00     294/294         simulate_frame [29]
+[34]     0.0    0.00    0.00     294         update_planets [34]
+                0.00    0.00   18945/18945       density_planet [12]
 -----------------------------------------------
-                0.00    0.00    2890/2890        main [2]
-[37]     0.0    0.00    0.00    2890         menu_delete_selected [37]
-                0.00    0.00    2890/23120       update_button [33]
-                0.00    0.00     853/21075       is_button_pressed [34]
+                0.00    0.00     294/294         simulate_frame [29]
+[35]     0.0    0.00    0.00     294         update_trail [35]
 -----------------------------------------------
-                0.00    0.00    2890/2890        main [2]
-[38]     0.0    0.00    0.00    2890         pan [38]
-                0.00    0.00      93/93          is_any_planet_hovered [46]
+                0.00    0.00     294/294         simulate_frame [29]
+[36]     0.0    0.00    0.00     294         velocity [36]
 -----------------------------------------------
-                0.00    0.00    2890/2890        main [2]
-[39]     0.0    0.00    0.00    2890         sim_speed_control [39]
-                0.00    0.00   17340/23120       update_button [33]
-                0.00    0.00   17332/21075       is_button_pressed [34]
+                0.00    0.00     190/190         main [4]
+[37]     0.0    0.00    0.00     190         simulation_complete_text [37]
 -----------------------------------------------
-                0.00    0.00    2890/2890        main [2]
-[40]     0.0    0.00    0.00    2890         update_menu_compute [40]
+                0.00    0.00      43/43          pan [16]
+[38]     0.0    0.00    0.00      43         is_any_planet_hovered [38]
 -----------------------------------------------
-                0.00    0.00    2890/2890        main [2]
-[41]     0.0    0.00    0.00    2890         update_menu_focus [41]
+                0.00    0.00       1/1           main [4]
+[39]     0.0    0.00    0.00       1         World_center [39]
+                0.00    0.00       1/1           contribution_mass [40]
 -----------------------------------------------
-                0.00    0.00    2890/2890        main [2]
-[42]     0.0    0.00    0.00    2890         update_menu_type [42]
+                0.00    0.00       1/1           World_center [39]
+[40]     0.0    0.00    0.00       1         contribution_mass [40]
 -----------------------------------------------
-                0.00    0.00    2890/2890        main [2]
-[43]     0.0    0.00    0.00    2890         update_menu_typing [43]
+                0.00    0.00       1/1           main [4]
+[41]     0.0    0.00    0.00       1         load_planets_from_file [41]
 -----------------------------------------------
-                0.00    0.00    2890/2890        main [2]
-[44]     0.0    0.00    0.00    2890         zoom_control [44]
------------------------------------------------
-                0.00    0.00    2515/2515        simulate_frame [7]
-[45]     0.0    0.00    0.00    2515         update_trail [45]
------------------------------------------------
-                0.00    0.00      93/93          pan [38]
-[46]     0.0    0.00    0.00      93         is_any_planet_hovered [46]
------------------------------------------------
-                0.00    0.00       1/1           main [2]
-[47]     0.0    0.00    0.00       1         World_center [47]
-                0.00    0.00       1/1           contribution_mass [48]
------------------------------------------------
-                0.00    0.00       1/1           World_center [47]
-[48]     0.0    0.00    0.00       1         contribution_mass [48]
------------------------------------------------
-                0.00    0.00       1/1           main [2]
-[49]     0.0    0.00    0.00       1         load_planets_from_file [49]
------------------------------------------------
-                0.00    0.00       1/1           main [2]
-[50]     0.0    0.00    0.00       1         load_types_from_file [50]
+                0.00    0.00       1/1           main [4]
+[42]     0.0    0.00    0.00       1         load_types_from_file [42]
 -----------------------------------------------
 
  This table describes the call tree of the program, and was sorted by
@@ -373,20 +345,17 @@ notice and this notice are preserved.
 
 Index by function name
 
-  [24] DrawCircleLinesV       [35] draw_text_during_simulation [15] rlTexCoord2f
-  [12] DrawCircleSector        [4] draw_trail             [10] rlVertex2f
-  [25] DrawText               [21] follow_planet_with_camera [1] rlVertex3f
-   [5] DrawTextCodepoint      [14] glfwGetTime            [39] sim_speed_control
-   [6] DrawTextEx             [28] glfwWindowShouldClose   [7] simulate_frame
-  [11] DrawTexturePro         [17] handle_collisions      [33] update_button
-  [26] GetFPS                 [46] is_any_planet_hovered  [40] update_menu_compute
-  [27] MeasureText            [34] is_button_pressed      [41] update_menu_focus
-   [9] MeasureTextEx          [49] load_planets_from_file [42] update_menu_type
-  [47] World_center           [50] load_types_from_file   [43] update_menu_typing
-  [13] acceleration           [36] menu_add_body          [19] update_planet_hover_state
-  [48] contribution_mass      [37] menu_delete_selected    [8] update_planets
-  [32] density_planet         [38] pan                    [45] update_trail
-  [16] detect_collisions      [22] position               [23] velocity
-   [3] draw_all_planets       [29] rlBegin                [44] zoom_control
-  [20] draw_menu_panel        [30] rlColor4ub
-  [18] draw_planet            [31] rlDrawRenderBatch
+   [7] DrawCircleLinesV        [5] draw_trail             [28] sim_speed_control
+   [8] DrawCircleSector       [22] follow_planet_with_camera [29] simulate_frame
+   [6] DrawTextCodepoint       [3] glfwGetTime            [37] simulation_complete_text
+   [9] DrawTextEx             [23] handle_collisions      [14] update_button
+  [10] DrawTexturePro         [38] is_any_planet_hovered  [30] update_menu_compute
+  [39] World_center           [15] is_button_pressed      [31] update_menu_focus
+  [18] acceleration           [41] load_planets_from_file [32] update_menu_type
+  [40] contribution_mass      [42] load_types_from_file   [33] update_menu_typing
+  [12] density_planet         [24] menu_add_body          [13] update_planet_hover_state
+  [19] detect_collisions      [25] menu_delete_selected   [34] update_planets
+   [2] draw_all_planets       [26] menu_stop_sim          [35] update_trail
+  [20] draw_menu_panel        [16] pan                    [36] velocity
+  [11] draw_planet            [27] position               [17] zoom_control
+  [21] draw_text_during_simulation [1] rlVertex3f

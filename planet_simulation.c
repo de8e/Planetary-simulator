@@ -94,7 +94,7 @@ int main(int argc, char *argv[]){
     int last_speed = sim_speed;
     int followed_planet_index = -1;  
 
-    while (!WindowShouldClose() && t <= TOTAL_TIME && num_planets > 0) {
+    while (!WindowShouldClose() && num_planets > 0) {
         
         SCREEN_WIDTH = GetScreenWidth();
         SCREEN_HEIGHT = GetScreenHeight();
@@ -126,6 +126,7 @@ int main(int argc, char *argv[]){
         draw_menu_panel(menu, SCREEN_WIDTH, body_types, num_types, planets_tab, num_planets);
         menu_add_body(&menu, &planets_tab, &num_planets, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types, planet_file);
         menu_delete_selected(&menu, &planets_tab, &num_planets, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, &followed_planet_index);
+        if (menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) break;
 
         EndDrawing();
     }

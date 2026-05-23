@@ -402,7 +402,7 @@ void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_plan
 
     FILE *f = fopen(planet_file, "a");
     if (f) {
-        fprintf(f, "%s,%s,%.6e,%.6e,%.6e,%.6e,0,0\n",
+        fprintf(f, "\n%s,%s,%.6e,%.6e,%.6e,%.6e,0,0\n",
                 p->name, p->type, p->mass, p->radius,
                 p->position.x, p->position.y);
         fclose(f);
@@ -456,6 +456,25 @@ void menu_delete_selected(struct Menu *menu, struct planet **planets_tab, int *n
     } else if (*followed_planet_index > hovered_index) {
         (*followed_planet_index)--;
     }
+}
+
+bool menu_stop_sim(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_planets) {
+    int panel_x = SCREEN_WIDTH - 190;
+    int form_y  = menu->panel.y + 20 + num_planets * 16 + 13;
+    int btn_y   = form_y + 320;
+
+    menu->stop_sim.rect = (Rectangle){ panel_x + 10, btn_y, 160, 28 };
+    update_button(&menu->stop_sim, mouse_pos);
+
+    if (menu->stop_sim.is_hovered) {
+        DrawRectangleRec(menu->stop_sim.rect, DARKGRAY);
+    } else {
+        DrawRectangleRec(menu->stop_sim.rect, GRAY);
+    }
+    DrawRectangleLinesEx(menu->stop_sim.rect, 2, WHITE);
+    DrawText("Stop Simulation", panel_x + 18, btn_y + 6, 14, WHITE);
+
+    return is_button_pressed(menu->stop_sim, mouse_pos, mouse_pressed);
 }
 
 void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_planets) {
