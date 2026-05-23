@@ -174,8 +174,10 @@ void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int
             }
         }
         if (!planet_clicked && *followed_planet_index != -1 && *followed_planet_index < num_planets) {
-            *followed_planet_index = -1;
-            printf("Stopped following planet\n");
+            if (mouse_pos.x < SCREEN_WIDTH - 190) {
+                *followed_planet_index = -1;
+                printf("Stopped following planet\n");
+            }
         }
     }
 
