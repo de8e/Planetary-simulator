@@ -4,7 +4,7 @@
 #include "general_functions.h"
 #include "motion_trajectory_functions.h"
 #include "graphic_functions.h"
-#include "utility_functions.h"
+
 #include "raylib.h"
 
 

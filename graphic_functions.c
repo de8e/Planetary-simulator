@@ -6,7 +6,7 @@
 #include "general_functions.h"
 #include "motion_trajectory_functions.h"
 #include "graphic_functions.h"
-#include "utility_functions.h"
+
 #include "rlgl.h"
 
 //Draws the trajectory trail of a planet as a series of line segments.

@@ -1,4 +1,4 @@
-SRCS= loader_planet.c HUD.c planet_simulation.c general_functions.c collision_functions.c motion_trajectory_functions.c graphic_functions.c utility_functions.c
+SRCS= loader_planet.c HUD.c planet_simulation.c general_functions.c collision_functions.c motion_trajectory_functions.c graphic_functions.c 
 OBJS=$(SRCS:.c=.o)
 EXES=$(SRCS:.c=.x)
 
