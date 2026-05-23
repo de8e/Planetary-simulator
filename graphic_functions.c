@@ -38,6 +38,7 @@ void draw_trail(struct planet planet, float zoom) {
         rlVertex2f(x1, y1);
         rlVertex2f(x2, y2);
     }
+    rlEnd();
 }
 
 //Draws a planet in a circular shape according to its position, radius and type
@@ -55,8 +56,8 @@ void draw_planet(struct planet planet){
         color = WHITE;
     }
 
-    float x = planet.position.x / POSITION_SCALE;
-    float y = planet.position.y / POSITION_SCALE;
+    int x = (int)(planet.position.x / POSITION_SCALE);
+    int y = (int)(planet.position.y / POSITION_SCALE);
     int draw_radius = (int)(planet.radius / RADIUS_SCALE);
     if (draw_radius < MIN_DRAW_RADIUS) draw_radius = MIN_DRAW_RADIUS;
 
