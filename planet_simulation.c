@@ -53,7 +53,6 @@ int main(int argc, char *argv[]){
     }
 
     InitWindow(600, 800, "Planetary Simulator");
-    SetTargetFPS(140);
 
     int SCREEN_WIDTH = GetScreenWidth();
     int SCREEN_HEIGHT = GetScreenHeight();
@@ -97,6 +96,8 @@ int main(int argc, char *argv[]){
 
     while (!WindowShouldClose() && !menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) {
         
+        SetTargetFPS(140);
+
         if (menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) break;
 
         SCREEN_WIDTH = GetScreenWidth();
@@ -114,6 +115,9 @@ int main(int argc, char *argv[]){
         if(sim_speed > 0) {
             simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
             handle_collisions(planets_tab, &num_planets);
+        }
+        else {
+            SetTargetFPS(10);
         }
         //print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
