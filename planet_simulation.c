@@ -111,7 +111,7 @@ int main(int argc, char *argv[]){
 
         ClearBackground(BLACK);
         BeginMode2D(camera);
-        draw_all_planets(planets_tab, num_planets);
+        draw_all_planets(planets_tab, num_planets, camera, SCREEN_WIDTH, SCREEN_HEIGHT);
         EndMode2D();
         draw_text_during_simulation(t, sim_speed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
         draw_menu_panel(menu, SCREEN_WIDTH, body_types, num_types, planets_tab, num_planets);
@@ -137,7 +137,7 @@ int main(int argc, char *argv[]){
 
         ClearBackground(BLACK);
         BeginMode2D(camera);
-        draw_all_planets(planets_tab, num_planets);
+        draw_all_planets(planets_tab, num_planets, camera, SCREEN_WIDTH, SCREEN_HEIGHT);
         EndMode2D();
         
         simulation_complete_text(SCREEN_WIDTH, SCREEN_HEIGHT, t);

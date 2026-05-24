@@ -63,17 +63,23 @@ void draw_planet(struct planet planet){
     DrawText(planet.name, x - MeasureText(planet.name, 12) / 2, y - draw_radius - 10, 12, WHITE);
 }
 
-//Draws all planets in the planets_tab array by calling draw_planet for each of them.
-void draw_all_planets(struct planet *planets_tab, int num_planets) {
-    if (planets_tab == NULL || num_planets <= 0) {
-        return;
-    }
+// Draws all trajectory trails then all on screen planets on top
+void draw_all_planets(struct planet *planets_tab, int num_planets, Camera2D camera, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
+    if (planets_tab == NULL || num_planets <= 0) return;
+    
+    float margin = 200.0f;  // marge en pixels
+    
     for (int i = 0; i < num_planets; i++) {
-        draw_trail(planets_tab[i]);
-        draw_planet(planets_tab[i]);
+        float pixel_x = planets_tab[i].position.x / POSITION_SCALE;
+        float pixel_y = planets_tab[i].position.y / POSITION_SCALE;
+        
+        if (pixel_x > 2 * - SCREEN_WIDTH -margin && pixel_x < 2 * SCREEN_WIDTH / camera.zoom + margin &&
+            pixel_y > 2 * - SCREEN_HEIGHT -margin && pixel_y < 2 * SCREEN_HEIGHT / camera.zoom + margin) {
+            draw_trail(planets_tab[i]);
+            draw_planet(planets_tab[i]);
+        }
     }
 }
-
 //Draws a "SIMULATION COMPLETE" message at the center of the screen with a simple animation effect to the top.
 void simulation_complete_text(int SCREEN_WIDTH, int SCREEN_HEIGHT, float t) {
     static float start_time = 0;

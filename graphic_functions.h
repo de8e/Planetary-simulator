@@ -37,8 +37,11 @@ void draw_planet(struct planet planet);
  *
  * @param *planets_tab The table of planet structures to draw
  * @param num_planets The number of planets in the array
+ * @param zoom The current zoom level for coordinate transformation
+ * @param SCREEN_WIDTH The width of the screen for coordinate transformation
+ * @param SCREEN_HEIGHT The height of the screen for coordinate transformation
  */
-void draw_all_planets(struct planet *planets_tab, int num_planets);
+void draw_all_planets(struct planet *planets_tab, int num_planets, Camera2D camera, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 
 /**
  * Draws the trajectory trail of a planet as a series of line segments.
