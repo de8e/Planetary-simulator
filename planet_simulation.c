@@ -7,26 +7,8 @@
 #include "general_functions.h"
 #include "motion_trajectory_functions.h"
 #include "graphic_functions.h"
-
 #include "loader_planet.h"
 #include "collision_functions.h"
-
-
-/*
-{"Mingo",  "Gas Giant", 8e29, 6e7, {3e11,    0}, {0,  1.11e4}, {0, 0}},
-    {"Earth",  "Rock Planet", 5e24, 6e6, {-1.5e11, 0}, {0, -2.1e4}, {0, 0}},
-    {"Mars",   "Rock Planet", 6e23, 3e6, {-2.3e11, 0}, {0, -1.7e4}, {0, 0}},
-    {"Sidna sghir", "Asteroid", 1e20, 1e5, {0, 2e11}, {-2e4, 0}, {0, 0}},
-    {"Lmalik", "Star", 2e30, 7e8, {0, 0}, {0, 0}, {0, 0}}
-char *names[] = {"Pingo", "Mingo", "Earth", "Mars", "Sidna"};
-    char *types[] = {"Gas Giant", "Gas Giant", "Rock Planet", "Rock Planet", "Star"};
-    double masses[] = {8e29, 5e24, 6e23, 1e20, 2e31};
-    double radii[] = {7e7, 6e6, 3e6, 1e5, 7e8};
-    double pos_x[] = {3e11, -1.5e11, -2.3e11, 0, 0};
-    double pos_y[] = {0, 0, 0, 2e11, 0};
-    double vel_x[] = {0, 0, 0, 0, 0};
-    double vel_y[] = {1.11e4, -2.1e4, -1.7e4, 0, 0};
-*/
 
 int main(int argc, char *argv[]){
     const char *planet_file;
@@ -99,8 +81,6 @@ int main(int argc, char *argv[]){
         
         SetTargetFPS(140);
 
-        if (menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) break;
-
         SCREEN_WIDTH = GetScreenWidth();
         SCREEN_HEIGHT = GetScreenHeight();
         camera.offset = (Vector2){ SCREEN_WIDTH / 2.0f, SCREEN_HEIGHT / 2.0f };
@@ -142,7 +122,7 @@ int main(int argc, char *argv[]){
     }
 
     while (!WindowShouldClose()) {
-
+        SetTargetFPS(60);
         SCREEN_WIDTH = GetScreenWidth();
         SCREEN_HEIGHT = GetScreenHeight();
         camera.offset = (Vector2){ SCREEN_WIDTH / 2.0f, SCREEN_HEIGHT / 2.0f };
@@ -159,9 +139,8 @@ int main(int argc, char *argv[]){
         BeginMode2D(camera);
         draw_all_planets(planets_tab, num_planets, camera.zoom);
         EndMode2D();
-        DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
-        DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
-        simulation_complete_text(SCREEN_WIDTH, SCREEN_HEIGHT);
+        
+        simulation_complete_text(SCREEN_WIDTH, SCREEN_HEIGHT, t);
         
         EndDrawing();
     }

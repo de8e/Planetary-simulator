@@ -58,6 +58,6 @@ void draw_trail(struct planet planet, float zoom);
  
  * The text will appear to scroll upwards from the center of the screen until it reaches its final position.
  */
-void simulation_complete_text(int SCREEN_WIDTH, int SCREEN_HEIGHT);
+void simulation_complete_text(int SCREEN_WIDTH, int SCREEN_HEIGHT, float t);
 
 #endif

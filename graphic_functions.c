@@ -80,7 +80,7 @@ void draw_all_planets(struct planet *planets_tab, int num_planets, float zoom) {
 }
 
 //Draws a "SIMULATION COMPLETE" message at the center of the screen with a simple animation effect to the top.
-void simulation_complete_text(int SCREEN_WIDTH, int SCREEN_HEIGHT) {
+void simulation_complete_text(int SCREEN_WIDTH, int SCREEN_HEIGHT, float t) {
     static float start_time = 0;
     static int animation_done = 0;
     float elapsed;
@@ -98,4 +98,7 @@ void simulation_complete_text(int SCREEN_WIDTH, int SCREEN_HEIGHT) {
         animation_done = 1;
         DrawText("SIMULATION COMPLETE", SCREEN_WIDTH / 2 - 250, 20, 40, GREEN);
     }
+
+    DrawText(TextFormat("Time: %.2f years", t / (365.25f * 86400.0f)), 10, 10, 20, WHITE);
+    DrawText(TextFormat("FPS: %d", GetFPS()), 10, 35, 20, WHITE);
 }
