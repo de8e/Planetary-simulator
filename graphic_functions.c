@@ -10,11 +10,8 @@
 #include "rlgl.h"
 
 //Draws the trajectory trail of a planet as a series of line segments.
-void draw_trail(struct planet planet, float zoom) {
+void draw_trail(struct planet planet) {
     Color color;
-    float thickness = 2.5 / zoom;
-    if (thickness <= 2.5f) thickness = 2.5f;
-    if (thickness > 5.0f) thickness = 5.0f;
     if (strcmp(planet.type, "Star") == 0) {
         color = YELLOW;
     } else if (strcmp(planet.type, "Rock Planet") == 0) {
@@ -67,14 +64,12 @@ void draw_planet(struct planet planet){
 }
 
 //Draws all planets in the planets_tab array by calling draw_planet for each of them.
-void draw_all_planets(struct planet *planets_tab, int num_planets, float zoom) {
+void draw_all_planets(struct planet *planets_tab, int num_planets) {
     if (planets_tab == NULL || num_planets <= 0) {
         return;
     }
     for (int i = 0; i < num_planets; i++) {
-        draw_trail(planets_tab[i], zoom);
-    }
-    for (int i = 0; i < num_planets; i++) {
+        draw_trail(planets_tab[i]);
         draw_planet(planets_tab[i]);
     }
 }

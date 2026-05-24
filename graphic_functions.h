@@ -37,18 +37,16 @@ void draw_planet(struct planet planet);
  *
  * @param *planets_tab The table of planet structures to draw
  * @param num_planets The number of planets in the array
- * @param zoom The zoom level for scaling the trail thickness
  */
-void draw_all_planets(struct planet *planets_tab, int num_planets, float zoom);
+void draw_all_planets(struct planet *planets_tab, int num_planets);
 
 /**
  * Draws the trajectory trail of a planet as a series of line segments.
  * Each segment connects two consecutive points in the planet's trail array.
  *
  * @param planet The planet structure containing the trail array and count
- * @param zoom The zoom level for scaling the trail thickness
  */
-void draw_trail(struct planet planet, float zoom);
+void draw_trail(struct planet planet);
 
 /**
  * Draws a "SIMULATION COMPLETE" message at the center of the screen with a simple animation effect.
