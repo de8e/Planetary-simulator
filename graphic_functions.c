@@ -67,7 +67,7 @@ void draw_planet(struct planet planet){
 void draw_all_planets(struct planet *planets_tab, int num_planets, Camera2D camera, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
     if (planets_tab == NULL || num_planets <= 0) return;
     
-    float margin = 200.0f;  // marge en pixels
+    float margin = 200.0f;  
     
     for (int i = 0; i < num_planets; i++) {
         float pixel_x = planets_tab[i].position.x / POSITION_SCALE;
