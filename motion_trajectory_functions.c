@@ -19,17 +19,14 @@ int acceleration(struct planet *planets_tab, int num_planets){
 
     for (int i = 0; i < num_planets; i++) {
         for (int j = 0; j < num_planets; j++) {
-            float dx = planets_tab[j].position.x - planets_tab[i].position.x;
-            float dy = planets_tab[j].position.y - planets_tab[i].position.y;
-            float r =0.0f;
-            if (i == j) {
-                continue;
-            }
-            r = sqrtf(dx * dx + dy * dy);
-            float factor = G * planets_tab[j].mass / (r * r * r);
-
-            planets_tab[i].acceleration.x += factor * dx;
-            planets_tab[i].acceleration.y += factor * dy;
+            if (i == j) continue;
+            double dx = (double)planets_tab[j].position.x - (double)planets_tab[i].position.x;
+            double dy = (double)planets_tab[j].position.y - (double)planets_tab[i].position.y;
+            double r  = sqrt(dx*dx + dy*dy);
+            if (r == 0.0) continue;
+            double factor = (double)G * (double)planets_tab[j].mass / (r * r * r);
+            planets_tab[i].acceleration.x += (float)(factor * dx);
+            planets_tab[i].acceleration.y += (float)(factor * dy);
         }
     }
     return EXIT_SUCCESS;

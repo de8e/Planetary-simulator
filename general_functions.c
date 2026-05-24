@@ -117,11 +117,11 @@ void update_planets(struct planet **planets_tab, int *num_planets, int frame_cou
             (*planets_tab)[i].mass = mass_planet((*planets_tab)[i]); 
         }
 
-        // Check bounds
-        if ((*planets_tab)[i].position.x > 5 * 1400 * POSITION_SCALE || 
-            (*planets_tab)[i].position.x < -5 * 1400 * POSITION_SCALE ||
-            (*planets_tab)[i].position.y > 5 * 1400 * POSITION_SCALE || 
-            (*planets_tab)[i].position.y < -5 * 1400 * POSITION_SCALE) {
+        // Check bounds — 1e15 m ≈ 6700 AU, well beyond any solar system body
+        if ((*planets_tab)[i].position.x >  1e15f ||
+            (*planets_tab)[i].position.x < -1e15f ||
+            (*planets_tab)[i].position.y >  1e15f ||
+            (*planets_tab)[i].position.y < -1e15f) {
             deleted_count++;
             printf("Deleting planet '%s' (out of bounds at frame %d)\n", 
                    (*planets_tab)[i].name, frame_count);

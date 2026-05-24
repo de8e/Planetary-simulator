@@ -61,6 +61,9 @@ int main(int argc, char *argv[]){
         .computed_display   = "",
         .pos_x_input        = "",
         .pos_y_input        = "",
+        .vel_x_input        = "",
+        .vel_y_input        = "",
+        .list_scroll        = 0,
         .add_body        = { {420, 240, 160, 30}, "Add Body", false },
         .delete_selected = { {420, 240, 160, 30}, "Delete",   false },
         .stop_sim        = { {420, 280, 160, 30}, "Stop",     false },
@@ -103,7 +106,9 @@ int main(int argc, char *argv[]){
         }
         //print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
-        zoom_control(&camera, mouseCurrentPos, wheel);
+        if (mouseCurrentPos.x < SCREEN_WIDTH - 190)
+            zoom_control(&camera, mouseCurrentPos, wheel);
+        update_menu_list_scroll(&menu, mouseCurrentPos, wheel, SCREEN_WIDTH, num_planets);
         pan(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
         follow_planet_with_camera(&camera, planets_tab, num_planets, mouse_pressed, SCREEN_WIDTH, SCREEN_HEIGHT, &followed_planet_index);
 
@@ -114,7 +119,7 @@ int main(int argc, char *argv[]){
         draw_all_planets(planets_tab, num_planets, camera, SCREEN_WIDTH, SCREEN_HEIGHT);
         EndMode2D();
         draw_text_during_simulation(t, sim_speed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
-        draw_menu_panel(menu, SCREEN_WIDTH, body_types, num_types, planets_tab, num_planets);
+        draw_menu_panel(menu, SCREEN_WIDTH, body_types, num_types, planets_tab, num_planets, followed_planet_index);
         menu_add_body(&menu, &planets_tab, &num_planets, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types, planet_file);
         menu_delete_selected(&menu, &planets_tab, &num_planets, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, &followed_planet_index);
 

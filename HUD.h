@@ -17,16 +17,22 @@ struct Button{
     bool is_hovered;
 };
 
+#define MENU_LIST_VISIBLE 8
+#define MENU_LIST_HEIGHT  (20 + MENU_LIST_VISIBLE * 16)
+
 struct Menu {
     Rectangle     panel;            // screen rectangle of the menu panel
     char          name_input[20];   // name being typed for the new body
     int           type_index;       // index into BODY_TYPES (0-3)
     bool          input_is_mass;    // true = user typed mass, false = typed radius
     char          value_input[20];  // the number being typed (mass or radius)
-    int           active_field;     // 0=none, 1=name, 2=value, 3=pos_x, 4=pos_y
+    int           active_field;     // 0=none, 1=name, 2=value, 3=pos_x, 4=pos_y, 5=vel_x, 6=vel_y
     char          computed_display[40]; // shows the auto-computed mass or radius
     char          pos_x_input[20];  // initial x position in metres
     char          pos_y_input[20];  // initial y position in metres
+    char          vel_x_input[20];  // initial x velocity in m/s
+    char          vel_y_input[20];  // initial y velocity in m/s
+    int           list_scroll;      // index of first visible planet in the list
     struct Button add_body;
     struct Button delete_selected;
     struct Button stop_sim;
@@ -155,7 +161,8 @@ void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int
  * @param menu The Menu structure containing the panel rectangle, input fields, and buttons to be drawn
  * @param SCREEN_WIDTH The width of the screen in pixels, used to position the menu panel on the right side of the screen
  */
-void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int num_types, struct planet *planets_tab, int num_planets);
+void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int num_types, struct planet *planets_tab, int num_planets, int followed_planet_index);
+void update_menu_list_scroll(struct Menu *menu, Vector2 mouse_pos, float wheel, int SCREEN_WIDTH, int num_planets);
 
 void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_planets);
 void update_menu_typing(struct Menu *menu);
