@@ -9,6 +9,7 @@ Mercury,Rock Planet,3.285e23,2.44e6,5.79e10,0,0,4.74e4
 Venus,Rock Planet,4.867e24,6.05e6,1.08e11,0,0,3.50e4
 Earth,Rock Planet,5.972e24,6.37e6,1.50e11,0,0,2.98e4
 Mars,Rock Planet,6.39e23,3.39e6,2.28e11,0,0,2.41e4
+dada,Star,1.000000e+29,2.567818e+08,1.000000e+12,0.000000e+00,0.000000e+00,0.000000e+00
 
 # Outer Planets - Gas Giants
 Jupiter,Gas Giant,1.898e27,6.99e7,7.79e11,0,0,1.31e4
@@ -32,4 +33,6 @@ Neptune,Gas Giant,1.024e26,2.46e7,4.50e12,0,0,5.43e3
 #BinaryStar2,Star,1.2e30,4.5e8,5e11,0,0,-2e4
 #BinaryPlanet,Rock Planet,3e24,8e6,0,3e11,1.5e4,0hay,Star,1.000000e+30,5.532196e+08,1.000000e+04,1.000000e+06,0,0
 
-test,Star,9.000000e+20,5.341276e+05,0.000000e+00,0.000000e+00,0.000000e+00,0.000000e+00
+
+
+
