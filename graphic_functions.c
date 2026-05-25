@@ -65,19 +65,12 @@ void draw_planet(struct planet planet){
 
 // Draws all trajectory trails then all on screen planets on top
 void draw_all_planets(struct planet *planets_tab, int num_planets, Camera2D camera, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
-    if (planets_tab == NULL || num_planets <= 0) return;
-    
-    float margin = 200.0f;  
+    if (planets_tab == NULL || num_planets <= 0) return;  
     
     for (int i = 0; i < num_planets; i++) {
-        float pixel_x = planets_tab[i].position.x / POSITION_SCALE;
-        float pixel_y = planets_tab[i].position.y / POSITION_SCALE;
-        
-        if (pixel_x > 2 * - SCREEN_WIDTH -margin && pixel_x < 2 * SCREEN_WIDTH / camera.zoom + margin &&
-            pixel_y > 2 * - SCREEN_HEIGHT -margin && pixel_y < 2 * SCREEN_HEIGHT / camera.zoom + margin) {
-            draw_trail(planets_tab[i]);
-            draw_planet(planets_tab[i]);
-        }
+        draw_trail(planets_tab[i]);
+        draw_planet(planets_tab[i]);
+
     }
 }
 //Draws a "SIMULATION COMPLETE" message at the center of the screen with a simple animation effect to the top.
