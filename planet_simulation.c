@@ -77,10 +77,9 @@ int main(int argc, char *argv[]){
     int sim_speed = 10;
     int last_speed = sim_speed;
     int followed_planet_index = -1;  
-    Vector2 mouseCurrentPos = GetMousePosition();
     init_verlet(planets_tab, num_planets, TIME_STEP);
 
-    while (!WindowShouldClose() && !menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) {
+    while (!WindowShouldClose()) {
         
         SetTargetFPS(140);
 
@@ -93,7 +92,6 @@ int main(int argc, char *argv[]){
 
         sim_speed_control(&sim_speed, &last_speed, mouseCurrentPos, mouse_pressed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
         update_menu(&menu, &planets_tab, &num_planets, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types, num_types, planet_file, &followed_planet_index);
-
 
         if(sim_speed > 0) {
             simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
@@ -118,6 +116,9 @@ int main(int argc, char *argv[]){
 
         draw_text_during_simulation(t, sim_speed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
         draw_menu_panel(menu, SCREEN_WIDTH, body_types, num_types, planets_tab, num_planets, followed_planet_index);
+        if (menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) {
+            break;
+        }
         
         EndDrawing();
     }

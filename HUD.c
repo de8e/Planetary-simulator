@@ -366,7 +366,7 @@ void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, 
     if (!mouse_pressed) return;
 
     int panel_x    = SCREEN_WIDTH - 190;
-    int form_y     = menu->panel.y + 20 + num_planets * 16 + 13;
+    int form_y     = menu->panel.y + MENU_LIST_HEIGHT + 13;
     Rectangle type_box = { panel_x + 10, form_y + 82, 160, 25 };
 
     if (CheckCollisionPointRec(mouse_pos, type_box)) {
@@ -475,7 +475,7 @@ void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_plan
 void menu_delete_selected(struct Menu *menu, struct planet **planets_tab, int *num_planets,
                           Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int *followed_planet_index) {
     int panel_x = SCREEN_WIDTH - 190;
-    int form_y  = menu->panel.y + 20 + (*num_planets) * 16 + 13;
+    int form_y  = menu->panel.y + MENU_LIST_HEIGHT + 13;
     int btn_y   = form_y + 372;
 
     menu->delete_selected.rect = (Rectangle){ panel_x + 10, btn_y, 160, 28 };
