@@ -52,7 +52,7 @@ int main(int argc, char *argv[]){
     struct Button speed_10x = { {250, 110, 60, 30}, "10x", false };
 
     struct Menu menu = {
-        .panel           = { 410, 10, 180, 280 },
+        .panel           = { 410, 10, 180, MENU_LIST_HEIGHT + 465 },
         .name_input      = "",
         .type_index      = 0,
         .input_is_mass   = true,
@@ -102,9 +102,11 @@ int main(int argc, char *argv[]){
         }
         //print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
 
-        zoom_control(&camera, mouseCurrentPos, wheel);
+        bool mouse_over_menu = is_mouse_over_menu(&menu, mouseCurrentPos, SCREEN_WIDTH);
+        
+        pan_zoom_control(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, wheel, IsMouseButtonDown(MOUSE_LEFT_BUTTON), mouse_over_menu);
         update_menu_list_scroll(&menu, mouseCurrentPos, wheel, SCREEN_WIDTH, num_planets);
-        pan(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
+        
         follow_planet_with_camera(&camera, planets_tab, num_planets, mouse_pressed, SCREEN_WIDTH, SCREEN_HEIGHT, &followed_planet_index);
 
         BeginDrawing();
@@ -132,8 +134,7 @@ int main(int argc, char *argv[]){
         Vector2 mouseCurrentPos = GetMousePosition();
         float wheel = GetMouseWheelMove();
 
-        zoom_control(&camera, mouseCurrentPos, wheel);
-        pan(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, IsMouseButtonDown(MOUSE_LEFT_BUTTON));
+        pan_zoom_control(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, wheel, IsMouseButtonDown(MOUSE_LEFT_BUTTON), false);
 
         BeginDrawing();
 

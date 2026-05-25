@@ -81,8 +81,9 @@ void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos
  * @param camera Pointer to the Camera2D structure representing the current view
  * @param mouseCurrentPos The current position of the mouse cursor in screen coordinates as a Vector2
  * @param wheel The amount of mouse wheel movement (positive for zoom in, negative for zoom out)
+ * @param mouse_over_menu A boolean indicating whether the mouse cursor is over the menu
  */
-void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel);
+void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel, bool mouse_over_menu);
 
 /**
  * cameras target is changed to create a panning effect with the same speed in all zooms 
@@ -94,8 +95,21 @@ void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel);
  * @param mousePrevPos Pointer to the previous position of the mouse cursor, used to calculate movement delta
  * @param isMouseDown A boolean indicating whether the left mouse button is currently held down
  * @param isClicking A boolean indicating whether the camera should currently be panning (true if left mouse button is held down and no planet is hovered)
+ * @param mouse_over_menu A boolean indicating whether the mouse cursor is over the menu
  */
-void pan(struct planet *planets_tab, int num_planets, Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool isClicking);
+void pan(struct planet *planets_tab, int num_planets, Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool isClicking, bool mouse_over_menu);
+
+/**zooms and pans if the mouse is not on the menu
+* @param planets_tab The array of planet structures containing their positions
+ * @param num_planets The number of planets in the array
+ * @param camera Pointer to the Camera2D structure representing the current view
+ * @param mouseCurrentPos The current position of the mouse cursor in screen coordinates as a Vector2
+ * @param mousePrevPos Pointer to the previous position of the mouse cursor, used to calculate movement delta
+ * @param isMouseDown A boolean indicating whether the left mouse button is currently held down
+ * @param isClicking A boolean indicating whether the camera should currently be panning (true if left mouse button is held down and no planet is hovered)
+ * @param mouse_over_menu A boolean indicating whether the mouse cursor is over the menu
+ */
+void pan_zoom_control(struct planet *planets_tab, int num_planets,Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, float wheel, bool isClicking, bool mouse_over_menu);
 
 /**
  * Draws all the buttons for simulation control speed, 
@@ -175,6 +189,13 @@ void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int 
  *
  */
 void update_menu_list_scroll(struct Menu *menu, Vector2 mouse_pos, float wheel, int SCREEN_WIDTH, int num_planets);
+
+/** Checks if the mouse cursor is currently over the menu panel area to prevent interactions with the simulation when using the menu.
+ * @param menu Pointer to the Menu structure containing the active field and input strings
+ * @param mouse_pos The current position of the mouse cursor as a Vector2
+ * @param SCREEN_WIDTH The width of the screen in pixels, used to determine the position of the menu panel
+ */
+bool is_mouse_over_menu(const struct Menu *menu, Vector2 mouse_pos, int SCREEN_WIDTH);
 
 /** updates the focus of the menu panel based on the mouse position and button presses.
  *

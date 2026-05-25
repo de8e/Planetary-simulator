@@ -92,8 +92,8 @@ void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos
 }
 
 //zooms the camera based on the mouse wheel on the world potistion of the cursor 
-void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel) {
-    if (wheel != 0) {
+void zoom_control(Camera2D *camera, Vector2 mouseCurrentPos, float wheel, bool mouse_over_menu) {
+    if (wheel != 0 && !mouse_over_menu) {
         Vector2 mouseWorldPosBefore = GetScreenToWorld2D(mouseCurrentPos, *camera);
         camera->zoom += wheel * 0.1f;
         if (camera->zoom < 0.1f) camera->zoom = 0.1f;
@@ -156,6 +156,7 @@ bool is_planet_pressed(struct planet *planet, struct Vector2 mouse_pos, bool mou
     return (planet->is_hovered && mouse_pressed);
 }
 
+// If the mouse is pressed and hovering a planet, set that planet as the followed planet.
 void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int num_planets, bool mouse_pressed, int SCREEN_WIDTH, int SCREEN_HEIGHT, int *followed_planet_index) {
     Vector2 mouse_pos = GetMousePosition();
     
@@ -188,6 +189,7 @@ void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int
     }
 }
 
+// Checks if any planet is hovered by the mouse cursor
 bool is_any_planet_hovered(struct planet *planets_tab, int num_planets) {
     for (int i = 0; i < num_planets; i++) {
         if (planets_tab[i].is_hovered) {
@@ -199,19 +201,26 @@ bool is_any_planet_hovered(struct planet *planets_tab, int num_planets) {
 
 //when left ,ouse button is held down
 //the camera pans by the delta of the mouse movement before and after divided by zoom to hav ethe same panning speed
-void pan(struct planet *planets_tab, int num_planets, Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool isClicking) {
+void pan(struct planet *planets_tab, int num_planets, Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, bool isClicking, bool mouse_over_menu) {
     // Only pan if left mouse is held down AND no planet is currently hovered
-    if (isClicking && !is_any_planet_hovered(planets_tab, num_planets)) {
+    if (isClicking && !is_any_planet_hovered(planets_tab, num_planets) && !mouse_over_menu) {
         Vector2 delta = { 
             mouseCurrentPos.x - (*mousePrevPos).x, 
             mouseCurrentPos.y - (*mousePrevPos).y 
         };
         camera->target.x -= delta.x / camera->zoom;
-        camera->target.y -= delta.y / camera->zoom;
-    }
+            camera->target.y -= delta.y / camera->zoom;
+        }
     *mousePrevPos = mouseCurrentPos;
 }
 
+//
+void pan_zoom_control(struct planet *planets_tab, int num_planets, Camera2D *camera, Vector2 mouseCurrentPos, Vector2 *mousePrevPos, float wheel, bool isClicking, bool mouse_over_menu) {
+    zoom_control(camera, mouseCurrentPos, wheel, mouse_over_menu);
+    pan(planets_tab, num_planets, camera, mouseCurrentPos, mousePrevPos, isClicking, mouse_over_menu);
+}
+
+//scolls the planet list in the menu if the mouse is over it and the wheel is moved
 void update_menu_list_scroll(struct Menu *menu, Vector2 mouse_pos, float wheel, int SCREEN_WIDTH, int num_planets) {
     if (wheel == 0) return;
     int panel_x = SCREEN_WIDTH - 190;
@@ -223,6 +232,14 @@ void update_menu_list_scroll(struct Menu *menu, Vector2 mouse_pos, float wheel, 
         if (menu->list_scroll < 0) menu->list_scroll = 0;
         if (menu->list_scroll > max_scroll) menu->list_scroll = max_scroll;
     }
+}
+
+// Checks if the mouse cursor is currently over the menu panel area to prevent interactions with the simulation when using the menu.
+bool is_mouse_over_menu(const struct Menu *menu, Vector2 mouse_pos, int SCREEN_WIDTH) {
+    int panel_x = SCREEN_WIDTH - 190;
+    int panel_height = MENU_LIST_HEIGHT + 465;
+    Rectangle menu_area = { panel_x, menu->panel.y, menu->panel.width, panel_height };
+    return CheckCollisionPointRec(mouse_pos, menu_area);
 }
 
 // Draws the menu panel
