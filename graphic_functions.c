@@ -64,13 +64,34 @@ void draw_planet(struct planet planet){
 }
 
 // Draws all trajectory trails then all on screen planets on top
+// Optimized: only draw planets whose world positions intersect the camera viewport (+ margin)
 void draw_all_planets(struct planet *planets_tab, int num_planets, Camera2D camera, int SCREEN_WIDTH, int SCREEN_HEIGHT) {
-    if (planets_tab == NULL || num_planets <= 0) return;  
-    
-    for (int i = 0; i < num_planets; i++) {
-        draw_trail(planets_tab[i]);
-        draw_planet(planets_tab[i]);
+    if (planets_tab == NULL || num_planets <= 0) return;
 
+    float half_w = (float)SCREEN_WIDTH * 0.5f / camera.zoom;
+    float half_h = (float)SCREEN_HEIGHT * 0.5f / camera.zoom;
+    float left = camera.target.x - half_w;
+    float right = camera.target.x + half_w;
+    float top = camera.target.y - half_h;
+    float bottom = camera.target.y + half_h;
+
+    const float margin_pixels = 80.0f;
+    float margin = margin_pixels / camera.zoom;
+
+    for (int i = 0; i < num_planets; i++) {
+        struct planet *p = &planets_tab[i];
+        float wx = p->position.x / POSITION_SCALE;
+        float wy = p->position.y / POSITION_SCALE;
+        float draw_radius = p->radius / RADIUS_SCALE;
+        if (draw_radius < MIN_DRAW_RADIUS) draw_radius = MIN_DRAW_RADIUS;
+
+        if (wx + draw_radius < left - margin || wx - draw_radius > right + margin ||
+            wy + draw_radius < top - margin || wy - draw_radius > bottom + margin) {
+            continue; 
+        }
+
+        draw_trail(*p);
+        draw_planet(*p);
     }
 }
 //Draws a "SIMULATION COMPLETE" message at the center of the screen with a simple animation effect to the top.
