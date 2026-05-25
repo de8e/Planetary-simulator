@@ -73,7 +73,7 @@ bool is_button_pressed(struct Button button, struct Vector2 mouse_pos, bool mous
  * @param speed_4x The Button struct for the 4x speed button
  * @param speed_10x The Button struct for the 10x speed button
  */
-void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos, bool mouse_pressed,  struct Button play, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x);
+void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos, bool mouse_pressed, int active_field, struct Button play, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x);
 
 /**
  * zooms the camera based on mouse wheel input, keeping the world position under the cursor fixed.
@@ -289,6 +289,7 @@ bool menu_stop_sim(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int
  * @param num_types The total number of available body types, used to cycle through types correctly in the menu
  * @param planet_file The file path to the input file where planet details are stored, used for adding new planet information when a body is added through the menu
  * @param followed_planet_index Pointer to an integer that stores the index of the currently followed planet, used to update it if necessary when deleting a planet through the menu
+ * @param wheel The current value of the mouse wheel, used for scrolling through the menu list
  */
-void update_menu(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, int num_types, const char *planet_file, int *followed_planet_index);
+void update_menu(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, int num_types, const char *planet_file, int *followed_planet_index, float wheel);
 #endif

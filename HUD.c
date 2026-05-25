@@ -21,7 +21,7 @@ bool is_button_pressed(struct Button button, struct Vector2 mouse_pos, bool mous
 }
 
 //Controls the simulation speed based on user input mouse or button clicks 
-void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos, bool mouse_pressed, struct Button play, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x) {
+void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos, bool mouse_pressed, int active_field, struct Button play, struct Button pause, struct Button speed_1x, struct Button speed_2x, struct Button speed_4x, struct Button speed_10x) {
     
     update_button(&play, mouse_pos);
     update_button(&pause, mouse_pos);
@@ -30,7 +30,8 @@ void sim_speed_control(int *sim_speed, int *last_speed, struct Vector2 mouse_pos
     update_button(&speed_4x, mouse_pos);
     update_button(&speed_10x, mouse_pos);
     
-    if (IsKeyPressed(KEY_SPACE) || is_button_pressed(play, mouse_pos, mouse_pressed) || is_button_pressed(pause, mouse_pos, mouse_pressed)) {
+    bool space_pressed = IsKeyPressed(KEY_SPACE) && active_field == 0;
+    if (space_pressed || is_button_pressed(play, mouse_pos, mouse_pressed) || is_button_pressed(pause, mouse_pos, mouse_pressed)) {
             if (*sim_speed == 0) {
                 // Unpause - restore last speed
                 *sim_speed = *last_speed;
@@ -581,12 +582,13 @@ void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed,
     }
 }
 
-void update_menu(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, int num_types, const char *planet_file, int *followed_planet_index) {
+void update_menu(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, int num_types, const char *planet_file, int *followed_planet_index, float wheel) {
     update_menu_focus(menu, mouse_pos, mouse_pressed, SCREEN_WIDTH, *num_planets);
     update_menu_typing(menu);
     update_menu_type(menu, mouse_pos, mouse_pressed, SCREEN_WIDTH, num_types, *num_planets);
     update_menu_compute(menu, mouse_pos, mouse_pressed, SCREEN_WIDTH, body_types, *num_planets);
     menu_add_body(menu, planets_tab, num_planets, mouse_pos, mouse_pressed, SCREEN_WIDTH, body_types, planet_file);
     menu_delete_selected(menu, planets_tab, num_planets, mouse_pos, mouse_pressed, SCREEN_WIDTH, followed_planet_index);
+    update_menu_list_scroll(menu, mouse_pos, wheel, SCREEN_WIDTH, *num_planets);
 }
 

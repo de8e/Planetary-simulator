@@ -89,9 +89,10 @@ int main(int argc, char *argv[]){
         Vector2 mouseCurrentPos = GetMousePosition();
         mouse_pressed = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
         float wheel = GetMouseWheelMove();
+        bool mouse_over_menu = is_mouse_over_menu(&menu, mouseCurrentPos, SCREEN_WIDTH);
 
-        sim_speed_control(&sim_speed, &last_speed, mouseCurrentPos, mouse_pressed, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
-        update_menu(&menu, &planets_tab, &num_planets, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types, num_types, planet_file, &followed_planet_index);
+        sim_speed_control(&sim_speed, &last_speed, mouseCurrentPos, mouse_pressed, menu.active_field, play, pause, speed_1x, speed_2x, speed_4x, speed_10x);
+        update_menu(&menu, &planets_tab, &num_planets, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, body_types, num_types, planet_file, &followed_planet_index, wheel);
 
         if(sim_speed > 0) {
             simulate_frame(planets_tab, &num_planets, sim_speed, &frame_count, SCREEN_WIDTH, SCREEN_HEIGHT, &t);
@@ -101,12 +102,7 @@ int main(int argc, char *argv[]){
             SetTargetFPS(10);
         }
         //print_planets(planets_tab, &num_planets, frame_count, SCREEN_WIDTH, SCREEN_HEIGHT);
-
-        bool mouse_over_menu = is_mouse_over_menu(&menu, mouseCurrentPos, SCREEN_WIDTH);
-        
         pan_zoom_control(planets_tab, num_planets, &camera, mouseCurrentPos, &mousePrevPos, wheel, IsMouseButtonDown(MOUSE_LEFT_BUTTON), mouse_over_menu);
-        update_menu_list_scroll(&menu, mouseCurrentPos, wheel, SCREEN_WIDTH, num_planets);
-        
         follow_planet_with_camera(&camera, planets_tab, num_planets, mouse_pressed, SCREEN_WIDTH, SCREEN_HEIGHT, &followed_planet_index);
 
         BeginDrawing();
