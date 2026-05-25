@@ -15,7 +15,7 @@ profile: LDFLAGS += -pg
 profile: planet_simulation.x
 	@./planet_simulation.x 100bodies.txt 2>&1 | grep -E "Error|ERROR|Fatal" || true
 	@gprof planet_simulation.x gmon.out > profile_report.txt
-	@echo "Profile saved to profile_report.txt"
+	echo "Profile saved to profile_report.txt"
 	@rm -f *.o *.d gmon.out planet_simulation.x
 
 planet_simulation.x: $(OBJS)
@@ -34,6 +34,10 @@ run100: planet_simulation.x
 	@./planet_simulation.x 100bodies.txt 2>&1 | grep -E "Error|ERROR|Fatal" || true
 	@rm -f planet_simulation.x
 
+run0: planet_simulation.x
+	@./planet_simulation.x 0bodies.txt 2>&1 | grep -E "Error|ERROR|Fatal" || true
+	@rm -f planet_simulation.x
+	
 #make run FILE=planets2.txt
 run_custom: planet_simulation.x
 	@./planet_simulation.x $(FILE) 2>&1 | grep -E "Error|ERROR|Fatal" || true

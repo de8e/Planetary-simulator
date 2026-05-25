@@ -80,7 +80,7 @@ int main(int argc, char *argv[]){
     Vector2 mouseCurrentPos = GetMousePosition();
     init_verlet(planets_tab, num_planets, TIME_STEP);
 
-    while (!WindowShouldClose() && t < 3.15e8f && !menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) {
+    while (!WindowShouldClose() && !menu_stop_sim(&menu, mouseCurrentPos, mouse_pressed, SCREEN_WIDTH, num_planets)) {
         
         SetTargetFPS(140);
 
