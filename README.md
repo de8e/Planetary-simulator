@@ -1,11 +1,11 @@
 # Planetary Simulator
 
-An interactive 2D/3D simulator of celestial bodies moving under mutual gravitational attraction. Uses Euler's discretization to compute position and velocity of interacting bodies in discrete time steps. Models a simplified planetary system where stars, rocky planets, gas giants, and asteroids influence one another according to Newtonian gravity.
+An interactive 2D planetary simulator of celestial bodies moving under mutual gravitational attraction. The simulation advances using a discrete integrator and models interactions between stars, rocky planets, gas giants, and asteroids using Newtonian gravity.
 
 ## Features
 
 - N-body gravitational simulation
-- Real-time graphical visualization through the library Raylib
+- Real-time graphical visualization using Raylib
 - Collision detection between celestial bodies
 - Configurable initial conditions
 - Control the simulation – pause, speed up (1×, 2×, 4×, 10×), zoom, pan, and follow a planet with the camera
@@ -15,11 +15,11 @@ An interactive 2D/3D simulator of celestial bodies moving under mutual gravitati
 ## Dependencies
 
 - **C compiler** 
-- **Raylib and depencies** for graphics
+-- **Raylib and dependencies** for graphics
 
 ### Install Dependencies
 
-**Ubuntu/Debian:**  
+**Ubuntu / Debian (build Raylib from source):**
 ```bash
 sudo apt update
 sudo apt install build-essential -y
@@ -70,7 +70,7 @@ make run_custom FILE=my_planets.txt    # Run with your own planet file
 ```
 
 ## Data Format 
-
+```
 TYPES:Star,Rock Planet,Gas Giant,Asteroid
 #
 # Format: name, type, mass, radius, pos_x, pos_y, vel_x, vel_y
@@ -79,20 +79,20 @@ TYPES:Star,Rock Planet,Gas Giant,Asteroid
 Sun,Star,1.989e30,6.96e8,0,0,0,0
 Earth,Rock Planet,5.972e24,6.37e6,1.50e11,0,0,2.98e4
 Mars,Rock Planet,6.39e23,3.39e6,2.28e11,0,0,2.41e4
+```
 
 ## Controls
 
-| Action | How to Do It |
+| Action | How to do it |
 |--------|--------------|
-
-| `Pause`                           | Resume	Space bar or click the space bar |
-| `Increase speed`                  | Right arrow key or click 2×, 4×, 10× |
-| `Decrease speed`                  | Left arrow key or click 1×, 2×, 4×|
-| `Zoom in / out	`               | Mouse wheel |
-| `Pan (move view)`                 | Click and drag the mouse |
-| `Follow a planet`                 | Click on any planet until you click on an emptu area |
-| `Add/Delete a planet`             | Use the side menu |
-| `Stop the simulation completely`  | Click Stop Simulation |
+| Pause / Resume | Press `Space` (when not typing) or click the play/pause button |
+| Increase speed | Press `Right Arrow` or click the `2×`, `4×`, `10×` buttons |
+| Decrease speed | Press `Left Arrow` or click the `1×`, `2×`, `4×` buttons |
+| Zoom | Mouse wheel (scroll) |
+| Pan | Click and drag on the simulation view |
+| Follow a planet | Click a planet to follow it; click empty space to stop following |
+| Add / Delete a planet | Use the interactive side menu |
+| Stop simulation | Click `Stop Simulation` in the menu |
 
 ## Project Structure
 
@@ -105,6 +105,11 @@ Mars,Rock Planet,6.39e23,3.39e6,2.28e11,0,0,2.41e4
 | `graphic_functions.c`             | Rendering and visualization |
 | `HUD.c`                           | Buttons, speed control, zoom, pan, the side menu |
 | `loader_planet.c`                 | Reads the CSV file, loads planets and allowed types |
+
+## Performance
+
+For large numbers of bodies, the renderer now uses simple screen-space culling to skip drawing planets and trails that are off-screen which significantly reduces the per-frame draw cost.
+
 
 
 
