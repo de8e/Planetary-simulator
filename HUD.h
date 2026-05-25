@@ -162,14 +162,98 @@ void follow_planet_with_camera(Camera2D *camera, struct planet *planets_tab, int
  * @param SCREEN_WIDTH The width of the screen in pixels, used to position the menu panel on the right side of the screen
  */
 void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int num_types, struct planet *planets_tab, int num_planets, int followed_planet_index);
+
+/** 
+ * scrolls the planet list 
+ * updates the active input field in the menu based on where the user is typing and stores the typed characters in the corresponding input string
+ *
+ * @param menu Pointer to the Menu structure containing the active field and input strings
+ * @param mouse_pos The current position of the mouse cursor as a Vector2
+ * @param wheel The amount of mouse wheel movement (positive for scroll up, negative for scroll down)
+ * @param SCREEN_WIDTH The width of the screen in pixels, used to determine if the mouse is over the planet list area
+ * @param num_planets The number of planets in the simulation, used to calculate the maximum scroll limit for the planet list
+ *
+ */
 void update_menu_list_scroll(struct Menu *menu, Vector2 mouse_pos, float wheel, int SCREEN_WIDTH, int num_planets);
 
+/** updates the focus of the menu panel based on the mouse position and button presses.
+ *
+ * @param menu Pointer to the Menu structure containing the panel rectangle, input fields, and buttons to be drawn
+ * @param mouse_pos The current position of the mouse cursor as a Vector2
+ * @param mouse_pressed A boolean indicating whether the mouse button is currently pressed
+ * @param SCREEN_WIDTH The width of the screen in pixels, used to position the menu panel on the right side of the screen
+ * @param num_planets The number of planets in the simulation, used to determine the position of the input fields and buttons within the menu panel
+ */
 void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_planets);
+
+/** Handles user input for typing in the menu's input fields. 
+ * Updates the active input field based on where the user is typing and stores the typed characters in the corresponding input string.
+ *
+ * @param menu Pointer to the Menu structure containing the active field and input strings
+ */
 void update_menu_typing(struct Menu *menu);
+
+/** Handles user clicking on the type field to change the type of the planet being added. 
+ * Cycles through the available body types when the type field is clicked.
+ *
+ * @param menu Pointer to the Menu structure containing the type index and menu layout
+ * @param mouse_pos The current position of the mouse cursor as a Vector2
+ * @param mouse_pressed A boolean indicating whether the mouse button is currently pressed
+ * @param SCREEN_WIDTH The width of the screen in pixels, used to determine the position of the type field within the menu panel
+ * @param num_types The total number of available body types, used to cycle through the types correctly
+ * @param num_planets The number of planets in the simulation, used to determine the position of the type field within the menu panel
+ */
 void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_types, int num_planets);
+
+/** Handles user clicking on the mass/radius label to switch between inputting mass or radius and updates the computed display accordingly. 
+ * When the label is clicked, it toggles between mass and radius input modes and clears the current value input. It also computes and displays the corresponding radius or mass based on the current input and selected body type.
+ *
+ * @param menu Pointer to the Menu structure containing the input mode, value input, computed display, and menu layout
+ * @param mouse_pos The current position of the mouse cursor as a Vector2
+ * @param mouse_pressed A boolean indicating whether the mouse button is currently pressed
+ * @param SCREEN_WIDTH The width of the screen in pixels, used to determine the position of the label within the menu panel
+ * @param body_types An array of strings representing the different body types available in the simulation, used to compute mass or radius based on type
+ * @param num_planets The number of planets in the simulation, used to determine the position of the label within the menu panel
+ */
 void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, int num_planets);
+
+/** Handles user clicking the add body button and adds the body to the simulation if all required fields are filled out, also appends the new body to the input file. 
+ * When the add body button is clicked, it checks if all required input fields are filled. If they are, it creates a new planet with the specified properties, adds it to the planets array, and appends its details to the input file. It then clears the input fields for the next entry.
+ *
+ * @param menu Pointer to the Menu structure containing the input fields, buttons, and menu layout
+ * @param planets_tab Pointer to the array of planet structures representing the current planets in the simulation
+ * @param num_planets Pointer to the integer storing the current number of planets in the simulation, used to add a new planet and update the count
+ * @param mouse_pos The current position of the mouse cursor as a Vector2
+ * @param mouse_pressed A boolean indicating whether the mouse button is currently pressed
+ * @param SCREEN_WIDTH The width of the screen in pixels, used to determine the position of the add body button within the menu panel
+ * @param body_types An array of strings representing the different body types available in the simulation, used to set the type of the new planet
+ * @param planet_file The file path to the input file where planet details are stored, used to append new planet information
+ */
 void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, const char *planet_file);
+
+/** Handles user clicking the delete body button and deletes the selected body from the simulation, also updates the input file by rewriting it without the deleted body. 
+ * When the delete button is clicked, it checks if a planet is currently selected (hovered). If so, it removes that planet from the planets array, updates the count, and rewrites the input file to reflect the deletion. It also updates the followed planet index if necessary.
+ *
+ * @param menu Pointer to the Menu structure containing the buttons and menu layout
+ * @param planets_tab Pointer to the array of planet structures representing the current planets in the simulation, used to remove the selected planet
+ * @param num_planets Pointer to the integer storing the current number of planets in the simulation, used to update the count after deletion
+ * @param mouse_pos The current position of the mouse cursor as a Vector2
+ * @param mouse_pressed A boolean indicating whether the mouse button is currently pressed
+ * @param SCREEN_WIDTH The width of the screen in pixels, used to determine the position of the delete button within the menu panel
+ * @param followed_planet_index Pointer to an integer that stores the index of the currently followed planet, used to update it if the followed planet is deleted
+ */
 void menu_delete_selected(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int *followed_planet_index);
+
+/** Handles user clicking the stop simulation button and returns true to signal the main loop to stop the simulation and return to the menu. 
+ * When the stop simulation button is clicked, it checks if the button is pressed and returns true if it is, which can be used in the main loop to break out of the simulation and return to the menu.
+ *
+ * @param menu Pointer to the Menu structure containing the buttons and menu layout
+ * @param mouse_pos The current position of the mouse cursor as a Vector2
+ * @param mouse_pressed A boolean indicating whether the mouse button is currently pressed
+ * @param SCREEN_WIDTH The width of the screen in pixels, used to determine the position of the stop simulation button within the menu panel
+ * @param num_planets The number of planets in the simulation, used to determine the position of the stop simulation button within the menu panel
+ * @return true if the stop simulation button is pressed, false otherwise
+ */
 bool menu_stop_sim(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_planets);
 
 #endif

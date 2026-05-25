@@ -323,6 +323,7 @@ void draw_menu_panel(struct Menu menu, int SCREEN_WIDTH, char **body_types, int 
     DrawText(menu.vel_y_input, panel_x + 14, form_y + 316, 14, WHITE);
 }
 
+//handles user typing input
 void update_menu_typing(struct Menu *menu) {
     if (menu->active_field == 0) return;
 
@@ -360,6 +361,7 @@ void update_menu_typing(struct Menu *menu) {
     }
 }
 
+//handles user clicking on the type field to change the type of the planet being added
 void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_types, int num_planets) {
     if (!mouse_pressed) return;
 
@@ -375,6 +377,7 @@ void update_menu_type(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, 
     }
 }
 
+//handles user clicking on the mass/radius label to switch between inputting mass or radius and updates the computed display accordingly
 void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, int num_planets) {
     int panel_x = SCREEN_WIDTH - 190;
     int form_y  = menu->panel.y + MENU_LIST_HEIGHT + 13;
@@ -405,6 +408,7 @@ void update_menu_compute(struct Menu *menu, Vector2 mouse_pos, bool mouse_presse
     }
 }
 
+//handles user clicking the add body button and adds the body to the simulation if all required fields are filled out, also appends the new body to the input file
 void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_planets,
                    Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types,
                    const char *planet_file) {
@@ -467,6 +471,7 @@ void menu_add_body(struct Menu *menu, struct planet **planets_tab, int *num_plan
     menu->active_field        = 0;
 }
 
+//handles user clicking the delete body button and deletes the selected body from the simulation, also updates the input file by rewriting it without the deleted body
 void menu_delete_selected(struct Menu *menu, struct planet **planets_tab, int *num_planets,
                           Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int *followed_planet_index) {
     int panel_x = SCREEN_WIDTH - 190;
@@ -509,6 +514,7 @@ void menu_delete_selected(struct Menu *menu, struct planet **planets_tab, int *n
     }
 }
 
+//handles user clicking the stop simulation button and returns true to signal the main loop to stop the simulation and return to the menu
 bool menu_stop_sim(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_planets) {
     int panel_x = SCREEN_WIDTH - 190;
     int form_y  = menu->panel.y + MENU_LIST_HEIGHT + 13;
@@ -528,6 +534,7 @@ bool menu_stop_sim(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int
     return is_button_pressed(menu->stop_sim, mouse_pos, mouse_pressed);
 }
 
+//handles user clicking on the input fields to set the active field for typing input
 void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_planets) {
     if (!mouse_pressed) return;
 
