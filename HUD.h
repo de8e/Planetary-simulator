@@ -256,4 +256,18 @@ void menu_delete_selected(struct Menu *menu, struct planet **planets_tab, int *n
  */
 bool menu_stop_sim(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, int num_planets);
 
+/** Does all of the update menu functions in one call to reduce clutter in the main loop
+ *
+ * @param menu Pointer to the Menu structure containing the input fields, buttons, and menu layout
+ * @param planets_tab Pointer to the array of planet structures representing the current planets in the simulation
+ * @param num_planets Pointer to the integer storing the current number of planets in the simulation, used to update when adding or deleting planets
+ * @param mouse_pos The current position of the mouse cursor as a Vector2
+ * @param mouse_pressed A boolean indicating whether the mouse button is currently pressed
+ * @param SCREEN_WIDTH The width of the screen in pixels, used to determine the position of menu elements within the menu panel
+ * @param body_types An array of strings representing the different body types available in the simulation, used for type selection and computation in the menu
+ * @param num_types The total number of available body types, used to cycle through types correctly in the menu
+ * @param planet_file The file path to the input file where planet details are stored, used for adding new planet information when a body is added through the menu
+ * @param followed_planet_index Pointer to an integer that stores the index of the currently followed planet, used to update it if necessary when deleting a planet through the menu
+ */
+void update_menu(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, int num_types, const char *planet_file, int *followed_planet_index);
 #endif

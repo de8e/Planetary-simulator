@@ -564,3 +564,12 @@ void update_menu_focus(struct Menu *menu, Vector2 mouse_pos, bool mouse_pressed,
     }
 }
 
+void update_menu(struct Menu *menu, struct planet **planets_tab, int *num_planets, Vector2 mouse_pos, bool mouse_pressed, int SCREEN_WIDTH, char **body_types, int num_types, const char *planet_file, int *followed_planet_index) {
+    update_menu_focus(menu, mouse_pos, mouse_pressed, SCREEN_WIDTH, *num_planets);
+    update_menu_typing(menu);
+    update_menu_type(menu, mouse_pos, mouse_pressed, SCREEN_WIDTH, num_types, *num_planets);
+    update_menu_compute(menu, mouse_pos, mouse_pressed, SCREEN_WIDTH, body_types, *num_planets);
+    menu_add_body(menu, planets_tab, num_planets, mouse_pos, mouse_pressed, SCREEN_WIDTH, body_types, planet_file);
+    menu_delete_selected(menu, planets_tab, num_planets, mouse_pos, mouse_pressed, SCREEN_WIDTH, followed_planet_index);
+}
+
