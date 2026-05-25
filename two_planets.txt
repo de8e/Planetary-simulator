@@ -1,0 +1,7 @@
+TYPES:Star,Rock Planet,Gas Giant,Asteroid
+#
+# Format: name, type, mass, radius, pos_x, pos_y, vel_x, vel_y
+# Mass in kg, Radius in m, Position in m, Velocity in m/s
+# 
+A,Rock Planet,1.00e20,1.00e7,0,0,0,0
+B,Rock Planet,2.00e20,1.00e7,5000000,0,0,0

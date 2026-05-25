@@ -38,7 +38,7 @@ run0: planet_simulation.x
 	@./planet_simulation.x 0bodies.txt 2>&1 | grep -E "Error|ERROR|Fatal" || true
 	@rm -f planet_simulation.x
 	
-#make run FILE=planets2.txt
+#make run_custom FILE=planets2.txt
 run_custom: planet_simulation.x
 	@./planet_simulation.x $(FILE) 2>&1 | grep -E "Error|ERROR|Fatal" || true
 	@rm -f planet_simulation.x

@@ -4,9 +4,8 @@
 #include "general_functions.h"
 #include "motion_trajectory_functions.h"
 #include "graphic_functions.h"
-
 #include "raylib.h"
-
+#define MAX_COLLISIONS 100
 
 // Scans all planet pairs and checks whether their radii overlap. Records each colliding pair
 // in collision_tab (up to max_pairs entries) and returns the total number of collisions found.
@@ -58,17 +57,14 @@ struct planet merge_two(struct planet a, struct planet b) {
         return r;
     }
     
-    // Centre de masse
     r.position.x = (a.mass * a.position.x + b.mass * b.position.x) / m_tot;
     r.position.y = (a.mass * a.position.y + b.mass * b.position.y) / m_tot;
     
-    // Vitesse du centre de masse (conservation de la quantité de mouvement)
     r.velocity.x = (a.mass * a.velocity.x + b.mass * b.velocity.x) / m_tot;
     r.velocity.y = (a.mass * a.velocity.y + b.mass * b.velocity.y) / m_tot;
     
     r.mass = m_tot;
     
-    // Conservation du volume (pas de la somme des rayons !)
     float vol_a = a.radius * a.radius * a.radius;
     float vol_b = b.radius * b.radius * b.radius;
     r.radius = cbrtf(vol_a + vol_b);
@@ -95,11 +91,7 @@ struct planet merge_two(struct planet a, struct planet b) {
     return r;
 }
 
-#define MAX_COLLISIONS 100
-
-// Detects and resolves all collisions in the planet array. Each colliding pair is merged into
-// one body at index i; the other body is removed by swapping it with the last planet and
-// decrementing the count. Returns EXIT_SUCCESS on success, EXIT_FAILURE on bad input.
+// Detects and resolves all collisions in the planet array. 
 int handle_collisions(struct planet *planets_tab, int *num_planets) {
     if (!planets_tab || !num_planets || *num_planets <= 0) {
         return EXIT_FAILURE;
