@@ -31,3 +31,5 @@ Neptune,Gas Giant,1.024e26,2.46e7,4.50e12,0,0,5.43e3
 #BinaryStar1,Star,1.5e30,5e8,-5e11,0,0,2e4
 #BinaryStar2,Star,1.2e30,4.5e8,5e11,0,0,-2e4
 #BinaryPlanet,Rock Planet,3e24,8e6,0,3e11,1.5e4,0hay,Star,1.000000e+30,5.532196e+08,1.000000e+04,1.000000e+06,0,0
+
+test,Star,9.000000e+20,5.341276e+05,0.000000e+00,0.000000e+00,0.000000e+00,0.000000e+00

@@ -5,9 +5,12 @@ An interactive 2D/3D simulator of celestial bodies moving under mutual gravitati
 ## Features
 
 - N-body gravitational simulation
-- Real-time graphical visualization (SDL2 or Raylib)
+- Real-time graphical visualization through the library Raylib
 - Collision detection between celestial bodies
 - Configurable initial conditions
+- Control the simulation – pause, speed up (1×, 2×, 4×, 10×), zoom, pan, and follow a planet with the camera
+- Add or delete planets – through an interactive side menu while the simulation runs
+- Load different systems – from simple text files (CSV format)
 
 ## Dependencies
 
@@ -56,12 +59,40 @@ gcc test_Raylib.c -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 -o test_Raylib
 ./test_Raylib
 rm test_Raylib.c test_Raylib
 
-## Usage #this option is not taken into account for now.
+## Usage 
 
 ```bash
-make run          
-make test         
+make run                               # Run with the default solar system (planets.txt)
+make runsolar
+make run100                            # Run with a test of 100 bodies 
+make profile                           # Profiling with a test of 100 bodies (stress test)
+make run_custom FILE=my_planets.txt    # Run with your own planet file
 ```
+
+## Data Format 
+
+TYPES:Star,Rock Planet,Gas Giant,Asteroid
+#
+# Format: name, type, mass, radius, pos_x, pos_y, vel_x, vel_y
+# Mass in kg, Radius in m, Position in m, Velocity in m/s
+#
+Sun,Star,1.989e30,6.96e8,0,0,0,0
+Earth,Rock Planet,5.972e24,6.37e6,1.50e11,0,0,2.98e4
+Mars,Rock Planet,6.39e23,3.39e6,2.28e11,0,0,2.41e4
+
+## Controls
+
+| Action | How to Do It |
+|--------|--------------|
+
+| `Pause`                           | Resume	Space bar or click the space bar |
+| `Increase speed`                  | Right arrow key or click 2×, 4×, 10× |
+| `Decrease speed`                  | Left arrow key or click 1×, 2×, 4×|
+| `Zoom in / out	`               | Mouse wheel |
+| `Pan (move view)`                 | Click and drag the mouse |
+| `Follow a planet`                 | Click on any planet until you click on an emptu area |
+| `Add/Delete a planet`             | Use the side menu |
+| `Stop the simulation completely`  | Click Stop Simulation |
 
 ## Project Structure
 
@@ -72,9 +103,8 @@ make test
 | `collision_functions.c`           | Collision detection and handling |
 | `motion_trajectory_functions.c`   | Trajectory and physics calculations |
 | `graphic_functions.c`             | Rendering and visualization |
-| `utility_functions.c`             | Testing and debugging|
-| `test_xxxxxx.c`                   | Unit tests for xxxxxx functions |
-
+| `HUD.c`                           | Buttons, speed control, zoom, pan, the side menu |
+| `loader_planet.c`                 | Reads the CSV file, loads planets and allowed types |
 
 
 
